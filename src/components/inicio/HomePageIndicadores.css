@@ -1,0 +1,140 @@
+
+/* =========================================
+   INDICADORES — HOME
+========================================= */
+
+.indicadores {
+  width: 100%;
+  position: relative;
+
+  padding: 32px 24px;
+
+  box-sizing: border-box;
+
+  background: #142522;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.indicadores-container {
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  align-items: center;
+
+  gap: 24px;
+}
+
+.indicador-item {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 8px 16px;
+
+  box-sizing: border-box;
+}
+
+.indicador-item h3 {
+  margin: 0 0 7px;
+
+  color: #63a58e;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 800;
+
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+
+.indicador-item p {
+  margin: 0;
+
+  color: #d6e0e2;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+
+  line-height: 1.5;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+  .indicadores {
+    padding: 28px 20px;
+  }
+
+  .indicadores-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+
+  .indicadores {
+    padding: 24px 16px;
+  }
+
+  .indicadores-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 10px;
+  }
+
+  .indicador-item {
+    padding: 4px 6px;
+  }
+
+  .indicador-item h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+  }
+
+  .indicador-item p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .indicadores-container {
+    gap: 20px 6px;
+  }
+
+  .indicador-item h3 {
+    font-size: 15px;
+  }
+
+  .indicador-item p {
+    font-size: 11px;
+  }
+
+}
