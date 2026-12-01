@@ -6,8 +6,8 @@ import SobrePageRedeDeApoio from "../components/sobre/SobrePageRedeDeApoio";
 
 export default function SobrePage() {
   return <>
-      <HomePageIndicadores />
       <SobrePageBanner />
+      <HomePageIndicadores />
       <SobrePageHistoria />
       <SobrePageMissaoEMetodo />
       <SobrePageRedeDeApoio />
