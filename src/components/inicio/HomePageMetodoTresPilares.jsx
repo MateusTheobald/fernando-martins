@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import "./HomePageMetodoTresPilares.css";
 
@@ -47,15 +48,8 @@ export default function HomePageMetodoTresPilares() {
 
     if (!container) return;
 
-    const primeiroCard = container.querySelector(".metodo-mobile-card");
-
-    if (!primeiroCard) return;
-
-    const larguraCard = primeiroCard.offsetWidth;
-    const gap = 12;
-
     container.scrollTo({
-      left: novoIndice * (larguraCard + gap),
+      left: novoIndice * container.clientWidth,
       behavior: comportamento,
     });
 
@@ -66,25 +60,24 @@ export default function HomePageMetodoTresPilares() {
   const atualizarIndice = () => {
     const container = carrosselRef.current;
 
-    if (!container) return;
-
-    const primeiroCard = container.querySelector(".metodo-mobile-card");
-
-    if (!primeiroCard) return;
-
-    const passo = primeiroCard.offsetWidth + 12;
+    if (!container || !container.clientWidth) return;
 
     const novoIndice = Math.min(
-      2,
-      Math.max(0, Math.round(container.scrollLeft / passo))
+      pilares.length - 1,
+      Math.max(
+        0,
+        Math.round(container.scrollLeft / container.clientWidth)
+      )
     );
 
-    indiceRef.current = novoIndice;
-    setIndice(novoIndice);
+    if (novoIndice !== indiceRef.current) {
+      indiceRef.current = novoIndice;
+      setIndice(novoIndice);
+    }
   };
 
   useEffect(() => {
-    const iniciar = () => {
+    const iniciarCarrossel = () => {
       clearInterval(intervaloRef.current);
 
       if (window.innerWidth > 600) return;
@@ -96,13 +89,13 @@ export default function HomePageMetodoTresPilares() {
       }, 4500);
     };
 
-    iniciar();
+    iniciarCarrossel();
 
-    window.addEventListener("resize", iniciar);
+    window.addEventListener("resize", iniciarCarrossel);
 
     return () => {
       clearInterval(intervaloRef.current);
-      window.removeEventListener("resize", iniciar);
+      window.removeEventListener("resize", iniciarCarrossel);
     };
   }, []);
 
