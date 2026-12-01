@@ -494,3 +494,121 @@
   color: var(--coral);
   font-style: normal;
 }
+
+
+/* =========================================
+   CORREÇÃO DEFINITIVA — DESKTOP
+========================================= */
+
+@media (min-width: 821px) {
+
+  .hero {
+    height: 430px !important;
+    min-height: 430px !important;
+    overflow: hidden !important;
+  }
+
+  .hero .wrap {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: grid !important;
+    grid-template-columns: 63.5% 36.5% !important;
+
+    gap: 0 !important;
+    zoom: 1 !important;
+  }
+
+  .hero .txt {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+
+    padding: 35px clamp(35px, 5vw, 75px) 35px clamp(40px, 8.3vw, 100px) !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+
+    box-sizing: border-box !important;
+  }
+
+  .hero .eyebrow {
+    margin-bottom: 14px !important;
+    font-size: 10px !important;
+    letter-spacing: 2px !important;
+  }
+
+  .hero h1 {
+    width: 100% !important;
+    max-width: 440px !important;
+
+    margin: 0 0 18px !important;
+
+    font-size: clamp(42px, 4vw, 48px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -1.5px !important;
+  }
+
+  .hero .lead {
+    max-width: 390px !important;
+
+    margin: 0 0 22px !important;
+
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+
+  .hero .cta .btn {
+    min-height: 46px !important;
+    padding: 12px 24px !important;
+    font-size: 13px !important;
+  }
+
+  .hero .photo {
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border-radius: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .hero .photo img {
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: cover !important;
+    object-position: center 20% !important;
+  }
+
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (min-width: 821px) and (max-width: 1100px) {
+
+  .hero .wrap {
+    grid-template-columns: 60% 40% !important;
+  }
+
+  .hero .txt {
+    padding-left: 40px !important;
+    padding-right: 25px !important;
+  }
+
+  .hero h1 {
+    font-size: 42px !important;
+  }
+
+}
+
