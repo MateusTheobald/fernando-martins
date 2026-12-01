@@ -1,14 +1,23 @@
-
 import "./HomePageBanner.css";
 
 const markup = `
 <section class="hero">
   <div class="wrap">
+
     <div class="txt">
-      <h1>Eu realizo <em>sonhos.</em></h1>
+
+      <span class="eyebrow">
+        PLANEJADOR FINANCEIRO
+      </span>
+
+      <h1>
+        Eu realizo <em>sonhos.</em>
+      </h1>
 
       <p class="lead">
-        Sou Fernando Martins, consultor financeiro pessoal. Ajudo famílias a organizar o dinheiro, sair do piloto automático e transformar renda em patrimônio, com plano e acompanhamento de perto.
+        Planejamento financeiro pessoal para famílias que
+        querem sair do aperto e construir patrimônio, com
+        plano sob medida e acompanhamento de perto.
       </p>
 
       <div class="cta">
@@ -20,9 +29,10 @@ const markup = `
           rel="noopener"
           target="_blank"
         >
-          Quero meu diagnóstico
+          Quero meu Diagnóstico
         </a>
       </div>
+
     </div>
 
     <div class="photo">
@@ -31,6 +41,7 @@ const markup = `
         src="/assets/4bb2d9e3f384.jpg"
       />
     </div>
+
   </div>
 </section>
 `;
