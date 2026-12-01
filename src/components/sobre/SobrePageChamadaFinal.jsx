@@ -1,4 +1,4 @@
-import "./HomePageChamadaFinal.css";
+import "./SobrePageChamadaFinal.css";
 
 const markup = `<section class="dark finalcta">
 <div class="wrap">
