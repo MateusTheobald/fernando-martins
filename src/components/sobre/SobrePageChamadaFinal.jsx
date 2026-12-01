@@ -7,6 +7,6 @@ const markup = `<section class="dark finalcta">
 </div>
 </section>`;
 
-export default function HomePageChamadaFinal() {
+export default function SobrePageChamadaFinal() {
   return <div dangerouslySetInnerHTML={{ __html: markup }} />;
 }
