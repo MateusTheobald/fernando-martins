@@ -65,7 +65,7 @@ const headerHtml = `
       <nav class="menu" aria-label="Menu principal">
         <a href="/">Início</a>
         <a href="/sobre">Sobre</a>
-        <a href="/consultoria">Consultoria</a>
+        <a href="/consultoria">Planejamento</a>
         <a href="/palestras">Palestras</a>
         <a href="/curso">Curso</a>
         <a href="/revolucao-financeira">Revolução Financeira</a>
