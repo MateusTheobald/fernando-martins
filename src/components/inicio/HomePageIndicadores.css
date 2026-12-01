@@ -1,3 +1,4 @@
+
 /* =========================================
    INDICADORES — HOME
 ========================================= */
@@ -86,6 +87,14 @@
 }
 
 /* =========================================
+   DESKTOP — ESCONDE OS INDICADORES DUPLICADOS
+========================================= */
+
+.indicador-item:nth-child(n + 5) {
+  display: none;
+}
+
+/* =========================================
    ANIMAÇÃO INFINITA
 ========================================= */
 
@@ -155,6 +164,12 @@
     will-change: transform;
   }
 
+  /* MOSTRA AS CÓPIAS NO MOBILE */
+
+  .indicador-item:nth-child(n + 5) {
+    display: flex;
+  }
+
   .indicador-item {
     flex: 0 0 220px;
     min-height: 76px;
@@ -199,10 +214,8 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-  @media (max-width: 520px) {
-    .indicadores-container {
-      animation: indicadores-loop 28s linear infinite;
-    }
+  .indicadores-container {
+    animation: none;
   }
 
 }
