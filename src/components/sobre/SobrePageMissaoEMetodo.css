@@ -31,7 +31,6 @@
 .missao-metodo-eyebrow {
   display: block;
   margin-bottom: 15px;
-
   color: #72b49a;
 
   font-family: 'DM Sans', sans-serif;
@@ -146,6 +145,14 @@
 }
 
 /* =========================================
+   INDICADORES
+========================================= */
+
+.missao-metodo-indicadores {
+  display: none;
+}
+
+/* =========================================
    TABLET
 ========================================= */
 
@@ -178,7 +185,7 @@
 }
 
 /* =========================================
-   MOBILE - CARROSSEL
+   MOBILE - CARROSSEL AUTOMÁTICO
 ========================================= */
 
 @media (max-width: 600px) {
@@ -224,12 +231,13 @@
     overflow-x: auto;
     overflow-y: hidden;
 
-    padding: 4px 22px 15px;
+    padding: 4px 22px 8px;
 
     scroll-snap-type: x mandatory;
     scroll-padding-left: 22px;
-    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
 
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
 
@@ -257,6 +265,40 @@
   .missao-metodo-card p {
     font-size: 14px;
     line-height: 1.7;
+  }
+
+  /* BARRINHAS CENTRALIZADAS */
+
+  .missao-metodo-indicadores {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    width: 100%;
+    margin-top: 19px;
+  }
+
+  .missao-metodo-indicador {
+    width: 19px;
+    height: 4px;
+
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.3);
+
+    cursor: pointer;
+
+    transition:
+      width .3s ease,
+      background .3s ease;
+  }
+
+  .missao-metodo-indicador.ativo {
+    width: 32px;
+    background: #f36b53;
   }
 
 }
