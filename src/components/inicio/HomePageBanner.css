@@ -4,81 +4,56 @@
 
 .hero {
   width: 100%;
-  height: clamp(340px, 36vw, 430px);
-  min-height: 340px;
+  height: calc(100vh - 84px);
+  height: calc(100svh - 84px);
+  min-height: 500px;
 
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  padding: 0;
-  margin: 0;
-
-  background: #204e5b;
-
-  overflow: hidden;
   box-sizing: border-box;
+  overflow: hidden;
+  padding: 0;
 }
 
 .hero .wrap {
-  width: 100%;
-  max-width: 100%;
-  height: 100%;
-
-  margin: 0;
-  padding: 0;
+  width: 1028px;
+  max-width: calc(100% - 48px);
+  margin: 0 auto;
 
   display: grid;
-  grid-template-columns: 63.5% 36.5%;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
 
-  gap: 0;
-  align-items: stretch;
-
-  zoom: 1;
+  zoom: clamp(
+    0.90,
+    min(
+      1,
+      calc((100svh - 124px) / 500),
+      calc((100vw - 80px) / 1028)
+    ),
+    1
+  );
 }
 
 /* =========================================
-   TEXTO DESKTOP
+   TEXTO
 ========================================= */
 
 .hero .txt {
   width: 100%;
-  max-width: 560px;
-
-  box-sizing: border-box;
-
-  padding: 35px 35px 35px clamp(40px, 8.3vw, 120px);
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+  max-width: 520px;
 }
-
-/* IDENTIFICAÇÃO SUPERIOR */
-
-.hero .eyebrow {
-  display: block;
-
-  margin-bottom: 15px;
-
-  color: #63a58e;
-
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-/* TÍTULO */
 
 .hero h1 {
-  margin: 0 0 20px;
+  margin: 0 0 24px;
 
   color: #f3f4f2;
-
-  font-size: clamp(46px, 5vw, 64px);
-  font-weight: 800;
-
-  line-height: 1.02;
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 700;
+  line-height: 1.05;
   letter-spacing: -2px;
 }
 
@@ -87,18 +62,13 @@
   font-style: normal;
 }
 
-/* DESCRIÇÃO */
-
 .hero .lead {
-  width: 100%;
-  max-width: 450px;
-
-  margin: 0 0 25px;
+  max-width: 480px;
+  margin: 0 0 32px;
 
   color: #d6e0e2;
-
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 17px;
+  line-height: 1.7;
 }
 
 /* =========================================
@@ -112,8 +82,8 @@
 }
 
 .hero .cta .btn {
-  min-height: 48px;
-  padding: 12px 25px;
+  min-height: 54px;
+  padding: 14px 28px;
 
   display: inline-flex;
   align-items: center;
@@ -125,9 +95,8 @@
   background: var(--coral);
   color: #fff;
 
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
-
   text-decoration: none;
 
   transition: transform .2s ease, filter .2s ease;
@@ -139,23 +108,18 @@
 }
 
 /* =========================================
-   FOTO DESKTOP
+   FOTO DESKTOP — CANTOS RETOS
 ========================================= */
 
 .hero .photo {
   width: 100%;
-  height: 100%;
+  height: 480px;
 
   position: relative;
-
-  margin: 0;
-  padding: 0;
-
   overflow: hidden;
 
-  border: none;
+  margin: 0;
   border-radius: 0 !important;
-
   box-shadow: none !important;
 }
 
@@ -166,40 +130,37 @@
   height: 100%;
 
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center top;
 
-  border: none;
   border-radius: 0 !important;
 }
 
 /* =========================================
-   TABLETS DESKTOP
+   TABLETS
 ========================================= */
 
-@media (min-width: 821px) and (max-width: 1100px) {
+@media (max-width: 1024px) and (min-width: 821px) {
 
   .hero .wrap {
-    grid-template-columns: 60% 40%;
-  }
-
-  .hero .txt {
-    padding-left: 45px;
-    padding-right: 25px;
+    gap: 32px;
   }
 
   .hero h1 {
-    font-size: 48px;
+    font-size: 52px;
   }
 
   .hero .lead {
-    font-size: 14px;
+    font-size: 15px;
   }
 
+  .hero .photo {
+    height: 420px;
+    border-radius: 0 !important;
+  }
 }
 
 /* =========================================
    HOME BANNER — MOBILE
-   MANTIDO COMO ORIGINAL
 ========================================= */
 
 @media (max-width: 820px) {
@@ -495,120 +456,4 @@
   font-style: normal;
 }
 
-
-/* =========================================
-   CORREÇÃO DEFINITIVA — DESKTOP
-========================================= */
-
-@media (min-width: 821px) {
-
-  .hero {
-    height: 430px !important;
-    min-height: 430px !important;
-    overflow: hidden !important;
-  }
-
-  .hero .wrap {
-    width: 100% !important;
-    max-width: none !important;
-    height: 100% !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    display: grid !important;
-    grid-template-columns: 63.5% 36.5% !important;
-
-    gap: 0 !important;
-    zoom: 1 !important;
-  }
-
-  .hero .txt {
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-
-    padding: 35px clamp(35px, 5vw, 75px) 35px clamp(40px, 8.3vw, 100px) !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: flex-start !important;
-
-    box-sizing: border-box !important;
-  }
-
-  .hero .eyebrow {
-    margin-bottom: 14px !important;
-    font-size: 10px !important;
-    letter-spacing: 2px !important;
-  }
-
-  .hero h1 {
-    width: 100% !important;
-    max-width: 440px !important;
-
-    margin: 0 0 18px !important;
-
-    font-size: clamp(42px, 4vw, 48px) !important;
-    line-height: 1.02 !important;
-    letter-spacing: -1.5px !important;
-  }
-
-  .hero .lead {
-    max-width: 390px !important;
-
-    margin: 0 0 22px !important;
-
-    font-size: 14px !important;
-    line-height: 1.6 !important;
-  }
-
-  .hero .cta .btn {
-    min-height: 46px !important;
-    padding: 12px 24px !important;
-    font-size: 13px !important;
-  }
-
-  .hero .photo {
-    width: 100% !important;
-    height: 100% !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    border-radius: 0 !important;
-    overflow: hidden !important;
-  }
-
-  .hero .photo img {
-    width: 100% !important;
-    height: 100% !important;
-
-    object-fit: cover !important;
-    object-position: center 20% !important;
-  }
-
-}
-
-/* =========================================
-   TABLETS
-========================================= */
-
-@media (min-width: 821px) and (max-width: 1100px) {
-
-  .hero .wrap {
-    grid-template-columns: 60% 40% !important;
-  }
-
-  .hero .txt {
-    padding-left: 40px !important;
-    padding-right: 25px !important;
-  }
-
-  .hero h1 {
-    font-size: 42px !important;
-  }
-
-}
-
+nO CELULULAR MANTENHA COMO ESTÁ
