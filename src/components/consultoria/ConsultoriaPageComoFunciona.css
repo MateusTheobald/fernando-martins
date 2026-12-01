@@ -13,13 +13,31 @@
   margin: 0 auto;
 }
 
-.consultoria-como-funciona h2 {
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.consultoria-como-funciona-header {
+  margin-bottom: 44px;
+}
+
+.consultoria-como-funciona-header span {
+  display: block;
+  color: #39866e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.consultoria-como-funciona-header h2 {
   color: #1d4b59;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(32px, 4vw, 44px);
+  font-size: clamp(30px, 4vw, 42px);
   font-weight: 800;
-  line-height: 1.15;
-  margin: 0 0 44px;
+  line-height: 1.2;
+  margin: 0;
 }
 
 /* =========================================
@@ -85,24 +103,32 @@
 }
 
 /* =========================================
-   TÍTULOS
+   TÍTULOS DOS CARDS
 ========================================= */
 
 .consultoria-como-funciona .step h3 {
   width: 100%;
   min-width: 0;
 
-  color: #1d4b59;
+  color: #39866e;
   font-family: "Manrope", sans-serif;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 800;
   line-height: 1.25;
 
   margin: 0 0 9px;
 
   white-space: normal;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
   word-break: normal;
+}
+
+/* Acompanhamento sempre em uma linha */
+
+.consultoria-como-funciona .step:last-child h3 {
+  white-space: nowrap;
+  font-size: clamp(15px, 1.45vw, 20px);
+  letter-spacing: -0.6px;
 }
 
 /* =========================================
@@ -135,25 +161,31 @@
     width: calc(100% - 40px);
   }
 
-  .consultoria-como-funciona h2 {
-    font-size: 34px;
+  .consultoria-como-funciona-header {
     margin-bottom: 28px;
+  }
+
+  .consultoria-como-funciona-header h2 {
+    font-size: 30px;
   }
 
   .consultoria-como-funciona .steps {
     grid-template-columns: 1fr;
     gap: 16px;
-    margin-top: 0;
   }
 
   .consultoria-como-funciona .step {
-    width: 100%;
     height: 230px;
     padding: 23px;
   }
 
   .consultoria-como-funciona .step h3 {
     font-size: 21px;
+  }
+
+  .consultoria-como-funciona .step:last-child h3 {
+    font-size: 21px;
+    white-space: nowrap;
   }
 
   .consultoria-como-funciona .step p {
@@ -173,6 +205,10 @@
 
   .consultoria-como-funciona .step h3 {
     font-size: 20px;
+  }
+
+  .consultoria-como-funciona .step:last-child h3 {
+    font-size: 19px;
   }
 
   .consultoria-como-funciona .step p {
