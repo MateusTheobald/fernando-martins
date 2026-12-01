@@ -1,4 +1,3 @@
-
 import "./CursoPageBanner.css";
 
 const markup = `
@@ -7,7 +6,9 @@ const markup = `
 
     <div class="txt">
 
-      <span class="eyebrow">CURSO DIGITAL</span>
+      <span class="eyebrow">
+        CURSO DIGITAL
+      </span>
 
       <h1>
         Revolução Financeira
@@ -15,8 +16,8 @@ const markup = `
       </h1>
 
       <p class="lead">
-        Método criado com base em mais de 500 famílias atendidas,
-        e você pode começar a sua revolução agora.
+        O método que uso com as minhas famílias de consultoria,
+        em formato de curso, para você começar hoje.
       </p>
 
       <div class="cta">
@@ -32,8 +33,8 @@ const markup = `
 
     <div class="photo">
       <img
-        alt="Fernando Martins"
-        src="/assets/4bb2d9e3f384.jpg"
+        alt="Fernando Martins com microfone"
+        src="/assets/eb57d06a22b2.jpg"
       />
     </div>
 
