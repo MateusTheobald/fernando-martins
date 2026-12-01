@@ -59,7 +59,7 @@ const markup = `
       </span>
 
       <h1>
-        Um plano feito para a sua família e
+        Um plano feito para sua família e
         <span> um ano de acompanhamento </span>
         direto comigo.
       </h1>
