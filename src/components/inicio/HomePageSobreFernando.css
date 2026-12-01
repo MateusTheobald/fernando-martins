@@ -96,39 +96,6 @@
   line-height: 1.8;
 }
 
-/* =========================================
-   INDICADORES
-========================================= */
-
-.sobre-fernando-indicadores {
-  display: flex;
-  align-items: center;
-  gap: 42px;
-
-  margin-top: 27px;
-}
-
-.sobre-fernando-indicador {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.sobre-fernando-indicador strong {
-  color: #ffffff;
-
-  font-family: 'Manrope', sans-serif;
-  font-size: 29px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.sobre-fernando-indicador span {
-  color: #b9d0d2;
-
-  font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
-}
 
 /* =========================================
    LINK
