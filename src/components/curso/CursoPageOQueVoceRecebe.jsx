@@ -1,17 +1,83 @@
+import { useEffect, useRef } from "react";
 import "./CursoPageOQueVoceRecebe.css";
 
-const markup = `<section>
-<div class="wrap">
-<h2>O que você leva</h2>
-<div class="doors">
-<div class="door"><h3>24 aulas</h3><p>12 aulas teóricas e 12 práticas, para entender e já aplicar no mesmo dia.</p></div>
-<div class="door"><h3>11 ferramentas</h3><p>Planilhas e simuladores prontos para organizar, quitar dívidas e investir.</p></div>
-<div class="door"><h3>30 dias</h3><p>Um caminho com começo, meio e fim para sair do piloto automático.</p></div>
-</div>
-<div style="margin-top:44px"><a class="btn lg" data-note="→ Página de vendas (/revolucao-financeira)" href="#/revolucao-financeira">Ver tudo sobre o curso</a></div>
-</div>
-</section>`;
+const cards = [
+  {
+    numero: "23",
+    titulo: "aulas",
+    descricao:
+      "12 aulas teóricas e 11 práticas, para entender e já aplicar no mesmo dia.",
+  },
+  {
+    numero: "11",
+    titulo: "ferramentas",
+    descricao:
+      "Ferramentas práticas e prontas para usar, uma para cada etapa: perfil financeiro, mapa do propósito, 3 contas, vazamentos, negociação, segunda fonte de renda e blindagem contra crises.",
+  },
+  {
+    numero: "30",
+    titulo: "dias",
+    descricao:
+      "Um caminho com começo, meio e fim para sair do piloto automático.",
+  },
+];
 
 export default function CursoPageOQueVoceRecebe() {
-  return <div dangerouslySetInnerHTML={{ __html: markup }} />;
+  const trackRef = useRef(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const intervalo = setInterval(() => {
+      if (window.innerWidth > 820) return;
+
+      const largura = track.clientWidth;
+      if (!largura) return;
+
+      const atual = Math.round(track.scrollLeft / largura);
+      const proximo = (atual + 1) % cards.length;
+
+      track.scrollTo({
+        left: proximo * largura,
+        behavior: "smooth",
+      });
+    }, 4500);
+
+    return () => clearInterval(intervalo);
+  }, []);
+
+  return (
+    <section className="curso-leva">
+      <div className="curso-leva__wrap">
+
+        <div className="curso-leva__heading">
+          <span className="curso-leva__eyebrow">
+            O QUE VOCÊ LEVA
+          </span>
+
+          <h2>
+            Um caminho completo, do primeiro dia ao plano pronto.
+          </h2>
+        </div>
+
+        <div className="curso-leva__track" ref={trackRef}>
+          {cards.map((card, index) => (
+            <article className="curso-leva__card" key={index}>
+              <h3>{card.numero}</h3>
+              <strong>{card.titulo}</strong>
+              <p>{card.descricao}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="curso-leva__cta">
+          <a href="#/revolucao-financeira">
+            Ver tudo sobre o curso
+          </a>
+        </div>
+
+      </div>
+    </section>
+  );
 }
