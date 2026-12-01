@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import "./CursoPageOQueVoceRecebe.css";
 
 const cards = [
@@ -24,6 +25,16 @@ const cards = [
 
 export default function CursoPageOQueVoceRecebe() {
   const trackRef = useRef(null);
+  const [progresso, setProgresso] = useState(0);
+
+  function atualizarProgresso() {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const maxScroll = track.scrollWidth - track.clientWidth;
+
+    setProgresso(maxScroll > 0 ? track.scrollLeft / maxScroll : 0);
+  }
 
   useEffect(() => {
     const track = trackRef.current;
@@ -61,7 +72,11 @@ export default function CursoPageOQueVoceRecebe() {
           </h2>
         </div>
 
-        <div className="curso-leva__track" ref={trackRef}>
+        <div
+          className="curso-leva__track"
+          ref={trackRef}
+          onScroll={atualizarProgresso}
+        >
           {cards.map((card, index) => (
             <article className="curso-leva__card" key={index}>
               <h3>{card.numero}</h3>
@@ -69,6 +84,16 @@ export default function CursoPageOQueVoceRecebe() {
               <p>{card.descricao}</p>
             </article>
           ))}
+        </div>
+
+        {/* INDICADOR DE ROLAGEM MOBILE */}
+        <div className="curso-leva__progress">
+          <div
+            className="curso-leva__progress-thumb"
+            style={{
+              transform: `translateX(${progresso * 200}%)`,
+            }}
+          />
         </div>
 
         <div className="curso-leva__cta">
