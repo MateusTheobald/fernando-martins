@@ -1,3 +1,4 @@
+
 import "./SobrePageBanner.css";
 
 const markup = `
@@ -8,23 +9,24 @@ const markup = `
     <div class="sobre-fernando-foto">
       <img
         src="/assets/4bb2d9e3f384.jpg"
-        alt="Retrato de Fernando Martins"
+        alt="Fernando Martins"
       />
     </div>
 
     <div class="sobre-fernando-conteudo">
 
       <span class="sobre-fernando-eyebrow">
-        SOBRE FERNANDO MARTINS
+        SOBRE FERNANDO MARTINS · PLANEJADOR FINANCEIRO
       </span>
 
-      <h2>
-        Sou Fernando Martins
-      </h2>
+      <h1>
+        Planejar não é cortar sonhos.
+        <em>É dar data para eles.</em>
+      </h1>
 
       <p class="sobre-fernando-descricao">
-        Consultor financeiro pessoal. Meu trabalho é ajudar você
-        a conquistar mais e parar de patinar.
+        Ajudo famílias a sair do aperto e transformar sonhos
+        em um plano com prazo para acontecer.
       </p>
 
     </div>
