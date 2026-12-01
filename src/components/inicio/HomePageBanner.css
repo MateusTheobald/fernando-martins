@@ -242,7 +242,7 @@
     display: block !important;
     width: 100%;
 
-    margin: 0 0 2px !important;
+    margin: 0 0 1px !important;
     padding: 0 !important;
 
     color: #63a58e;
@@ -270,7 +270,7 @@
     line-height: 1.08;
     letter-spacing: -1.5px;
 
-    margin: 0 0 3px;
+    margin: 0 0 1px;
   }
 
   .hero h1 em {
