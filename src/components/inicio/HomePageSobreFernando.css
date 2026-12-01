@@ -1,3 +1,275 @@
-/* Estilos específicos de HomePageSobreFernando.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   SOBRE FERNANDO
+========================================= */
+
+.sobre-fernando {
+  width: 100%;
+  padding: 76px 24px;
+
+  box-sizing: border-box;
+
+  background: #1d4b59;
+  color: #ffffff;
+}
+
+.sobre-fernando-container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+}
+
+/* =========================================
+   FOTO
+========================================= */
+
+.sobre-fernando-foto {
+  width: 100%;
+  height: 320px;
+
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.sobre-fernando-foto img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.sobre-fernando-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sobre-fernando-eyebrow {
+  display: block;
+  margin-bottom: 13px;
+
+  color: #72b49a;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* TÍTULO */
+
+.sobre-fernando-conteudo h2 {
+  margin: 0 0 16px;
+
+  color: #ffffff;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(27px, 3.5vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+/* DESCRIÇÃO */
+
+.sobre-fernando-descricao {
+  max-width: 650px;
+  margin: 0;
+
+  color: #d6e2e3;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   INDICADORES
+========================================= */
+
+.sobre-fernando-indicadores {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+
+  margin-top: 27px;
+}
+
+.sobre-fernando-indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sobre-fernando-indicador strong {
+  color: #ffffff;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sobre-fernando-indicador span {
+  color: #b9d0d2;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+}
+
+/* =========================================
+   LINK
+========================================= */
+
+.sobre-fernando-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 27px;
+
+  color: #ff806b;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+
+  transition:
+    color .2s ease,
+    gap .2s ease;
+}
+
+.sobre-fernando-link:hover {
+  color: #ffab9c;
+  gap: 13px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 800px) {
+
+  .sobre-fernando {
+    padding: 65px 24px;
+  }
+
+  .sobre-fernando-container {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .sobre-fernando-foto {
+    height: 290px;
+  }
+
+  .sobre-fernando-indicadores {
+    gap: 25px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .sobre-fernando {
+    padding: 55px 20px 60px;
+  }
+
+  .sobre-fernando-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .sobre-fernando-foto {
+    width: 100%;
+    max-width: 360px;
+    height: 340px;
+
+    margin: 0 auto;
+
+    border-radius: 13px;
+  }
+
+  .sobre-fernando-conteudo {
+    width: 100%;
+  }
+
+  .sobre-fernando-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.7px;
+  }
+
+  .sobre-fernando-conteudo h2 {
+    font-size: 29px;
+    margin-bottom: 14px;
+  }
+
+  .sobre-fernando-descricao {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .sobre-fernando-indicadores {
+    width: 100%;
+    gap: 35px;
+
+    margin-top: 25px;
+  }
+
+  .sobre-fernando-indicador strong {
+    font-size: 27px;
+  }
+
+  .sobre-fernando-indicador span {
+    font-size: 11px;
+  }
+
+  .sobre-fernando-link {
+    margin-top: 25px;
+  }
+
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .sobre-fernando {
+    padding: 45px 17px 50px;
+  }
+
+  .sobre-fernando-foto {
+    height: 300px;
+  }
+
+  .sobre-fernando-conteudo h2 {
+    font-size: 26px;
+  }
+
+  .sobre-fernando-indicadores {
+    gap: 24px;
+  }
+
+}
