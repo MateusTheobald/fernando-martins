@@ -1,3 +1,4 @@
+
 /* =========================================
    HOME BANNER — DESKTOP
 ========================================= */
@@ -54,7 +55,7 @@
 .hero .eyebrow {
   display: block;
 
-  margin: 0 0 14px;
+  margin: 0 0 6px;
 
   color: #63a58e;
 
@@ -236,17 +237,24 @@
   /* PLANEJADOR FINANCEIRO MOBILE */
 
   .hero .txt .eyebrow {
-  display: block !important;
-  margin: 0 0 3px !important;
-  padding: 0 !important;
-  line-height: 1.2 !important;
+    grid-area: eyebrow;
 
-  color: #63a58e;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
+    display: block !important;
+    width: 100%;
+
+    margin: 0 0 2px !important;
+    padding: 0 !important;
+
+    color: #63a58e;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    line-height: 1.2;
+
+    text-align: center !important;
+    text-transform: uppercase;
+  }
 
   /* TÍTULO */
 
@@ -262,7 +270,7 @@
     line-height: 1.08;
     letter-spacing: -1.5px;
 
-    margin: 0 0 12px;
+    margin: 0 0 3px;
   }
 
   .hero h1 em {
@@ -434,12 +442,12 @@
 
   .hero .eyebrow {
     font-size: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 2px !important;
   }
 
   .hero h1 {
     font-size: 35px;
-    margin-bottom: 10px;
+    margin-bottom: 3px;
   }
 
   .hero .photo {
@@ -476,12 +484,12 @@
   }
 
   .hero .eyebrow {
-    margin-bottom: 5px;
+    margin-bottom: 2px !important;
   }
 
   .hero h1 {
     font-size: 35px;
-    margin-bottom: 8px;
+    margin-bottom: 3px;
   }
 
   .hero .photo {
