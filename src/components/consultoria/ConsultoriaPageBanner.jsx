@@ -31,13 +31,26 @@ const markup = `
         />
       </div>
 
+      <!-- IDENTIFICAÇÃO MOBILE -->
+
+      <span class="consultoria-hero-eyebrow-mobile">
+        PLANEJAMENTO FINANCEIRO
+      </span>
+
+      <p class="consultoria-hero-descricao-mobile">
+        Junto com o plano, você aprende o porquê de cada decisão,
+        para poder decidir sozinho no futuro.
+      </p>
+
+      <!-- LEGENDA DESKTOP -->
+
       <div class="consultoria-hero-legenda">
         Famílias que já deram data aos seus sonhos
       </div>
 
     </div>
 
-    <!-- TEXTO -->
+    <!-- CONTEÚDO -->
 
     <div class="consultoria-hero-conteudo">
 
@@ -51,7 +64,7 @@ const markup = `
         direto comigo.
       </h1>
 
-      <p>
+      <p class="consultoria-hero-descricao">
         Junto com o plano, você aprende o porquê de cada
         decisão, para poder decidir sozinho no futuro.
       </p>
