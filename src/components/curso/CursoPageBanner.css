@@ -1,3 +1,255 @@
-/* Estilos específicos de CursoPageBanner.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   BANNER DO CURSO — REVOLUÇÃO FINANCEIRA
+========================================= */
+
+.curso-hero {
+  width: 100%;
+  min-height: 420px;
+
+  display: grid;
+  grid-template-columns: 59% 41%;
+
+  background: #1d4b59;
+  overflow: hidden;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.curso-hero-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  padding: 65px max(40px, calc((100vw - 1050px) / 2));
+
+  box-sizing: border-box;
+}
+
+.curso-hero-eyebrow {
+  display: block;
+  margin-bottom: 16px;
+
+  color: #39866e;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* TÍTULO */
+
+.curso-hero-conteudo h1 {
+  max-width: 590px;
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+}
+
+.curso-hero-conteudo h1 span {
+  display: block;
+  color: #ff684f;
+}
+
+/* DESCRIÇÃO */
+
+.curso-hero-conteudo p {
+  max-width: 490px;
+  margin: 20px 0 0;
+
+  color: #d3e2e4;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   BOTÃO
+========================================= */
+
+.curso-hero-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+  margin-top: 23px;
+  padding: 0 27px;
+
+  box-sizing: border-box;
+
+  color: #ffffff;
+  background: #ff684f;
+
+  border-radius: 30px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+
+  transition:
+    background .25s ease,
+    transform .25s ease;
+}
+
+.curso-hero-botao:hover {
+  background: #f45a43;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   FOTO
+========================================= */
+
+.curso-hero-foto {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+
+  overflow: hidden;
+}
+
+.curso-hero-foto img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .curso-hero {
+    grid-template-columns: 56% 44%;
+    min-height: 390px;
+  }
+
+  .curso-hero-conteudo {
+    padding: 50px 30px;
+  }
+
+  .curso-hero-conteudo h1 {
+    font-size: 36px;
+  }
+
+  .curso-hero-conteudo p {
+    font-size: 14px;
+  }
+
+  .curso-hero-foto,
+  .curso-hero-foto img {
+    min-height: 390px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .curso-hero {
+    display: flex;
+    flex-direction: column;
+
+    min-height: auto;
+  }
+
+  .curso-hero-conteudo {
+    order: 1;
+
+    width: 100%;
+    padding: 48px 22px 36px;
+  }
+
+  .curso-hero-eyebrow {
+    margin-bottom: 13px;
+    font-size: 10px;
+  }
+
+  .curso-hero-conteudo h1 {
+    max-width: 430px;
+
+    font-size: clamp(34px, 9vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -1px;
+  }
+
+  .curso-hero-conteudo p {
+    max-width: 430px;
+    margin-top: 17px;
+
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .curso-hero-botao {
+    min-height: 45px;
+    margin-top: 21px;
+    padding: 0 23px;
+
+    font-size: 13px;
+  }
+
+  .curso-hero-foto {
+    order: 2;
+
+    width: 100%;
+    height: 340px;
+    min-height: 340px;
+  }
+
+  .curso-hero-foto img {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+
+    object-position: center 15%;
+  }
+
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .curso-hero-conteudo {
+    padding: 42px 18px 32px;
+  }
+
+  .curso-hero-conteudo h1 {
+    font-size: 32px;
+  }
+
+  .curso-hero-foto {
+    height: 300px;
+    min-height: 300px;
+  }
+
+  .curso-hero-foto img {
+    min-height: 300px;
+  }
+
+}
