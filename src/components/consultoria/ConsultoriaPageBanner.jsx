@@ -1,9 +1,43 @@
+
 import "./ConsultoriaPageBanner.css";
 
 const markup = `
 <section class="consultoria-hero">
 
   <div class="consultoria-hero-container">
+
+    <!-- COLAGEM DE FOTOS -->
+
+    <div class="consultoria-hero-fotos">
+
+      <div class="consultoria-hero-foto consultoria-hero-foto-1">
+        <img
+          src="/assets/consultoria-familia-1.webp"
+          alt="Fernando em reunião online com uma família"
+        />
+      </div>
+
+      <div class="consultoria-hero-foto consultoria-hero-foto-2">
+        <img
+          src="/assets/consultoria-familia-2.webp"
+          alt="Fernando conversando com clientes em reunião online"
+        />
+      </div>
+
+      <div class="consultoria-hero-foto consultoria-hero-foto-3">
+        <img
+          src="/assets/consultoria-familia-3.webp"
+          alt="Fernando em acompanhamento com uma família"
+        />
+      </div>
+
+      <div class="consultoria-hero-legenda">
+        Famílias que já deram data aos seus sonhos
+      </div>
+
+    </div>
+
+    <!-- TEXTO -->
 
     <div class="consultoria-hero-conteudo">
 
@@ -33,35 +67,6 @@ const markup = `
         >
           Quero meu Diagnóstico
         </a>
-      </div>
-
-    </div>
-
-    <div class="consultoria-hero-fotos">
-
-      <div class="consultoria-hero-foto consultoria-hero-foto-1">
-        <img
-          src="/assets/consultoria-familia-1.webp"
-          alt="Fernando em reunião online com uma família"
-        />
-      </div>
-
-      <div class="consultoria-hero-foto consultoria-hero-foto-2">
-        <img
-          src="/assets/consultoria-familia-2.webp"
-          alt="Fernando conversando com clientes em reunião online"
-        />
-      </div>
-
-      <div class="consultoria-hero-foto consultoria-hero-foto-3">
-        <img
-          src="/assets/consultoria-familia-3.webp"
-          alt="Fernando em acompanhamento com uma família"
-        />
-      </div>
-
-      <div class="consultoria-hero-legenda">
-        Famílias que já deram data aos seus sonhos
       </div>
 
     </div>
