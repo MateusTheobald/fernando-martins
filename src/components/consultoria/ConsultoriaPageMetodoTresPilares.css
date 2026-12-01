@@ -1,3 +1,463 @@
-/* Estilos específicos de ConsultoriaPageMetodoTresPilares.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   MÉTODO DOS TRÊS PILARES
+========================================= */
+
+.metodo-pilares {
+  --metodo-bg: #1d4b59;
+  --metodo-verde: #39866e;
+  --metodo-coral: #ff684f;
+  --metodo-claro: #fbfaf6;
+  --metodo-texto: #204956;
+  --metodo-linha: rgba(174, 210, 210, .55);
+
+  width: 100%;
+  padding: 76px 24px 68px;
+  box-sizing: border-box;
+  background: var(--metodo-bg);
+  overflow: hidden;
+}
+
+.metodo-pilares-container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.metodo-pilares-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.metodo-pilares-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+
+  color: var(--metodo-verde);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.metodo-pilares-header h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+/* =========================================
+   CARDS - DIMENSÕES DESKTOP
+========================================= */
+
+.metodo-card {
+  width: 100%;
+  height: 160px;
+  min-height: 160px;
+
+  padding: 22px;
+
+  box-sizing: border-box;
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.metodo-card h3 {
+  margin: 0 0 10px;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.metodo-card p {
+  margin: 0;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* CARD CORAL */
+
+.metodo-card-destaque {
+  color: #ffffff;
+  background: var(--metodo-coral);
+  text-align: center;
+  align-items: center;
+}
+
+.metodo-card-destaque h3 {
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.metodo-card-destaque p {
+  max-width: 260px;
+  color: rgba(255, 255, 255, .95);
+}
+
+/* CARDS CLAROS */
+
+.metodo-card-claro {
+  color: var(--metodo-texto);
+  background: var(--metodo-claro);
+}
+
+.metodo-card-claro h3 {
+  color: var(--metodo-texto);
+}
+
+.metodo-card-claro p {
+  color: #555e5d;
+}
+
+/* =========================================
+   DIAGRAMA DESKTOP
+========================================= */
+
+.metodo-desktop {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* CARD SUPERIOR */
+
+.metodo-desktop > .metodo-card {
+  width: calc((100% - 36px) / 2);
+}
+
+/* =========================================
+   CONEXÕES EM Y
+========================================= */
+
+.metodo-conexoes {
+  position: relative;
+
+  width: 100%;
+  height: 56px;
+
+  flex-shrink: 0;
+}
+
+.metodo-conexoes span {
+  position: absolute;
+  display: block;
+  background: var(--metodo-linha);
+}
+
+/* LINHA CENTRAL */
+
+.metodo-linha-central {
+  top: 0;
+  left: 50%;
+
+  width: 1px;
+  height: 28px;
+}
+
+/* LINHA HORIZONTAL */
+
+.metodo-linha-horizontal {
+  top: 28px;
+  left: 25%;
+  right: 25%;
+
+  height: 1px;
+}
+
+/* RAMIFICAÇÃO ESQUERDA */
+
+.metodo-linha-esquerda {
+  top: 28px;
+  left: 25%;
+
+  width: 1px;
+  height: 28px;
+}
+
+/* RAMIFICAÇÃO DIREITA */
+
+.metodo-linha-direita {
+  top: 28px;
+  right: 25%;
+
+  width: 1px;
+  height: 28px;
+}
+
+/* =========================================
+   CARDS INFERIORES
+========================================= */
+
+.metodo-desktop-base {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+
+/* =========================================
+   BOTÃO
+========================================= */
+
+.metodo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  min-width: 160px;
+  min-height: 42px;
+
+  margin: 32px auto 0;
+  padding: 0 20px;
+
+  box-sizing: border-box;
+
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 30px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    transform .25s ease;
+}
+
+.metodo-link:hover {
+  background: rgba(255, 255, 255, .10);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   MOBILE OCULTO NO DESKTOP
+========================================= */
+
+.metodo-mobile {
+  display: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 800px) and (min-width: 601px) {
+
+  .metodo-pilares {
+    padding: 68px 24px 60px;
+  }
+
+  .metodo-desktop {
+    max-width: 680px;
+  }
+
+  .metodo-desktop-base {
+    gap: 26px;
+  }
+
+  .metodo-card {
+    padding: 19px;
+  }
+
+  .metodo-card h3 {
+    font-size: 15px;
+  }
+
+  .metodo-card p {
+    font-size: 12px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .metodo-pilares {
+    padding: 58px 0 52px;
+  }
+
+  .metodo-pilares-header {
+    padding: 0 20px;
+    margin-bottom: 32px;
+  }
+
+  .metodo-pilares-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .metodo-pilares-header h2 {
+    max-width: 360px;
+    margin: 0 auto;
+
+    font-size: 29px;
+    line-height: 1.2;
+    letter-spacing: -.8px;
+  }
+
+  /* ESCONDE O DIAGRAMA DESKTOP */
+
+  .metodo-desktop {
+    display: none;
+  }
+
+  /* MOSTRA O CARROSSEL */
+
+  .metodo-mobile {
+    display: block;
+    width: 100%;
+  }
+
+  .metodo-mobile-track {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+
+    width: 100%;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+  }
+
+  .metodo-mobile-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* CADA PÁGINA OCUPA A LARGURA DA TELA */
+
+  .metodo-mobile-item {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+
+    padding: 0 20px;
+    box-sizing: border-box;
+
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* CARDS MOBILE COM TAMANHO IGUAL */
+
+  .metodo-mobile-item .metodo-card {
+    width: 100%;
+    height: 200px;
+    min-height: 200px;
+
+    padding: 24px;
+
+    border-radius: 12px;
+  }
+
+  .metodo-mobile-item .metodo-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+  }
+
+  .metodo-mobile-item .metodo-card p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .metodo-mobile-item .metodo-card-destaque p {
+    max-width: 270px;
+  }
+
+  /* INDICADORES */
+
+  .metodo-mobile-indicador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 19px;
+  }
+
+  .metodo-dot {
+    width: 7px;
+    height: 7px;
+
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, .35);
+
+    cursor: pointer;
+    transition: all .25s ease;
+  }
+
+  .metodo-dot.ativo {
+    width: 21px;
+    background: var(--metodo-coral);
+  }
+
+  .metodo-link {
+    margin-top: 28px;
+  }
+
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .metodo-pilares {
+    padding-top: 48px;
+  }
+
+  .metodo-pilares-header h2 {
+    font-size: 26px;
+  }
+
+  .metodo-mobile-item .metodo-card {
+    height: 200px;
+    min-height: 200px;
+    padding: 20px;
+  }
+
+}
