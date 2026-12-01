@@ -1,3 +1,4 @@
+
 /* =========================================
    MÉTODO DOS TRÊS PILARES
 ========================================= */
@@ -29,7 +30,7 @@
 
 .metodo-pilares-header {
   text-align: center;
-  margin-bottom: 42px;
+  margin-bottom: 36px;
 }
 
 .metodo-pilares-eyebrow {
@@ -57,15 +58,15 @@
 }
 
 /* =========================================
-   CARDS - DIMENSÕES PADRÃO
+   CARDS - DIMENSÕES DESKTOP
 ========================================= */
 
 .metodo-card {
   width: 100%;
-  height: 190px;
-  min-height: 190px;
+  height: 160px;
+  min-height: 160px;
 
-  padding: 25px;
+  padding: 22px;
 
   box-sizing: border-box;
   border-radius: 10px;
@@ -77,10 +78,10 @@
 }
 
 .metodo-card h3 {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 
   font-family: 'Manrope', sans-serif;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 800;
   line-height: 1.35;
 }
@@ -89,8 +90,8 @@
   margin: 0;
 
   font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 /* CARD CORAL */
@@ -104,11 +105,11 @@
 
 .metodo-card-destaque h3 {
   color: #ffffff;
-  font-size: 18px;
+  font-size: 17px;
 }
 
 .metodo-card-destaque p {
-  max-width: 280px;
+  max-width: 260px;
   color: rgba(255, 255, 255, .95);
 }
 
@@ -128,12 +129,12 @@
 }
 
 /* =========================================
-   DESKTOP
+   DIAGRAMA DESKTOP
 ========================================= */
 
 .metodo-desktop {
   width: 100%;
-  max-width: 870px;
+  max-width: 760px;
   margin: 0 auto;
 
   display: flex;
@@ -141,18 +142,22 @@
   align-items: center;
 }
 
-/* PRIMEIRO CARD */
+/* CARD SUPERIOR */
 
 .metodo-desktop > .metodo-card {
-  width: calc((100% - 44px) / 2);
+  width: calc((100% - 36px) / 2);
 }
 
-/* CONEXÕES EM Y */
+/* =========================================
+   CONEXÕES EM Y
+========================================= */
 
 .metodo-conexoes {
   position: relative;
+
   width: 100%;
-  height: 66px;
+  height: 56px;
+
   flex-shrink: 0;
 }
 
@@ -167,45 +172,51 @@
 .metodo-linha-central {
   top: 0;
   left: 50%;
+
   width: 1px;
-  height: 33px;
+  height: 28px;
 }
 
 /* LINHA HORIZONTAL */
 
 .metodo-linha-horizontal {
-  top: 33px;
+  top: 28px;
   left: 25%;
   right: 25%;
+
   height: 1px;
 }
 
 /* RAMIFICAÇÃO ESQUERDA */
 
 .metodo-linha-esquerda {
-  top: 33px;
+  top: 28px;
   left: 25%;
+
   width: 1px;
-  height: 33px;
+  height: 28px;
 }
 
 /* RAMIFICAÇÃO DIREITA */
 
 .metodo-linha-direita {
-  top: 33px;
+  top: 28px;
   right: 25%;
+
   width: 1px;
-  height: 33px;
+  height: 28px;
 }
 
-/* CARDS INFERIORES */
+/* =========================================
+   CARDS INFERIORES
+========================================= */
 
 .metodo-desktop-base {
   width: 100%;
 
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 44px;
+  gap: 36px;
 }
 
 /* =========================================
@@ -221,7 +232,7 @@
   min-width: 160px;
   min-height: 42px;
 
-  margin: 38px auto 0;
+  margin: 32px auto 0;
   padding: 0 20px;
 
   box-sizing: border-box;
@@ -265,12 +276,16 @@
     padding: 68px 24px 60px;
   }
 
+  .metodo-desktop {
+    max-width: 680px;
+  }
+
   .metodo-desktop-base {
-    gap: 24px;
+    gap: 26px;
   }
 
   .metodo-card {
-    padding: 20px;
+    padding: 19px;
   }
 
   .metodo-card h3 {
@@ -328,10 +343,10 @@
   .metodo-mobile-track {
     display: flex;
     align-items: stretch;
-    gap: 12px;
+    gap: 0;
 
     width: 100%;
-    padding: 0 20px;
+    padding: 0;
 
     box-sizing: border-box;
 
@@ -349,25 +364,28 @@
     display: none;
   }
 
-  /* CADA ITEM OCUPA A LARGURA VISÍVEL */
+  /* CADA PÁGINA OCUPA A LARGURA DA TELA */
 
   .metodo-mobile-item {
-    flex: 0 0 calc(100vw - 40px);
-    max-width: 560px;
+    flex: 0 0 100%;
+    width: 100%;
     min-width: 0;
+
+    padding: 0 20px;
+    box-sizing: border-box;
 
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
 
-  /* TODOS OS CARDS COM MESMA ALTURA E LARGURA */
+  /* CARDS MOBILE COM TAMANHO IGUAL */
 
   .metodo-mobile-item .metodo-card {
     width: 100%;
-    height: 210px;
-    min-height: 210px;
+    height: 200px;
+    min-height: 200px;
 
-    padding: 25px;
+    padding: 24px;
 
     border-radius: 12px;
   }
@@ -437,8 +455,8 @@
   }
 
   .metodo-mobile-item .metodo-card {
-    height: 210px;
-    min-height: 210px;
+    height: 200px;
+    min-height: 200px;
     padding: 20px;
   }
 
