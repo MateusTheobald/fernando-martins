@@ -1,0 +1,214 @@
+
+/* =========================================
+   PALESTRAS — SOBRE
+========================================= */
+
+.sobre-palestras {
+  width: 100%;
+  padding: 65px 24px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background: #1d4b59;
+  color: #ffffff;
+}
+
+.sobre-palestras__container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+}
+
+/* =========================================
+   FOTO
+========================================= */
+
+.sobre-palestras__foto {
+  width: 100%;
+  height: 320px;
+
+  overflow: hidden;
+  border-radius: 13px;
+}
+
+.sobre-palestras__foto img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.sobre-palestras__conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* TÍTULO */
+
+.sobre-palestras__conteudo h2 {
+  max-width: 600px;
+
+  margin: 0 0 16px;
+
+  color: #ffffff;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(27px, 3.5vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+/* DESCRIÇÃO */
+
+.sobre-palestras__conteudo p {
+  max-width: 600px;
+
+  margin: 0;
+
+  color: #d6e2e3;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   LINK
+========================================= */
+
+.sobre-palestras__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 25px;
+
+  color: #ff806b;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+
+  transition:
+    color .2s ease,
+    gap .2s ease;
+}
+
+.sobre-palestras__link:hover {
+  color: #ffab9c;
+  gap: 13px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 800px) {
+
+  .sobre-palestras {
+    padding: 55px 24px;
+  }
+
+  .sobre-palestras__container {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .sobre-palestras__foto {
+    height: 290px;
+  }
+
+  .sobre-palestras__conteudo h2 {
+    font-size: 30px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .sobre-palestras {
+    padding: 50px 20px 55px;
+  }
+
+  .sobre-palestras__container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .sobre-palestras__foto {
+    width: 100%;
+    max-width: 360px;
+    height: 340px;
+
+    margin: 0 auto;
+
+    border-radius: 13px;
+  }
+
+  .sobre-palestras__conteudo {
+    width: 100%;
+  }
+
+  .sobre-palestras__conteudo h2 {
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .sobre-palestras__conteudo p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .sobre-palestras__link {
+    margin-top: 22px;
+    font-size: 14px;
+  }
+
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .sobre-palestras {
+    padding: 42px 17px 48px;
+  }
+
+  .sobre-palestras__foto {
+    height: 300px;
+  }
+
+  .sobre-palestras__conteudo h2 {
+    font-size: 25px;
+  }
+
+  .sobre-palestras__conteudo p {
+    font-size: 13px;
+  }
+
+}
