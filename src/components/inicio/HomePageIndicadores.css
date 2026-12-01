@@ -1,4 +1,3 @@
-
 /* =========================================
    INDICADORES — HOME
 ========================================= */
@@ -7,31 +6,41 @@
   width: 100%;
   position: relative;
 
-  padding: 32px 24px;
+  padding: 30px 0;
 
   box-sizing: border-box;
+  overflow: hidden;
 
-  background: #142522;
+  background: #ffffff;
 
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid #eeeeee;
+}
+
+.indicadores-viewport {
+  width: 100%;
+  overflow: hidden;
 }
 
 .indicadores-container {
-  width: 100%;
-  max-width: 1200px;
-
-  margin: 0 auto;
-
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-
+  display: flex;
   align-items: center;
 
-  gap: 24px;
+  width: max-content;
+
+  animation: indicadores-loop 28s linear infinite;
+  will-change: transform;
 }
 
+.indicadores:hover .indicadores-container {
+  animation-play-state: paused;
+}
+
+/* =========================================
+   INDICADOR
+========================================= */
+
 .indicador-item {
+  flex: 0 0 280px;
   min-width: 0;
 
   display: flex;
@@ -41,18 +50,20 @@
 
   text-align: center;
 
-  padding: 8px 16px;
+  padding: 10px 24px;
 
   box-sizing: border-box;
+
+  border-right: 1px solid #eeeeee;
 }
 
 .indicador-item h3 {
   margin: 0 0 7px;
 
-  color: #63a58e;
+  color: #39866e;
 
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(19px, 2vw, 26px);
+  font-size: 23px;
   font-weight: 800;
 
   line-height: 1.2;
@@ -62,7 +73,7 @@
 .indicador-item p {
   margin: 0;
 
-  color: #d6e0e2;
+  color: #66736e;
 
   font-family: 'DM Sans', sans-serif;
   font-size: 14px;
@@ -72,18 +83,35 @@
 }
 
 /* =========================================
+   ANIMAÇÃO INFINITA
+========================================= */
+
+@keyframes indicadores-loop {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
    TABLETS
 ========================================= */
 
 @media (max-width: 900px) {
 
   .indicadores {
-    padding: 28px 20px;
+    padding: 26px 0;
   }
 
-  .indicadores-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 16px;
+  .indicador-item {
+    flex-basis: 250px;
+  }
+
+  .indicador-item h3 {
+    font-size: 21px;
   }
 
 }
@@ -95,20 +123,18 @@
 @media (max-width: 520px) {
 
   .indicadores {
-    padding: 24px 16px;
-  }
-
-  .indicadores-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 10px;
+    padding: 20px 0;
   }
 
   .indicador-item {
-    padding: 4px 6px;
+    flex-basis: 220px;
+    min-height: 76px;
+
+    padding: 10px 18px;
   }
 
   .indicador-item h3 {
-    font-size: 17px;
+    font-size: 19px;
     margin-bottom: 5px;
   }
 
@@ -125,16 +151,25 @@
 
 @media (max-width: 360px) {
 
-  .indicadores-container {
-    gap: 20px 6px;
+  .indicador-item {
+    flex-basis: 195px;
+    padding: 10px 14px;
   }
 
   .indicador-item h3 {
-    font-size: 15px;
+    font-size: 17px;
   }
 
-  .indicador-item p {
-    font-size: 11px;
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .indicadores-container {
+    animation: none;
   }
 
 }
