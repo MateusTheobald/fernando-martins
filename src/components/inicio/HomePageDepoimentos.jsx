@@ -1,4 +1,3 @@
-
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./HomePageDepoimentos.css";
 
@@ -36,7 +35,7 @@ export default function HomePageDepoimentos() {
 
   const inicializadoRef = useRef(false);
 
-  // Três cópias completas: anterior, principal e próxima
+  // Três cópias completas para permitir o loop infinito
   const slides = [
     ...depoimentos.map((item, index) => ({
       ...item,
@@ -54,7 +53,7 @@ export default function HomePageDepoimentos() {
     })),
   ];
 
-  // Calcula a posição central do card
+  // Centraliza o card ativo
   const posicionarCard = (numero, animar = true) => {
     const track = trackRef.current;
     if (!track) return;
@@ -132,13 +131,9 @@ export default function HomePageDepoimentos() {
 
     let destino = atual;
 
-    // Chegou à terceira cópia: retorna à cópia central
     if (atual >= TOTAL * 2) {
       destino = atual - TOTAL;
-    }
-
-    // Chegou à primeira cópia: retorna à cópia central
-    else if (atual < TOTAL) {
+    } else if (atual < TOTAL) {
       destino = atual + TOTAL;
     }
 
@@ -147,7 +142,6 @@ export default function HomePageDepoimentos() {
     const track = trackRef.current;
     if (!track) return;
 
-    // O card visualmente é idêntico; apenas troca a cópia
     track.style.transition = "none";
 
     indiceRef.current = destino;
@@ -156,12 +150,10 @@ export default function HomePageDepoimentos() {
 
     setIndice(destino);
 
-    // Restaura a animação para os próximos movimentos
     track.offsetHeight;
     track.style.transition = "transform .75s ease";
   };
 
-  // Identifica qual depoimento original está ativo
   const indiceReal = ((indice % TOTAL) + TOTAL) % TOTAL;
 
   return (
@@ -170,18 +162,18 @@ export default function HomePageDepoimentos() {
       <div className="wrap">
 
         <div className="depoimentos-heading">
-          <h2>Quem já passou por aqui</h2>
+          <span className="depoimentos-eyebrow">
+            QUEM JÁ VIVEU ISSO
+          </span>
 
-          <p>
-            Histórias, experiências e momentos que fazem a diferença.
-          </p>
+          <h2>
+            O que as famílias dizem depois do plano.
+          </h2>
         </div>
 
       </div>
 
       <div className="depoimentos-carousel">
-
-        {/* SETA ANTERIOR */}
 
         <button
           className="depoimentos-arrow prev"
@@ -190,8 +182,6 @@ export default function HomePageDepoimentos() {
         >
           &#8249;
         </button>
-
-        {/* CARROSSEL */}
 
         <div className="depoimentos-viewport">
 
@@ -220,17 +210,9 @@ export default function HomePageDepoimentos() {
                       “
                     </span>
 
-                    <span className="depoimento-label">
-                      {item.titulo}
-                    </span>
-
                     <p className="depoimento-text">
                       {item.texto}
                     </p>
-
-                    <div className="depoimento-signature">
-                      {item.assinatura}
-                    </div>
 
                   </div>
 
@@ -238,6 +220,11 @@ export default function HomePageDepoimentos() {
 
                     <div className="depoimento-avatar">
                       {item.inicial}
+                    </div>
+
+                    <div className="depoimento-identificacao">
+                      <strong>{item.assinatura}</strong>
+                      <span>Cidade ou profissão</span>
                     </div>
 
                   </div>
@@ -250,8 +237,6 @@ export default function HomePageDepoimentos() {
 
         </div>
 
-        {/* SETA PRÓXIMA */}
-
         <button
           className="depoimentos-arrow next"
           onClick={() => navegar(1)}
@@ -261,8 +246,6 @@ export default function HomePageDepoimentos() {
         </button>
 
       </div>
-
-      {/* INDICADORES */}
 
       <div className="depoimentos-dots">
 
