@@ -1,3 +1,287 @@
-/* Estilos específicos de SobrePageMissaoEMetodo.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   MISSÃO E MÉTODO
+========================================= */
+
+.missao-metodo {
+  width: 100%;
+  background: #1d4b59;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.missao-metodo-container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   MINHA MISSÃO
+========================================= */
+
+.missao-metodo-missao {
+  width: 100%;
+  padding: 55px 24px 60px;
+  box-sizing: border-box;
+  text-align: center;
+  background: #1d4b59;
+}
+
+.missao-metodo-eyebrow {
+  display: block;
+  margin-bottom: 15px;
+
+  color: #72b49a;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.missao-metodo-missao h2 {
+  max-width: 850px;
+  margin: 0 auto;
+
+  color: #ffffff;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(25px, 3vw, 35px);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.7px;
+}
+
+.missao-metodo-missao h2 span {
+  color: #f36b53;
+}
+
+/* =========================================
+   NO QUE EU ACREDITO
+========================================= */
+
+.missao-metodo-crencas {
+  width: 100%;
+  padding: 48px 24px 60px;
+  box-sizing: border-box;
+
+  background: #1d4b59;
+  text-align: center;
+}
+
+.missao-metodo-crencas .missao-metodo-eyebrow {
+  margin-bottom: 10px;
+}
+
+.missao-metodo-crencas h3 {
+  margin: 0 0 30px;
+
+  color: #ffffff;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(24px, 2.7vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.missao-metodo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  text-align: left;
+}
+
+.missao-metodo-card {
+  min-height: 125px;
+  padding: 23px 20px;
+
+  box-sizing: border-box;
+
+  background: #fbf9f3;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 13px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.missao-metodo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.missao-metodo-card h4 {
+  margin: 0 0 10px;
+
+  color: #1d4b59;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.missao-metodo-card p {
+  margin: 0;
+
+  color: #586464;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 800px) {
+
+  .missao-metodo-missao {
+    padding: 50px 24px;
+  }
+
+  .missao-metodo-crencas {
+    padding: 42px 24px 50px;
+  }
+
+  .missao-metodo-cards {
+    gap: 14px;
+  }
+
+  .missao-metodo-card {
+    padding: 19px 16px;
+  }
+
+  .missao-metodo-card h4 {
+    font-size: 14px;
+  }
+
+  .missao-metodo-card p {
+    font-size: 12px;
+  }
+
+}
+
+/* =========================================
+   MOBILE - CARROSSEL
+========================================= */
+
+@media (max-width: 600px) {
+
+  .missao-metodo-missao {
+    padding: 48px 22px 42px;
+  }
+
+  .missao-metodo-missao .missao-metodo-eyebrow {
+    font-size: 9px;
+    margin-bottom: 13px;
+  }
+
+  .missao-metodo-missao h2 {
+    font-size: 25px;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+  }
+
+  .missao-metodo-crencas {
+    padding: 35px 0 48px;
+  }
+
+  .missao-metodo-crencas .missao-metodo-eyebrow,
+  .missao-metodo-crencas h3 {
+    margin-left: 22px;
+    margin-right: 22px;
+  }
+
+  .missao-metodo-crencas .missao-metodo-eyebrow {
+    font-size: 9px;
+  }
+
+  .missao-metodo-crencas h3 {
+    font-size: 25px;
+    margin-bottom: 25px;
+  }
+
+  .missao-metodo-cards {
+    display: flex;
+    gap: 14px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 4px 22px 15px;
+
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 22px;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+  }
+
+  .missao-metodo-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .missao-metodo-card {
+    flex: 0 0 82%;
+    min-width: 0;
+    min-height: 145px;
+
+    padding: 24px 21px;
+
+    border-radius: 13px;
+
+    scroll-snap-align: start;
+  }
+
+  .missao-metodo-card h4 {
+    font-size: 16px;
+    margin-bottom: 11px;
+  }
+
+  .missao-metodo-card p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .missao-metodo-missao {
+    padding: 42px 18px 38px;
+  }
+
+  .missao-metodo-missao h2 {
+    font-size: 23px;
+  }
+
+  .missao-metodo-crencas h3 {
+    font-size: 23px;
+  }
+
+  .missao-metodo-card {
+    flex-basis: 86%;
+    padding: 21px 18px;
+  }
+
+}
