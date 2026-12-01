@@ -1,14 +1,17 @@
-
 /* =========================================
    CONSULTORIA — BANNER DESKTOP
 ========================================= */
 
 .consultoria-hero {
-  width: 100%;
-  min-height: 0;
-  padding: 0;
+  --consultoria-header-height: 84px;
 
+  width: 100%;
+  height: calc(100svh - var(--consultoria-header-height));
+  min-height: 480px;
+
+  padding: 0;
   box-sizing: border-box;
+
   overflow: hidden;
 
   background: #1d4b59;
@@ -18,7 +21,7 @@
 .consultoria-hero-container {
   width: 100%;
   max-width: 100%;
-  min-height: clamp(440px, calc(100svh - 84px), 680px);
+  height: 100%;
   margin: 0;
 
   display: grid;
@@ -106,7 +109,7 @@
   align-items: flex-start;
   justify-content: center;
 
-  padding: 45px 45px 45px clamp(40px, 8.3vw, 120px);
+  padding: 30px 35px 45px clamp(40px, 8.3vw, 120px);
 
   box-sizing: border-box;
 }
@@ -115,7 +118,7 @@
 
 .consultoria-hero-eyebrow {
   display: block;
-  margin-bottom: 15px;
+  margin-bottom: 14px;
 
   color: #72b49a;
 
@@ -138,7 +141,7 @@
   color: #ffffff;
 
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(34px, 4vw, 52px);
+  font-size: clamp(34px, 3.8vw, 52px);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -1.5px;
@@ -149,17 +152,17 @@
 }
 
 /* =========================================
-   DESCRIÇÃO
+   DESCRIÇÃO DESKTOP
 ========================================= */
 
-.consultoria-hero-conteudo p {
+.consultoria-hero-descricao {
   max-width: 490px;
-  margin: 18px 0 0;
+  margin: 17px 0 0;
 
   color: #d6e2e3;
 
   font-family: 'DM Sans', sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -168,7 +171,7 @@
 ========================================= */
 
 .consultoria-hero-cta {
-  margin-top: 25px;
+  margin-top: 22px;
 }
 
 .consultoria-hero-cta .btn {
@@ -200,7 +203,7 @@
 }
 
 /* =========================================
-   LEGENDA SOBRE AS FOTOS
+   LEGENDA DESKTOP
 ========================================= */
 
 .consultoria-hero-legenda {
@@ -229,6 +232,13 @@
   z-index: 2;
 }
 
+/* ELEMENTOS EXCLUSIVOS DO MOBILE */
+
+.consultoria-hero-eyebrow-mobile,
+.consultoria-hero-descricao-mobile {
+  display: none;
+}
+
 /* =========================================
    TABLET
 ========================================= */
@@ -237,16 +247,15 @@
 
   .consultoria-hero-container {
     grid-template-columns: 55% 45%;
-    min-height: 420px;
   }
 
   .consultoria-hero-conteudo {
     padding-left: 40px;
-    padding-right: 30px;
+    padding-right: 25px;
   }
 
   .consultoria-hero-conteudo h1 {
-    font-size: 40px;
+    font-size: 39px;
   }
 
 }
@@ -257,13 +266,16 @@
 
 @media (max-width: 800px) and (min-width: 601px) {
 
+  .consultoria-hero {
+    min-height: 420px;
+  }
+
   .consultoria-hero-container {
     grid-template-columns: 55% 45%;
-    min-height: 380px;
   }
 
   .consultoria-hero-conteudo {
-    padding: 35px 25px 35px 30px;
+    padding: 25px 25px 35px 30px;
   }
 
   .consultoria-hero-conteudo h1 {
@@ -271,7 +283,7 @@
     letter-spacing: -1px;
   }
 
-  .consultoria-hero-conteudo p {
+  .consultoria-hero-descricao {
     font-size: 13px;
   }
 
@@ -284,51 +296,46 @@
 @media (max-width: 600px) {
 
   .consultoria-hero {
-    padding: 0;
+    height: calc(100svh - var(--consultoria-header-height));
+    min-height: 0;
+    overflow: hidden;
   }
 
   .consultoria-hero-container {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0;
 
+    height: 100%;
     min-height: 0;
-    height: auto;
   }
 
   /* =====================================
-     FOTOS
+     COLAGEM MOBILE
   ===================================== */
 
   .consultoria-hero-fotos {
     order: 1;
 
+    position: relative;
+
+    flex: 0 0 42%;
     width: 100%;
-    max-width: 100%;
-    height: clamp(185px, 34svh, 260px);
+    height: 42%;
     min-height: 0;
 
-    margin: 0;
-    padding: 0;
-
-    border-radius: 0;
-
     display: grid;
+    grid-template-rows: 1fr 1.15fr 1fr;
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(3, 1fr);
 
     gap: 0;
+    padding: 0;
+    margin: 0;
   }
 
   .consultoria-hero-foto {
     width: 100%;
     height: 100%;
     min-height: 0;
-
-    margin: 0;
-    padding: 0;
-
     border-radius: 0;
   }
 
@@ -341,71 +348,126 @@
   }
 
   /* =====================================
-     TEXTO
+     PLANEJAMENTO FINANCEIRO
+     NO TOPO DA PRIMEIRA FOTO
+  ===================================== */
+
+  .consultoria-hero-eyebrow {
+    display: none;
+  }
+
+  .consultoria-hero-eyebrow-mobile {
+    display: block;
+
+    position: absolute;
+    top: 13px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: calc(100% - 30px);
+
+    color: #ffffff;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+
+    text-shadow: 0 2px 7px rgba(0, 0, 0, 0.75);
+
+    z-index: 3;
+  }
+
+  /* =====================================
+     DESCRIÇÃO NO PÉ DA ÚLTIMA FOTO
+  ===================================== */
+
+  .consultoria-hero-descricao {
+    display: none;
+  }
+
+  .consultoria-hero-descricao-mobile {
+    display: block;
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    margin: 0;
+    padding: 27px 20px 12px;
+
+    color: #ffffff;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    line-height: 1.45;
+    text-align: center;
+
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(0, 0, 0, 0.68)
+    );
+
+    z-index: 2;
+  }
+
+  /* =====================================
+     REMOVE LEGENDA NO MOBILE
+  ===================================== */
+
+  .consultoria-hero-legenda {
+    display: none;
+  }
+
+  /* =====================================
+     TEXTO E BOTÃO MOBILE
   ===================================== */
 
   .consultoria-hero-conteudo {
     order: 2;
 
+    flex: 1;
+    min-height: 0;
     width: 100%;
 
-    padding: 25px 22px 35px;
+    padding: 17px 22px 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
 
     box-sizing: border-box;
-
-    transform: none;
-  }
-
-  .consultoria-hero-eyebrow {
-    margin-bottom: 11px;
-
-    font-size: 9px;
-    letter-spacing: 1.7px;
   }
 
   .consultoria-hero-conteudo h1 {
     max-width: 100%;
 
-    font-size: clamp(30px, 8vw, 38px);
-    line-height: 1.08;
-    letter-spacing: -1px;
-
     margin: 0;
+
+    font-size: clamp(27px, 7.3vw, 35px);
+    line-height: 1.08;
+    letter-spacing: -0.9px;
   }
 
-  .consultoria-hero-conteudo p {
-    max-width: 100%;
-
-    margin: 13px 0 0;
-
-    font-size: 13px;
-    line-height: 1.65;
+  .consultoria-hero-conteudo h1 span {
+    color: #f36b53;
   }
-
-  /* =====================================
-     BOTÃO
-  ===================================== */
 
   .consultoria-hero-cta {
-    margin-top: 20px;
+    margin-top: 16px;
   }
 
   .consultoria-hero-cta .btn {
-    min-height: 43px;
+    min-height: 41px;
+    padding: 0 20px;
     font-size: 12px;
-  }
-
-  /* =====================================
-     LEGENDA
-  ===================================== */
-
-  .consultoria-hero-legenda {
-    bottom: 10px;
-
-    max-width: calc(100% - 25px);
-    padding: 7px 12px;
-
-    font-size: 8px;
   }
 
 }
@@ -417,23 +479,20 @@
 @media (max-width: 360px) {
 
   .consultoria-hero-fotos {
-    height: 185px;
+    flex-basis: 39%;
+    height: 39%;
   }
 
   .consultoria-hero-conteudo {
-    padding: 22px 18px 30px;
+    padding: 13px 18px 17px;
   }
 
   .consultoria-hero-conteudo h1 {
-    font-size: 29px;
-  }
-
-  .consultoria-hero-conteudo p {
-    font-size: 12px;
+    font-size: 27px;
   }
 
   .consultoria-hero-cta {
-    margin-top: 17px;
+    margin-top: 13px;
   }
 
 }
