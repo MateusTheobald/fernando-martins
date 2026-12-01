@@ -4,7 +4,7 @@ import SobrePageHistoria from "../components/sobre/SobrePageHistoria";
 import SobrePagePalestras from "../components/sobre/SobrePagePalestras";
 import SobrePageRedeDeApoio from "../components/sobre/SobrePageRedeDeApoio";
 import SobrePageMissaoEMetodo from "../components/sobre/SobrePageMissaoEMetodo";
-import SobrePageMissaoEMetodo from "../components/sobre/SobrePageChamadaFinal.jsx";
+import SobrePageChamadaFinal from "../components/sobre/SobrePageChamadaFinal";
 
 export default function SobrePage() {
   return (
