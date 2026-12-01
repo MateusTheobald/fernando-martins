@@ -1,4 +1,3 @@
-
 import "./SobrePageBanner.css";
 
 const markup = `
