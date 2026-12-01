@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { SiteHeader, SiteFooter } from "./components/SiteChrome";
 import HomePage from "./pages/HomePage";
+import HomePageIndicadores from "./HomePageIndicadores";
 import SobrePage from "./pages/SobrePage";
 import ConsultoriaPage from "./pages/ConsultoriaPage";
 import PalestrasPage from "./pages/PalestrasPage";
 import CursoPage from "./pages/CursoPage";
 import VendasPage from "./pages/VendasPage";
+
 
 const routes = {
   "/": HomePage,
