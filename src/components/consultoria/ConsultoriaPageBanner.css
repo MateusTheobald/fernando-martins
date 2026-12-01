@@ -1,3 +1,300 @@
-/* Estilos específicos de ConsultoriaPageBanner.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   BANNER CONSULTORIA
+========================================= */
+
+.consultoria-hero {
+  width: 100%;
+  background: #1d4b59;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.consultoria-hero-container {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 320px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 59% 41%;
+  align-items: stretch;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.consultoria-hero-conteudo {
+  padding: 48px 55px 45px max(35px, calc((100vw - 1050px) / 2));
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  box-sizing: border-box;
+}
+
+.consultoria-hero-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+
+  color: #72b49a;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.consultoria-hero-conteudo h1 {
+  max-width: 570px;
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -1.5px;
+}
+
+.consultoria-hero-conteudo h1 span {
+  color: #f36b53;
+}
+
+.consultoria-hero-conteudo p {
+  max-width: 470px;
+  margin: 17px 0 0;
+
+  color: #d6e3e4;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* =========================================
+   BOTÃO
+========================================= */
+
+.consultoria-hero-cta {
+  margin-top: 23px;
+}
+
+.consultoria-hero-cta .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 43px;
+  padding: 0 22px;
+
+  border-radius: 50px;
+  background: #f36b53;
+  color: #ffffff;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.consultoria-hero-cta .btn:hover {
+  background: #df5945;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   FOTOS
+========================================= */
+
+.consultoria-hero-fotos {
+  position: relative;
+
+  min-height: 320px;
+  padding: 0 22px 0 20px;
+
+  display: grid;
+  grid-template-rows: 0.8fr 1.2fr 0.8fr;
+  gap: 8px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.consultoria-hero-foto {
+  width: 100%;
+  min-height: 0;
+
+  overflow: hidden;
+  border-radius: 0 0 10px 10px;
+}
+
+.consultoria-hero-foto-2,
+.consultoria-hero-foto-3 {
+  border-radius: 10px;
+}
+
+.consultoria-hero-foto img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 45%;
+
+  transition: transform .4s ease;
+}
+
+.consultoria-hero-foto:hover img {
+  transform: scale(1.04);
+}
+
+/* =========================================
+   LEGENDA SOBRE AS FOTOS
+========================================= */
+
+.consultoria-hero-legenda {
+  position: absolute;
+  right: 50%;
+  bottom: 13px;
+
+  transform: translateX(50%);
+
+  width: max-content;
+  max-width: calc(100% - 40px);
+
+  padding: 8px 15px;
+
+  background: #ffffff;
+  color: #1d4b59;
+
+  border-radius: 30px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .consultoria-hero-container {
+    grid-template-columns: 55% 45%;
+  }
+
+  .consultoria-hero-conteudo {
+    padding: 40px 30px;
+  }
+
+  .consultoria-hero-conteudo h1 {
+    font-size: clamp(29px, 4vw, 37px);
+  }
+
+  .consultoria-hero-fotos {
+    min-height: 340px;
+    padding-right: 15px;
+    padding-left: 10px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .consultoria-hero-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .consultoria-hero-conteudo {
+    width: 100%;
+    padding: 45px 23px 35px;
+  }
+
+  .consultoria-hero-eyebrow {
+    font-size: 9px;
+    margin-bottom: 13px;
+  }
+
+  .consultoria-hero-conteudo h1 {
+    max-width: 100%;
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: -1px;
+  }
+
+  .consultoria-hero-conteudo p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 16px;
+  }
+
+  .consultoria-hero-cta {
+    margin-top: 23px;
+  }
+
+  .consultoria-hero-fotos {
+    width: 100%;
+    min-height: 340px;
+    height: 340px;
+
+    padding: 0 18px 25px;
+
+    grid-template-rows: 0.8fr 1.2fr 0.8fr;
+    gap: 8px;
+  }
+
+  .consultoria-hero-foto {
+    border-radius: 9px;
+  }
+
+  .consultoria-hero-legenda {
+    bottom: 14px;
+    font-size: 9px;
+    padding: 7px 12px;
+  }
+
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .consultoria-hero-conteudo {
+    padding: 38px 19px 30px;
+  }
+
+  .consultoria-hero-conteudo h1 {
+    font-size: 30px;
+  }
+
+  .consultoria-hero-fotos {
+    height: 310px;
+    min-height: 310px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+}
