@@ -1,9 +1,9 @@
 
 /* =========================================
-   SOBRE FERNANDO
+   REDE DE APOIO
 ========================================= */
 
-.sobre-fernando {
+.sobre-rede-apoio {
   width: 100%;
   padding: 76px 24px;
 
@@ -13,7 +13,7 @@
   color: #1d4b59;
 }
 
-.sobre-fernando-container {
+.sobre-rede-apoio-container {
   width: 100%;
   max-width: 1050px;
   margin: 0 auto;
@@ -28,7 +28,7 @@
    FOTO
 ========================================= */
 
-.sobre-fernando-foto {
+.sobre-rede-apoio-foto {
   width: 100%;
   height: 320px;
 
@@ -36,7 +36,7 @@
   border-radius: 14px;
 }
 
-.sobre-fernando-foto img {
+.sobre-rede-apoio-foto img {
   display: block;
 
   width: 100%;
@@ -50,7 +50,7 @@
    CONTEÚDO
 ========================================= */
 
-.sobre-fernando-conteudo {
+.sobre-rede-apoio-conteudo {
   grid-column: 1;
   grid-row: 1;
 
@@ -59,7 +59,7 @@
   align-items: flex-start;
 }
 
-.sobre-fernando-eyebrow {
+.sobre-rede-apoio-eyebrow {
   display: block;
   margin-bottom: 13px;
 
@@ -74,7 +74,7 @@
 
 /* TÍTULO */
 
-.sobre-fernando-conteudo h2 {
+.sobre-rede-apoio-conteudo h2 {
   margin: 0 0 16px;
 
   color: #174b50;
@@ -88,7 +88,7 @@
 
 /* DESCRIÇÃO */
 
-.sobre-fernando-descricao {
+.sobre-rede-apoio-descricao {
   max-width: 650px;
   margin: 0;
 
@@ -103,7 +103,7 @@
    LINK
 ========================================= */
 
-.sobre-fernando-link {
+.sobre-rede-apoio-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -122,7 +122,7 @@
     gap .2s ease;
 }
 
-.sobre-fernando-link:hover {
+.sobre-rede-apoio-link:hover {
   color: #d95743;
   gap: 13px;
 }
@@ -133,21 +133,17 @@
 
 @media (max-width: 800px) {
 
-  .sobre-fernando {
+  .sobre-rede-apoio {
     padding: 65px 24px;
   }
 
-  .sobre-fernando-container {
+  .sobre-rede-apoio-container {
     grid-template-columns: minmax(0, 1fr) 260px;
     gap: 30px;
   }
 
-  .sobre-fernando-foto {
+  .sobre-rede-apoio-foto {
     height: 290px;
-  }
-
-  .sobre-fernando-indicadores {
-    gap: 25px;
   }
 
 }
@@ -158,18 +154,18 @@
 
 @media (max-width: 600px) {
 
-  .sobre-fernando {
+  .sobre-rede-apoio {
     padding: 55px 20px 60px;
   }
 
-  .sobre-fernando-container {
+  .sobre-rede-apoio-container {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 28px;
   }
 
-  .sobre-fernando-foto {
+  .sobre-rede-apoio-foto {
     width: 100%;
     max-width: 360px;
     height: 340px;
@@ -179,41 +175,26 @@
     border-radius: 13px;
   }
 
-  .sobre-fernando-conteudo {
+  .sobre-rede-apoio-conteudo {
     width: 100%;
   }
 
-  .sobre-fernando-eyebrow {
+  .sobre-rede-apoio-eyebrow {
     font-size: 9px;
     letter-spacing: 1.7px;
   }
 
-  .sobre-fernando-conteudo h2 {
+  .sobre-rede-apoio-conteudo h2 {
     font-size: 29px;
     margin-bottom: 14px;
   }
 
-  .sobre-fernando-descricao {
+  .sobre-rede-apoio-descricao {
     font-size: 14px;
     line-height: 1.75;
   }
 
-  .sobre-fernando-indicadores {
-    width: 100%;
-    gap: 35px;
-
-    margin-top: 25px;
-  }
-
-  .sobre-fernando-indicador strong {
-    font-size: 27px;
-  }
-
-  .sobre-fernando-indicador span {
-    font-size: 11px;
-  }
-
-  .sobre-fernando-link {
+  .sobre-rede-apoio-link {
     margin-top: 25px;
   }
 
@@ -225,20 +206,16 @@
 
 @media (max-width: 360px) {
 
-  .sobre-fernando {
+  .sobre-rede-apoio {
     padding: 45px 17px 50px;
   }
 
-  .sobre-fernando-foto {
+  .sobre-rede-apoio-foto {
     height: 300px;
   }
 
-  .sobre-fernando-conteudo h2 {
+  .sobre-rede-apoio-conteudo h2 {
     font-size: 26px;
-  }
-
-  .sobre-fernando-indicadores {
-    gap: 24px;
   }
 
 }
