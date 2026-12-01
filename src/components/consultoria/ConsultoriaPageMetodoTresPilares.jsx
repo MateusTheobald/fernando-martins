@@ -1,16 +1,174 @@
+
+import { useEffect, useRef, useState } from "react";
 import "./ConsultoriaPageMetodoTresPilares.css";
 
-const markup = `<section class="dark">
-<div class="wrap">
-<h2>A estrutura do seu planejamento</h2>
-<div class="pillars">
-<div class="pillar"><h3>Diagnóstico e comportamento</h3><p>Onde você está hoje e como lida com dinheiro.</p></div>
-<div class="pillar"><h3>Fluxo e objetivo</h3><p>Poupar com propósito: mapa de objetivos e motivo forte.</p></div>
-<div class="pillar"><h3>Proteção e decisão</h3><p>Blindagem do que você construiu e apoio nas decisões.</p></div>
-</div>
-</div>
-</section>`;
+const pilares = [
+  {
+    titulo: "Fluxo e Objetivo",
+    descricao:
+      "Poupar com propósito: seu mapa de objetivos e o motivo forte por trás do plano.",
+    destaque: true,
+  },
+  {
+    titulo: "Diagnóstico e Comportamento",
+    descricao:
+      "Onde você está hoje e como você lida com dinheiro: o ponto de partida que define a abordagem certa para você.",
+    destaque: false,
+  },
+  {
+    titulo: "Proteção e Decisão",
+    descricao:
+      "Blindagem do que você já construiu e apoio para qualquer decisão financeira que aparecer no caminho.",
+    destaque: false,
+  },
+];
+
+function Card({ pilar, destaque = false }) {
+  return (
+    <article
+      className={`metodo-card ${
+        destaque ? "metodo-card-destaque" : "metodo-card-claro"
+      }`}
+    >
+      <h3>{pilar.titulo}</h3>
+      <p>{pilar.descricao}</p>
+    </article>
+  );
+}
 
 export default function ConsultoriaPageMetodoTresPilares() {
-  return <div dangerouslySetInnerHTML={{ __html: markup }} />;
+  const carrosselRef = useRef(null);
+  const indiceRef = useRef(0);
+  const intervaloRef = useRef(null);
+
+  const [indice, setIndice] = useState(0);
+
+  const irParaCard = (novoIndice, comportamento = "smooth") => {
+    const container = carrosselRef.current;
+
+    if (!container) return;
+
+    container.scrollTo({
+      left: novoIndice * container.clientWidth,
+      behavior: comportamento,
+    });
+
+    indiceRef.current = novoIndice;
+    setIndice(novoIndice);
+  };
+
+  const atualizarIndice = () => {
+    const container = carrosselRef.current;
+
+    if (!container || !container.clientWidth) return;
+
+    const novoIndice = Math.min(
+      pilares.length - 1,
+      Math.max(
+        0,
+        Math.round(container.scrollLeft / container.clientWidth)
+      )
+    );
+
+    if (novoIndice !== indiceRef.current) {
+      indiceRef.current = novoIndice;
+      setIndice(novoIndice);
+    }
+  };
+
+  useEffect(() => {
+    const iniciarCarrossel = () => {
+      clearInterval(intervaloRef.current);
+
+      if (window.innerWidth > 600) return;
+
+      intervaloRef.current = setInterval(() => {
+        const proximo = (indiceRef.current + 1) % pilares.length;
+
+        irParaCard(proximo);
+      }, 4500);
+    };
+
+    iniciarCarrossel();
+
+    window.addEventListener("resize", iniciarCarrossel);
+
+    return () => {
+      clearInterval(intervaloRef.current);
+      window.removeEventListener("resize", iniciarCarrossel);
+    };
+  }, []);
+
+  return (
+    <section className="metodo-pilares">
+      <div className="metodo-pilares-container">
+
+        <header className="metodo-pilares-header">
+          <span className="metodo-pilares-eyebrow">
+            SEUS 3 PILARES
+          </span>
+
+          <h2>A estrutura do seu planejamento</h2>
+        </header>
+
+        {/* VERSÃO DESKTOP */}
+
+        <div className="metodo-desktop">
+
+          <Card pilar={pilares[0]} destaque />
+
+          <div className="metodo-conexoes" aria-hidden="true">
+            <span className="metodo-linha-central" />
+            <span className="metodo-linha-horizontal" />
+            <span className="metodo-linha-esquerda" />
+            <span className="metodo-linha-direita" />
+          </div>
+
+          <div className="metodo-desktop-base">
+            <Card pilar={pilares[1]} />
+            <Card pilar={pilares[2]} />
+          </div>
+
+        </div>
+
+        {/* VERSÃO MOBILE */}
+
+        <div className="metodo-mobile">
+
+          <div
+            className="metodo-mobile-track"
+            ref={carrosselRef}
+            onScroll={atualizarIndice}
+          >
+            {pilares.map((pilar, index) => (
+              <div className="metodo-mobile-item" key={index}>
+                <Card pilar={pilar} destaque={index === 0} />
+              </div>
+            ))}
+          </div>
+
+          <div className="metodo-mobile-indicador">
+            {pilares.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                className={`metodo-dot ${
+                  indice === index ? "ativo" : ""
+                }`}
+                aria-label={`Mostrar pilar ${index + 1}`}
+                aria-current={indice === index ? "true" : undefined}
+                onClick={() => irParaCard(index)}
+              />
+            ))}
+          </div>
+
+        </div>
+
+        <a className="metodo-link" href="#/consultoria">
+          Conhecer o método
+        </a>
+
+      </div>
+    </section>
+  );
 }
