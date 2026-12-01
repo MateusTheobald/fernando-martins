@@ -1,58 +1,32 @@
-
 import "./SobrePageBanner.css";
 
 const markup = `
-<section class="sobre-hero">
+<section class="sobre-fernando">
 
-  <div class="sobre-hero__main">
+  <div class="sobre-fernando-container">
 
-    <div class="sobre-hero__content">
-
-      <span class="sobre-hero__eyebrow">
-        SOBRE FERNANDO MARTINS · PLANEJADOR FINANCEIRO
-      </span>
-
-      <h1>
-        Planejar não é cortar sonhos.
-        <em>É dar data para eles.</em>
-      </h1>
-
-      <p>
-        Ajudo famílias a sair do aperto e transformar sonhos
-        em um plano com prazo para acontecer.
-      </p>
-
-    </div>
-
-    <div class="sobre-hero__photo">
+    <div class="sobre-fernando-foto">
       <img
         src="/assets/4bb2d9e3f384.jpg"
-        alt="Fernando Martins sorrindo"
+        alt="Retrato de Fernando Martins"
       />
     </div>
 
-  </div>
+    <div class="sobre-fernando-conteudo">
 
-  <div class="sobre-hero__numbers">
+      <span class="sobre-fernando-eyebrow">
+        SOBRE FERNANDO MARTINS
+      </span>
 
-    <div class="sobre-hero__item">
-      <strong>Desde 2020</strong>
-      <span>planejando finanças</span>
-    </div>
+      <h2>
+        Sou Fernando Martins
+      </h2>
 
-    <div class="sobre-hero__item">
-      <strong>+500 famílias</strong>
-      <span>atendidas</span>
-    </div>
+      <p class="sobre-fernando-descricao">
+        Consultor financeiro pessoal. Meu trabalho é ajudar você
+        a conquistar mais e parar de patinar.
+      </p>
 
-    <div class="sobre-hero__item">
-      <strong>Palestras</strong>
-      <span>para empresas e sindicatos</span>
-    </div>
-
-    <div class="sobre-hero__item">
-      <strong>Criador do método</strong>
-      <span>Revolução Financeira</span>
     </div>
 
   </div>
