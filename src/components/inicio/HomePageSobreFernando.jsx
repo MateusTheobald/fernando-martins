@@ -18,28 +18,12 @@ const markup = `
         ALÉM DOS NÚMEROS, EXISTE UMA HISTÓRIA
       </span>
 
-      <h2>Quem é o Fernando</h2>
+      <h2>Pai de quatro, casado e planejador financeiro.</h2>
 
       <p class="sobre-fernando-descricao">
-        Consultor financeiro pessoal, criador do método Revolução
-        Financeira em 30 dias. Acredito que a vida não é só pagar
-        boletos: todos temos sonhos, e sem planejamento eles ficam
-        sempre para depois.
+        Eu planejo as finanças das famílias como planejo as da minha.
+        Planejar não é cortar sonhos, é dar data para eles.
       </p>
-
-      <div class="sobre-fernando-indicadores">
-
-        <div class="sobre-fernando-indicador">
-          <strong>+6</strong>
-          <span>anos de experiência</span>
-        </div>
-
-        <div class="sobre-fernando-indicador">
-          <strong>+300</strong>
-          <span>famílias atendidas</span>
-        </div>
-
-      </div>
 
       <a
         class="sobre-fernando-link"
