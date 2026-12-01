@@ -1,24 +1,22 @@
+
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./HomePageDepoimentos.css";
 
 const depoimentos = [
   {
     id: 1,
-    titulo: "Momento anônimo 01",
     texto: "Espaço demonstrativo reservado para compartilhar uma experiência de organização financeira e planejamento familiar.",
     assinatura: "Participante anônimo",
     inicial: "A",
   },
   {
     id: 2,
-    titulo: "Momento anônimo 02",
     texto: "Espaço demonstrativo reservado para compartilhar uma experiência de conquista de objetivos e transformação financeira.",
     assinatura: "Participante anônimo",
     inicial: "M",
   },
   {
     id: 3,
-    titulo: "Momento anônimo 03",
     texto: "Espaço demonstrativo reservado para compartilhar uma experiência de acompanhamento e construção de patrimônio.",
     assinatura: "Participante anônimo",
     inicial: "F",
@@ -28,32 +26,30 @@ const depoimentos = [
 const TOTAL = depoimentos.length;
 const INDICE_INICIAL = TOTAL;
 
+const slides = [
+  ...depoimentos.map((item, index) => ({
+    ...item,
+    chave: `anterior-${index}`,
+  })),
+  ...depoimentos.map((item, index) => ({
+    ...item,
+    chave: `principal-${index}`,
+  })),
+  ...depoimentos.map((item, index) => ({
+    ...item,
+    chave: `proxima-${index}`,
+  })),
+];
+
 export default function HomePageDepoimentos() {
   const trackRef = useRef(null);
   const indiceRef = useRef(INDICE_INICIAL);
+  const intervaloRef = useRef(null);
+  const animandoRef = useRef(false);
+
   const [indice, setIndice] = useState(INDICE_INICIAL);
 
-  const inicializadoRef = useRef(false);
-
-  // Três cópias completas para permitir o loop infinito
-  const slides = [
-    ...depoimentos.map((item, index) => ({
-      ...item,
-      chave: `anterior-${index}`,
-    })),
-
-    ...depoimentos.map((item, index) => ({
-      ...item,
-      chave: `principal-${index}`,
-    })),
-
-    ...depoimentos.map((item, index) => ({
-      ...item,
-      chave: `proxima-${index}`,
-    })),
-  ];
-
-  // Centraliza o card ativo
+  // Centraliza o card selecionado
   const posicionarCard = (numero, animar = true) => {
     const track = trackRef.current;
     if (!track) return;
@@ -80,16 +76,12 @@ export default function HomePageDepoimentos() {
     }
   };
 
-  // Posicionamento inicial e movimentação
+  // Posicionamento inicial
   useLayoutEffect(() => {
-    posicionarCard(indice, inicializadoRef.current);
+    posicionarCard(INDICE_INICIAL, false);
+  }, []);
 
-    if (!inicializadoRef.current) {
-      inicializadoRef.current = true;
-    }
-  }, [indice]);
-
-  // Recalcula a posição quando a tela muda de tamanho
+  // Atualiza a posição quando a tela muda de tamanho
   useEffect(() => {
     const ajustarPosicao = () => {
       posicionarCard(indiceRef.current, false);
@@ -102,27 +94,46 @@ export default function HomePageDepoimentos() {
     };
   }, []);
 
-  // Atualiza o índice
-  const atualizarIndice = (novoIndice) => {
+  // Navegação
+  const navegar = (direcao) => {
+    if (animandoRef.current) return;
+
+    animandoRef.current = true;
+
+    const novoIndice = indiceRef.current + direcao;
+
     indiceRef.current = novoIndice;
     setIndice(novoIndice);
+
+    posicionarCard(novoIndice, true);
   };
 
-  // Navegação manual e automática
-  const navegar = (direcao) => {
-    atualizarIndice(indiceRef.current + direcao);
+  // Navegação pelos indicadores
+  const irParaDepoimento = (numero) => {
+    if (animandoRef.current) return;
+
+    animandoRef.current = true;
+
+    const novoIndice = TOTAL + numero;
+
+    indiceRef.current = novoIndice;
+    setIndice(novoIndice);
+
+    posicionarCard(novoIndice, true);
   };
 
   // Avanço automático
   useEffect(() => {
-    const intervalo = setInterval(() => {
+    intervaloRef.current = setInterval(() => {
       navegar(1);
     }, 5000);
 
-    return () => clearInterval(intervalo);
+    return () => {
+      clearInterval(intervaloRef.current);
+    };
   }, []);
 
-  // Reposiciona entre as cópias sem mostrar o retorno
+  // Loop infinito: troca a cópia sem animar o reposicionamento
   const finalizarTransicao = (event) => {
     if (event.target !== trackRef.current) return;
     if (event.propertyName !== "transform") return;
@@ -137,31 +148,29 @@ export default function HomePageDepoimentos() {
       destino = atual + TOTAL;
     }
 
-    if (destino === atual) return;
-
     const track = trackRef.current;
+
     if (!track) return;
 
-    track.style.transition = "none";
+    if (destino !== atual) {
+      indiceRef.current = destino;
+      setIndice(destino);
 
-    indiceRef.current = destino;
+      posicionarCard(destino, false);
+    }
 
-    posicionarCard(destino, false);
-
-    setIndice(destino);
-
-    track.offsetHeight;
-    track.style.transition = "transform .75s ease";
+    animandoRef.current = false;
   };
 
+  // Identifica o depoimento original
   const indiceReal = ((indice % TOTAL) + TOTAL) % TOTAL;
 
   return (
     <section className="depoimentos-section">
 
       <div className="wrap">
-
         <div className="depoimentos-heading">
+
           <span className="depoimentos-eyebrow">
             QUEM JÁ VIVEU ISSO
           </span>
@@ -169,8 +178,8 @@ export default function HomePageDepoimentos() {
           <h2>
             O que as famílias dizem depois do plano.
           </h2>
-        </div>
 
+        </div>
       </div>
 
       <div className="depoimentos-carousel">
@@ -192,7 +201,6 @@ export default function HomePageDepoimentos() {
           >
 
             {slides.map((item, index) => {
-
               const ativo = indice === index;
 
               return (
@@ -234,7 +242,6 @@ export default function HomePageDepoimentos() {
             })}
 
           </div>
-
         </div>
 
         <button
@@ -255,9 +262,7 @@ export default function HomePageDepoimentos() {
             className={`depoimento-dot ${
               indiceReal === index ? "active" : ""
             }`}
-            onClick={() => {
-              atualizarIndice(TOTAL + index);
-            }}
+            onClick={() => irParaDepoimento(index)}
             aria-label={`Ir para depoimento ${index + 1}`}
           />
         ))}
