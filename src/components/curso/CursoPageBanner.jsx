@@ -1,3 +1,4 @@
+
 import "./CursoPageBanner.css";
 
 const markup = `
@@ -5,11 +6,12 @@ const markup = `
   <div class="wrap">
 
     <div class="txt">
+
       <span class="eyebrow">CURSO DIGITAL</span>
 
       <h1>
         Revolução Financeira
-        <span>em 30 dias</span>
+        <em>em 30 dias</em>
       </h1>
 
       <p class="lead">
@@ -25,6 +27,7 @@ const markup = `
           Ver tudo sobre o curso
         </a>
       </div>
+
     </div>
 
     <div class="photo">
