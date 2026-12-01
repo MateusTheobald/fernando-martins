@@ -1,4 +1,3 @@
-
 /* =========================================
    O QUE VOCÊ LEVA — DESKTOP
 ========================================= */
@@ -59,6 +58,8 @@
 }
 
 .curso-leva__card {
+  position: relative;
+
   min-width: 0;
   min-height: 198px;
 
@@ -94,6 +95,14 @@
   color: #626262;
   font-size: 12px;
   line-height: 1.55;
+}
+
+/* =========================================
+   SETA INDICADORA
+========================================= */
+
+.curso-leva__arrow {
+  display: none;
 }
 
 /* =========================================
@@ -213,9 +222,11 @@
     display: none;
   }
 
-  /* CADA CARD OCUPA UMA TELA DO CARROSSEL */
+  /* CADA CARD */
 
   .curso-leva__card {
+    position: relative;
+
     flex: 0 0 100%;
     width: 100%;
     min-width: 100%;
@@ -250,6 +261,30 @@
     max-width: 340px;
     font-size: 14px;
     line-height: 1.6;
+  }
+
+  /* SETA NO CANTO SUPERIOR DIREITO */
+
+  .curso-leva__arrow {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--coral, #f36b53);
+    color: #fff;
+
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
   }
 
   /* BARRINHA DE PROGRESSO */
@@ -322,6 +357,11 @@
 
   .curso-leva__card p {
     font-size: 13px;
+  }
+
+  .curso-leva__arrow {
+    top: 18px;
+    right: 24px;
   }
 
   .curso-leva__progress {
