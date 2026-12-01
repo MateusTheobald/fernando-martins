@@ -12,7 +12,7 @@ const etapas = [
     numero: "2",
     titulo: "Diagnóstico financeiro",
     descricao:
-      "Reunião de cerca de 2 horas para mapear a sua situação. Você recebe um relatório em PDF.",
+      "Reunião para mapear a sua situação. Você recebe um relatório em PDF.",
   },
   {
     numero: "3",
@@ -24,7 +24,7 @@ const etapas = [
     numero: "4",
     titulo: "Acompanhamento",
     descricao:
-      "Reuniões a cada 45 dias, com pauta definida, e canal direto comigo entre elas.",
+      "Reuniões ao longo do ano, com pauta definida, e canal direto comigo entre elas.",
   },
 ];
 
@@ -32,7 +32,10 @@ export default function ConsultoriaPageComoFunciona() {
   return (
     <section className="consultoria-como-funciona">
       <div className="wrap">
-        <h2>Como funciona</h2>
+        <header className="consultoria-como-funciona-header">
+          <span>COMO FUNCIONA</span>
+          <h2>Do primeiro contato ao plano acontecendo.</h2>
+        </header>
 
         <div className="steps">
           {etapas.map((etapa) => (
