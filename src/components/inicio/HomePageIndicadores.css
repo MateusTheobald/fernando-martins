@@ -1,3 +1,4 @@
+
 /* =========================================
    INDICADORES — HOME
 ========================================= */
@@ -25,14 +26,13 @@
   display: flex;
   align-items: center;
 
-  width: max-content;
+  width: 100%;
+  max-width: 1200px;
 
-  animation: indicadores-loop 28s linear infinite;
-  will-change: transform;
-}
+  margin: 0 auto;
 
-.indicadores:hover .indicadores-container {
-  animation-play-state: paused;
+  animation: none;
+  transform: none;
 }
 
 /* =========================================
@@ -40,7 +40,7 @@
 ========================================= */
 
 .indicador-item {
-  flex: 0 0 280px;
+  flex: 1 1 25%;
   min-width: 0;
 
   display: flex;
@@ -55,6 +55,10 @@
   box-sizing: border-box;
 
   border-right: 1px solid #eeeeee;
+}
+
+.indicador-item:last-child {
+  border-right: none;
 }
 
 .indicador-item h3 {
@@ -97,27 +101,35 @@
 }
 
 /* =========================================
-   TABLETS
+   TABLETS — ESTÁTICO
 ========================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 900px) and (min-width: 521px) {
 
   .indicadores {
     padding: 26px 0;
   }
 
+  .indicadores-container {
+    width: 100%;
+  }
+
   .indicador-item {
-    flex-basis: 250px;
+    padding: 10px 12px;
   }
 
   .indicador-item h3 {
-    font-size: 21px;
+    font-size: 19px;
+  }
+
+  .indicador-item p {
+    font-size: 12px;
   }
 
 }
 
 /* =========================================
-   MOBILE
+   MOBILE — LOOP AUTOMÁTICO
 ========================================= */
 
 @media (max-width: 520px) {
@@ -126,11 +138,31 @@
     padding: 20px 0;
   }
 
+  .indicadores-viewport {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .indicadores-container {
+    display: flex;
+    align-items: center;
+
+    width: max-content;
+    max-width: none;
+
+    margin: 0;
+
+    animation: indicadores-loop 28s linear infinite;
+    will-change: transform;
+  }
+
   .indicador-item {
-    flex-basis: 220px;
+    flex: 0 0 220px;
     min-height: 76px;
 
     padding: 10px 18px;
+
+    border-right: 1px solid #eeeeee;
   }
 
   .indicador-item h3 {
@@ -168,8 +200,10 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-  .indicadores-container {
-    animation: none;
+  @media (max-width: 520px) {
+    .indicadores-container {
+      animation: indicadores-loop 28s linear infinite;
+    }
   }
 
 }
