@@ -1,5 +1,4 @@
-
-import "./HomePageSobreFernando.css";
+import "./SobrePageRedeDeApoio.css";
 
 const markup = `
 <section class="sobre-fernando">
@@ -38,6 +37,6 @@ const markup = `
 </section>
 `;
 
-export default function HomePageSobreFernando() {
+export default function SobrePageRedeDeApoio() {
   return <div dangerouslySetInnerHTML={{ __html: markup }} />;
 }
