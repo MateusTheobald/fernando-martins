@@ -13,11 +13,12 @@
 .consultoria-hero-container {
   width: 100%;
   max-width: 1440px;
-  min-height: 320px;
+  min-height: 510px;
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: 59% 41%;
+  grid-template-columns: 52% 48%;
+  grid-template-areas: "conteudo fotos";
   align-items: stretch;
 }
 
@@ -26,7 +27,9 @@
 ========================================= */
 
 .consultoria-hero-conteudo {
-  padding: 48px 55px 45px max(35px, calc((100vw - 1050px) / 2));
+  grid-area: conteudo;
+
+  padding: 65px 45px 65px max(35px, calc((100vw - 1050px) / 2));
 
   display: flex;
   flex-direction: column;
@@ -38,7 +41,7 @@
 
 .consultoria-hero-eyebrow {
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 
   color: #72b49a;
 
@@ -50,15 +53,15 @@
 }
 
 .consultoria-hero-conteudo h1 {
-  max-width: 570px;
+  max-width: 590px;
   margin: 0;
 
   color: #ffffff;
 
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(32px, 3.5vw, 46px);
+  font-size: clamp(34px, 3.7vw, 49px);
   font-weight: 800;
-  line-height: 1.13;
+  line-height: 1.12;
   letter-spacing: -1.5px;
 }
 
@@ -67,14 +70,14 @@
 }
 
 .consultoria-hero-conteudo p {
-  max-width: 470px;
-  margin: 17px 0 0;
+  max-width: 480px;
+  margin: 20px 0 0;
 
   color: #d6e3e4;
 
   font-family: 'DM Sans', sans-serif;
   font-size: 14px;
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
 /* =========================================
@@ -82,7 +85,7 @@
 ========================================= */
 
 .consultoria-hero-cta {
-  margin-top: 23px;
+  margin-top: 25px;
 }
 
 .consultoria-hero-cta .btn {
@@ -91,7 +94,7 @@
   justify-content: center;
 
   min-height: 43px;
-  padding: 0 22px;
+  padding: 0 23px;
 
   border-radius: 50px;
   background: #f36b53;
@@ -113,34 +116,29 @@
 }
 
 /* =========================================
-   FOTOS
+   COLAGEM DE FOTOS
 ========================================= */
 
 .consultoria-hero-fotos {
+  grid-area: fotos;
+
   position: relative;
 
-  min-height: 320px;
-  padding: 0 22px 0 20px;
+  width: 100%;
+  min-height: 510px;
 
   display: grid;
-  grid-template-rows: 0.8fr 1.2fr 0.8fr;
-  gap: 8px;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, 1fr);
 
-  box-sizing: border-box;
+  gap: 0;
   overflow: hidden;
 }
 
 .consultoria-hero-foto {
   width: 100%;
   min-height: 0;
-
   overflow: hidden;
-  border-radius: 0 0 10px 10px;
-}
-
-.consultoria-hero-foto-2,
-.consultoria-hero-foto-3 {
-  border-radius: 10px;
 }
 
 .consultoria-hero-foto img {
@@ -150,13 +148,27 @@
   height: 100%;
 
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center;
 
   transition: transform .4s ease;
 }
 
+/* POSICIONAMENTO INDIVIDUAL DAS FOTOS */
+
+.consultoria-hero-foto-1 img {
+  object-position: center 40%;
+}
+
+.consultoria-hero-foto-2 img {
+  object-position: center 45%;
+}
+
+.consultoria-hero-foto-3 img {
+  object-position: center 45%;
+}
+
 .consultoria-hero-foto:hover img {
-  transform: scale(1.04);
+  transform: scale(1.025);
 }
 
 /* =========================================
@@ -166,14 +178,14 @@
 .consultoria-hero-legenda {
   position: absolute;
   right: 50%;
-  bottom: 13px;
+  bottom: 18px;
 
   transform: translateX(50%);
 
   width: max-content;
   max-width: calc(100% - 40px);
 
-  padding: 8px 15px;
+  padding: 9px 17px;
 
   background: #ffffff;
   color: #1d4b59;
@@ -196,11 +208,12 @@
 @media (max-width: 900px) {
 
   .consultoria-hero-container {
-    grid-template-columns: 55% 45%;
+    grid-template-columns: 50% 50%;
+    min-height: 440px;
   }
 
   .consultoria-hero-conteudo {
-    padding: 40px 30px;
+    padding: 45px 25px 45px 30px;
   }
 
   .consultoria-hero-conteudo h1 {
@@ -208,9 +221,7 @@
   }
 
   .consultoria-hero-fotos {
-    min-height: 340px;
-    padding-right: 15px;
-    padding-left: 10px;
+    min-height: 440px;
   }
 
 }
@@ -224,11 +235,36 @@
   .consultoria-hero-container {
     display: flex;
     flex-direction: column;
+    min-height: auto;
   }
 
-  .consultoria-hero-conteudo {
+  /* FOTOS PRIMEIRO */
+
+  .consultoria-hero-fotos {
+    order: 1;
+
     width: 100%;
-    padding: 45px 23px 35px;
+    min-height: 0;
+    height: 360px;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+
+    gap: 0;
+  }
+
+  .consultoria-hero-foto {
+    border-radius: 0;
+  }
+
+  /* TEXTO DEPOIS DAS FOTOS */
+
+  .consultoria-hero-conteudo {
+    order: 2;
+
+    width: 100%;
+    padding: 38px 23px 48px;
   }
 
   .consultoria-hero-eyebrow {
@@ -238,6 +274,7 @@
 
   .consultoria-hero-conteudo h1 {
     max-width: 100%;
+
     font-size: 34px;
     line-height: 1.15;
     letter-spacing: -1px;
@@ -245,7 +282,7 @@
 
   .consultoria-hero-conteudo p {
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.75;
     margin-top: 16px;
   }
 
@@ -253,25 +290,14 @@
     margin-top: 23px;
   }
 
-  .consultoria-hero-fotos {
-    width: 100%;
-    min-height: 340px;
-    height: 340px;
-
-    padding: 0 18px 25px;
-
-    grid-template-rows: 0.8fr 1.2fr 0.8fr;
-    gap: 8px;
-  }
-
-  .consultoria-hero-foto {
-    border-radius: 9px;
+  .consultoria-hero-cta .btn {
+    min-height: 45px;
   }
 
   .consultoria-hero-legenda {
-    bottom: 14px;
+    bottom: 13px;
     font-size: 9px;
-    padding: 7px 12px;
+    padding: 8px 13px;
   }
 
 }
@@ -282,19 +308,16 @@
 
 @media (max-width: 360px) {
 
+  .consultoria-hero-fotos {
+    height: 310px;
+  }
+
   .consultoria-hero-conteudo {
-    padding: 38px 19px 30px;
+    padding: 34px 19px 42px;
   }
 
   .consultoria-hero-conteudo h1 {
     font-size: 30px;
-  }
-
-  .consultoria-hero-fotos {
-    height: 310px;
-    min-height: 310px;
-    padding-left: 14px;
-    padding-right: 14px;
   }
 
 }
