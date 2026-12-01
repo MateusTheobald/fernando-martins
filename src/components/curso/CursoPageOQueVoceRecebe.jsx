@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import "./CursoPageOQueVoceRecebe.css";
 
@@ -27,15 +26,19 @@ export default function CursoPageOQueVoceRecebe() {
   const trackRef = useRef(null);
   const [progresso, setProgresso] = useState(0);
 
+  // Atualiza a barrinha conforme o usuário movimenta os cards
   function atualizarProgresso() {
     const track = trackRef.current;
     if (!track) return;
 
     const maxScroll = track.scrollWidth - track.clientWidth;
 
-    setProgresso(maxScroll > 0 ? track.scrollLeft / maxScroll : 0);
+    setProgresso(
+      maxScroll > 0 ? track.scrollLeft / maxScroll : 0
+    );
   }
 
+  // Avanço automático do carrossel no celular
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -62,6 +65,7 @@ export default function CursoPageOQueVoceRecebe() {
     <section className="curso-leva">
       <div className="curso-leva__wrap">
 
+        {/* TÍTULO DA SEÇÃO */}
         <div className="curso-leva__heading">
           <span className="curso-leva__eyebrow">
             O QUE VOCÊ LEVA
@@ -72,21 +76,27 @@ export default function CursoPageOQueVoceRecebe() {
           </h2>
         </div>
 
+        {/* CARDS */}
         <div
           className="curso-leva__track"
           ref={trackRef}
           onScroll={atualizarProgresso}
         >
           {cards.map((card, index) => (
-            <article className="curso-leva__card" key={index}>
+            <article
+              className="curso-leva__card"
+              key={index}
+            >
               <h3>{card.numero}</h3>
+
               <strong>{card.titulo}</strong>
+
               <p>{card.descricao}</p>
             </article>
           ))}
         </div>
 
-        {/* INDICADOR DE ROLAGEM MOBILE */}
+        {/* BARRINHA INDICADORA MOBILE */}
         <div className="curso-leva__progress">
           <div
             className="curso-leva__progress-thumb"
@@ -96,6 +106,7 @@ export default function CursoPageOQueVoceRecebe() {
           />
         </div>
 
+        {/* BOTÃO */}
         <div className="curso-leva__cta">
           <a href="#/revolucao-financeira">
             Ver tudo sobre o curso
