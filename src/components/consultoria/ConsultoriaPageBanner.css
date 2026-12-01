@@ -1,3 +1,4 @@
+
 /* =========================================
    CONSULTORIA — BANNER DESKTOP
 ========================================= */
@@ -203,40 +204,18 @@
 }
 
 /* =========================================
-   LEGENDA DESKTOP
+   ELEMENTOS EXCLUSIVOS DO MOBILE
 ========================================= */
-
-.consultoria-hero-legenda {
-  position: absolute;
-  right: 50%;
-  bottom: 18px;
-
-  transform: translateX(50%);
-
-  width: max-content;
-  max-width: calc(100% - 40px);
-
-  padding: 9px 17px;
-
-  background: #ffffff;
-  color: #1d4b59;
-
-  border-radius: 30px;
-
-  font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  text-align: center;
-
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
-  z-index: 2;
-}
-
-/* ELEMENTOS EXCLUSIVOS DO MOBILE */
 
 .consultoria-hero-eyebrow-mobile,
 .consultoria-hero-descricao-mobile {
   display: none;
+}
+
+/* REMOVE A LEGENDA DE TODAS AS TELAS */
+
+.consultoria-hero-legenda {
+  display: none !important;
 }
 
 /* =========================================
@@ -318,9 +297,9 @@
 
     position: relative;
 
-    flex: 0 0 42%;
+    flex: 0 0 49%;
     width: 100%;
-    height: 42%;
+    height: 49%;
     min-height: 0;
 
     display: grid;
@@ -418,14 +397,6 @@
   }
 
   /* =====================================
-     REMOVE LEGENDA NO MOBILE
-  ===================================== */
-
-  .consultoria-hero-legenda {
-    display: none;
-  }
-
-  /* =====================================
      TEXTO E BOTÃO MOBILE
   ===================================== */
 
@@ -436,7 +407,7 @@
     min-height: 0;
     width: 100%;
 
-    padding: 17px 22px 22px;
+    padding: 28px 22px 20px;
 
     display: flex;
     flex-direction: column;
@@ -460,12 +431,14 @@
     color: #f36b53;
   }
 
+  /* BOTÃO MAIS ABAIXO */
+
   .consultoria-hero-cta {
-    margin-top: 16px;
+    margin-top: 28px;
   }
 
   .consultoria-hero-cta .btn {
-    min-height: 41px;
+    min-height: 43px;
     padding: 0 20px;
     font-size: 12px;
   }
@@ -479,12 +452,12 @@
 @media (max-width: 360px) {
 
   .consultoria-hero-fotos {
-    flex-basis: 39%;
-    height: 39%;
+    flex-basis: 46%;
+    height: 46%;
   }
 
   .consultoria-hero-conteudo {
-    padding: 13px 18px 17px;
+    padding: 24px 18px 17px;
   }
 
   .consultoria-hero-conteudo h1 {
@@ -492,7 +465,7 @@
   }
 
   .consultoria-hero-cta {
-    margin-top: 13px;
+    margin-top: 23px;
   }
 
 }
