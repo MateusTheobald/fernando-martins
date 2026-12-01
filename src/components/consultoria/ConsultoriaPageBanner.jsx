@@ -1,4 +1,3 @@
-
 import "./ConsultoriaPageBanner.css";
 
 const markup = `
@@ -31,22 +30,9 @@ const markup = `
         />
       </div>
 
-      <!-- IDENTIFICAÇÃO MOBILE -->
-
       <span class="consultoria-hero-eyebrow-mobile">
         PLANEJAMENTO FINANCEIRO
       </span>
-
-      <p class="consultoria-hero-descricao-mobile">
-        Junto com o plano, você aprende o porquê de cada decisão,
-        para poder decidir sozinho no futuro.
-      </p>
-
-      <!-- LEGENDA DESKTOP -->
-
-      <div class="consultoria-hero-legenda">
-        Famílias que já deram data aos seus sonhos
-      </div>
 
     </div>
 
@@ -59,7 +45,7 @@ const markup = `
       </span>
 
       <h1>
-        Um plano feito para sua família e
+        Um plano feito para a sua família e
         <span> um ano de acompanhamento </span>
         direto comigo.
       </h1>
