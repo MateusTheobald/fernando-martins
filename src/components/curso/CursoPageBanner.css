@@ -1,230 +1,452 @@
-
 /* =========================================
-   BANNER DO CURSO — REVOLUÇÃO FINANCEIRA
+   HOME BANNER — DESKTOP
 ========================================= */
 
-.curso-hero {
+.hero {
   width: 100%;
-  min-height: 420px;
+  height: calc(100vh - 84px);
+  height: calc(100svh - 84px);
+  min-height: 500px;
 
-  display: grid;
-  grid-template-columns: 59% 41%;
-
-  background: #1d4b59;
-  overflow: hidden;
-}
-
-/* =========================================
-   CONTEÚDO
-========================================= */
-
-.curso-hero-conteudo {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
 
-  padding: 65px max(40px, calc((100vw - 1050px) / 2));
-
   box-sizing: border-box;
+  overflow: hidden;
+  padding: 0;
 }
 
-.curso-hero-eyebrow {
+.hero .wrap {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  margin: 0;
+
+  display: grid;
+  grid-template-columns: 63.5% 36.5%;
+  align-items: stretch;
+  gap: 0;
+
+  zoom: 1;
+}
+
+/* =========================================
+   TEXTO DESKTOP
+========================================= */
+
+.hero .txt {
+  width: 100%;
+  max-width: 520px;
+
+  padding: 35px 35px 35px clamp(40px, 8.3vw, 120px);
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* IDENTIFICAÇÃO SUPERIOR */
+
+.hero .eyebrow {
   display: block;
-  margin-bottom: 16px;
 
-  color: #39866e;
+  margin: 0 0 6px;
 
-  font-family: 'DM Sans', sans-serif;
+  color: #63a58e;
+
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
-/* TÍTULO */
+/* =========================================
+   TÍTULO
+========================================= */
 
-.curso-hero-conteudo h1 {
-  max-width: 590px;
-  margin: 0;
+.hero h1 {
+  margin: 0 0 24px;
 
-  color: #ffffff;
-
-  font-family: 'Manrope', sans-serif;
-  font-size: clamp(34px, 4vw, 46px);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -1.5px;
+  color: #f3f4f2;
+  font-size: clamp(42px, 4.5vw, 58px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -2px;
 }
 
-.curso-hero-conteudo h1 span {
-  display: block;
-  color: #ff684f;
+.hero h1 em {
+  color: var(--coral);
+  font-style: normal;
 }
 
-/* DESCRIÇÃO */
+/* =========================================
+   DESCRIÇÃO
+========================================= */
 
-.curso-hero-conteudo p {
-  max-width: 490px;
-  margin: 20px 0 0;
+.hero .lead {
+  max-width: 480px;
+  margin: 0 0 32px;
 
-  color: #d3e2e4;
-
-  font-family: 'DM Sans', sans-serif;
-  font-size: 16px;
+  color: #d6e0e2;
+  font-size: 17px;
   line-height: 1.7;
 }
 
 /* =========================================
-   BOTÃO
+   BOTÃO DESKTOP
 ========================================= */
 
-.curso-hero-botao {
+.hero .cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero .cta .btn {
+  min-height: 54px;
+  padding: 14px 28px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  min-height: 46px;
-  margin-top: 23px;
-  padding: 0 27px;
+  border: none;
+  border-radius: 50px;
 
-  box-sizing: border-box;
+  background: var(--coral);
+  color: #fff;
 
-  color: #ffffff;
-  background: #ff684f;
-
-  border-radius: 30px;
-
-  font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
   text-decoration: none;
 
-  transition:
-    background .25s ease,
-    transform .25s ease;
+  transition: transform .2s ease, filter .2s ease;
 }
 
-.curso-hero-botao:hover {
-  background: #f45a43;
+.hero .cta .btn:hover {
   transform: translateY(-2px);
+  filter: brightness(1.08);
 }
 
 /* =========================================
-   FOTO
+   FOTO DESKTOP
 ========================================= */
 
-.curso-hero-foto {
+.hero .photo {
   width: 100%;
   height: 100%;
-  min-height: 420px;
 
+  position: relative;
   overflow: hidden;
+
+  margin: 0;
+  padding: 0;
+
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
-.curso-hero-foto img {
+.hero .photo img {
   display: block;
 
   width: 100%;
   height: 100%;
-  min-height: 420px;
 
   object-fit: cover;
-  object-position: 50% 15%;
+  object-position: center top;
+
+  border-radius: 0 !important;
 }
 
 /* =========================================
-   TABLET
+   TABLETS
 ========================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) and (min-width: 821px) {
 
-  .curso-hero {
-    grid-template-columns: 56% 44%;
-    min-height: 390px;
+  .hero .wrap {
+    grid-template-columns: 60% 40%;
+    gap: 0;
   }
 
-  .curso-hero-conteudo {
-    padding: 50px 30px;
+  .hero .txt {
+    padding-left: 40px;
+    padding-right: 25px;
   }
 
-  .curso-hero-conteudo h1 {
-    font-size: 36px;
+  .hero h1 {
+    font-size: 46px;
   }
 
-  .curso-hero-conteudo p {
+  .hero .lead {
+    font-size: 15px;
+  }
+
+}
+
+/* =========================================
+   HOME BANNER — MOBILE
+========================================= */
+
+@media (max-width: 820px) {
+
+  .hero {
+    width: 100%;
+
+    /* ALTURA ESTÁVEL DA TELA, DESCONTANDO O CABEÇALHO */
+    height: calc(100vh - var(--header-height, 84px));
+    height: calc(100svh - var(--header-height, 84px));
+
+    min-height: 0;
+    max-height: none;
+
+    display: block;
+    overflow: hidden;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    box-sizing: border-box;
+    box-shadow: none !important;
+  }
+
+  .hero .wrap {
+    width: 100%;
+    max-width: 100%;
+
+    height: 100%;
+    min-height: 0;
+
+    margin: 0;
+
+    padding: 12px 18px 14px;
+
+    box-sizing: border-box;
+    zoom: 1;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+      "eyebrow"
+      "title"
+      "photo"
+      "button";
+
+    grid-template-rows:
+      auto
+      auto
+      minmax(0, 1fr)
+      auto;
+
+    gap: 0 !important;
+    row-gap: 0 !important;
+
+    align-items: stretch;
+  }
+
+  .hero .txt {
+    display: contents;
+  }
+
+  /* PLANEJADOR FINANCEIRO MOBILE */
+
+  .hero .txt .eyebrow {
+    grid-area: eyebrow;
+
+    display: block !important;
+    width: 100%;
+
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+
+    color: #63a58e;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    line-height: 1.2 !important;
+
+    text-align: center !important;
+    text-transform: uppercase;
+  }
+
+  /* TÍTULO */
+
+  .hero h1 {
+    grid-area: title;
+
+    display: block;
+    width: 100%;
+
+    text-align: center;
+
+    font-size: clamp(36px, 8.5vw, 46px);
+    line-height: 1.08 !important;
+    letter-spacing: -1.5px;
+
+    margin: 0 0 22px !important;
+    padding: 0 !important;
+  }
+
+  .hero h1 em {
+    color: var(--coral);
+    font-style: normal;
+  }
+
+  /* FOTO MOBILE */
+
+  .hero .photo {
+    grid-area: photo;
+
+    position: relative !important;
+    z-index: 1;
+
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+
+    border: none !important;
+    border-radius: 16px !important;
+
+    outline: none !important;
+    box-shadow: none !important;
+
+    background: transparent !important;
+
+    line-height: 0 !important;
+  }
+
+  .hero .photo img {
+    position: absolute !important;
+    inset: 0 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    object-fit: cover !important;
+    object-position: center 18% !important;
+
+    border: none !important;
+    border-radius: 16px !important;
+
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* TEXTO SOBRE A FOTO */
+
+  .hero .txt .lead {
+    grid-area: photo;
+
+    position: relative;
+    z-index: 2;
+
+    align-self: end;
+    justify-self: stretch;
+
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    margin: 0 !important;
+    padding: 65px 12px 16px 18px;
+
+    color: #fff;
+
     font-size: 14px;
+    line-height: 1.45;
+    letter-spacing: -0.1px;
+
+    background: linear-gradient(
+      to bottom,
+      rgba(20, 58, 70, 0) 0%,
+      rgba(20, 58, 70, .12) 18%,
+      rgba(20, 58, 70, .38) 48%,
+      rgba(20, 58, 70, .76) 100%
+    );
+
+    border: none !important;
+    border-radius: 0 0 16px 16px;
+
+    outline: none !important;
+    box-shadow: none !important;
   }
 
-  .curso-hero-foto,
-  .curso-hero-foto img {
-    min-height: 390px;
-  }
+  /* BOTÃO ABAIXO DA FOTO */
 
-}
+  .hero .cta {
+    grid-area: button;
 
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 600px) {
-
-  .curso-hero {
     display: flex;
     flex-direction: column;
 
-    min-height: auto;
+    width: 100%;
+
+    margin: 18px 0 0 !important;
+    padding: 0 !important;
+
+    gap: 0;
+
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+
+    line-height: normal;
   }
 
-  .curso-hero-conteudo {
-    order: 1;
+  .hero .cta .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     width: 100%;
-    padding: 48px 22px 36px;
+    min-height: 54px;
+
+    box-sizing: border-box;
+    margin: 0;
+    padding: 12px 18px;
+
+    background: var(--coral);
+    color: #fff;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    text-align: center;
+    text-decoration: none;
   }
 
-  .curso-hero-eyebrow {
-    margin-bottom: 13px;
-    font-size: 10px;
-  }
+  /* REMOVE ELEMENTOS DECORATIVOS */
 
-  .curso-hero-conteudo h1 {
-    max-width: 430px;
-
-    font-size: clamp(34px, 9vw, 42px);
-    line-height: 1.08;
-    letter-spacing: -1px;
-  }
-
-  .curso-hero-conteudo p {
-    max-width: 430px;
-    margin-top: 17px;
-
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .curso-hero-botao {
-    min-height: 45px;
-    margin-top: 21px;
-    padding: 0 23px;
-
-    font-size: 13px;
-  }
-
-  .curso-hero-foto {
-    order: 2;
-
-    width: 100%;
-    height: 340px;
-    min-height: 340px;
-  }
-
-  .curso-hero-foto img {
-    width: 100%;
-    height: 100%;
-    min-height: 340px;
-
-    object-position: center 15%;
+  .hero .photo::before,
+  .hero .photo::after,
+  .hero .cta::before,
+  .hero .cta::after {
+    display: none !important;
+    content: none !important;
   }
 
 }
@@ -233,23 +455,91 @@
    CELULARES PEQUENOS
 ========================================= */
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
 
-  .curso-hero-conteudo {
-    padding: 42px 18px 32px;
+  .hero .wrap {
+    padding: 10px 15px 12px;
   }
 
-  .curso-hero-conteudo h1 {
-    font-size: 32px;
+  .hero .eyebrow {
+    font-size: 8px;
+    margin: 0 0 16px !important;
   }
 
-  .curso-hero-foto {
-    height: 300px;
-    min-height: 300px;
+  .hero h1 {
+    font-size: 35px;
+    margin: 0 0 22px !important;
   }
 
-  .curso-hero-foto img {
-    min-height: 300px;
+  .hero .photo {
+    min-height: 0;
+    height: 100% !important;
   }
 
+  .hero .txt .lead {
+    font-size: 12px;
+    line-height: 1.4;
+
+    padding: 55px 10px 14px 15px;
+  }
+
+  .hero .cta {
+    margin-top: 18px !important;
+  }
+
+  .hero .cta .btn {
+    min-height: 50px;
+    font-size: 15px;
+  }
+
+}
+
+/* =========================================
+   CELULARES COM TELA BAIXA
+========================================= */
+
+@media (max-width: 820px) and (max-height: 720px) {
+
+  .hero .wrap {
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+
+  .hero .eyebrow {
+    margin-bottom: 16px !important;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+    margin-bottom: 22px !important;
+  }
+
+  .hero .photo {
+    min-height: 0;
+    height: 100% !important;
+  }
+
+  .hero .txt .lead {
+    padding-top: 50px;
+    padding-bottom: 12px;
+    font-size: 12px;
+  }
+
+  .hero .cta {
+    margin-top: 18px !important;
+  }
+
+  .hero .cta .btn {
+    min-height: 48px;
+  }
+
+}
+
+/* =========================================
+   SONHOS EM LARANJA
+========================================= */
+
+.hero h1 em {
+  color: var(--coral);
+  font-style: normal;
 }
