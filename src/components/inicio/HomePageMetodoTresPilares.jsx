@@ -22,91 +22,87 @@ const pilares = [
   },
 ];
 
+function Card({ pilar, destaque = false }) {
+  return (
+    <article
+      className={`metodo-card ${
+        destaque ? "metodo-card-destaque" : "metodo-card-claro"
+      }`}
+    >
+      <h3>{pilar.titulo}</h3>
+      <p>{pilar.descricao}</p>
+    </article>
+  );
+}
+
 export default function HomePageMetodoTresPilares() {
   const carrosselRef = useRef(null);
+  const indiceRef = useRef(0);
   const intervaloRef = useRef(null);
+
   const [indice, setIndice] = useState(0);
 
-  const irParaCard = (novoIndice) => {
+  const irParaCard = (novoIndice, comportamento = "smooth") => {
     const container = carrosselRef.current;
 
     if (!container) return;
 
-    const cards = container.querySelectorAll(".metodo-card");
-    const card = cards[novoIndice];
+    const primeiroCard = container.querySelector(".metodo-mobile-card");
 
-    if (!card) return;
+    if (!primeiroCard) return;
+
+    const larguraCard = primeiroCard.offsetWidth;
+    const gap = 12;
 
     container.scrollTo({
-      left: card.offsetLeft - container.offsetLeft,
-      behavior: "smooth",
+      left: novoIndice * (larguraCard + gap),
+      behavior: comportamento,
     });
 
+    indiceRef.current = novoIndice;
     setIndice(novoIndice);
   };
 
-  // Atualiza o indicador quando o usuário desliza manualmente
   const atualizarIndice = () => {
     const container = carrosselRef.current;
 
     if (!container) return;
 
-    const cards = container.querySelectorAll(".metodo-card");
+    const primeiroCard = container.querySelector(".metodo-mobile-card");
 
-    let maisProximo = 0;
-    let menorDistancia = Infinity;
+    if (!primeiroCard) return;
 
-    cards.forEach((card, i) => {
-      const distancia = Math.abs(
-        card.offsetLeft - container.offsetLeft - container.scrollLeft
-      );
+    const passo = primeiroCard.offsetWidth + 12;
 
-      if (distancia < menorDistancia) {
-        menorDistancia = distancia;
-        maisProximo = i;
-      }
-    });
+    const novoIndice = Math.min(
+      2,
+      Math.max(0, Math.round(container.scrollLeft / passo))
+    );
 
-    setIndice(maisProximo);
+    indiceRef.current = novoIndice;
+    setIndice(novoIndice);
   };
 
-  // Carrossel automático no celular
   useEffect(() => {
-    const iniciarCarrossel = () => {
+    const iniciar = () => {
       clearInterval(intervaloRef.current);
 
       if (window.innerWidth > 600) return;
 
       intervaloRef.current = setInterval(() => {
-        setIndice((atual) => {
-          const proximo = (atual + 1) % pilares.length;
+        const proximo = (indiceRef.current + 1) % pilares.length;
 
-          const container = carrosselRef.current;
-
-          if (container) {
-            const cards = container.querySelectorAll(".metodo-card");
-            const card = cards[proximo];
-
-            if (card) {
-              container.scrollTo({
-                left: card.offsetLeft - container.offsetLeft,
-                behavior: "smooth",
-              });
-            }
-          }
-
-          return proximo;
-        });
+        irParaCard(proximo);
       }, 4500);
     };
 
-    iniciarCarrossel();
+    iniciar();
 
-    window.addEventListener("resize", iniciarCarrossel);
+    window.addEventListener("resize", iniciar);
 
     return () => {
       clearInterval(intervaloRef.current);
-      window.removeEventListener("resize", iniciarCarrossel);
+      window.removeEventListener("resize", iniciar);
     };
   }, []);
 
@@ -122,47 +118,57 @@ export default function HomePageMetodoTresPilares() {
           <h2>A estrutura do seu planejamento</h2>
         </header>
 
-        <div className="metodo-diagrama">
+        {/* VERSÃO DESKTOP */}
 
-          <div
-            className="metodo-carrossel"
-            ref={carrosselRef}
-            onScroll={atualizarIndice}
-          >
-            {pilares.map((pilar, index) => (
-              <article
-                key={index}
-                className={`metodo-card ${
-                  pilar.destaque
-                    ? "metodo-card-destaque"
-                    : "metodo-card-claro"
-                }`}
-              >
-                <h3>{pilar.titulo}</h3>
-                <p>{pilar.descricao}</p>
-              </article>
-            ))}
+        <div className="metodo-desktop">
+
+          <Card pilar={pilares[0]} destaque />
+
+          <div className="metodo-conexoes" aria-hidden="true">
+            <span className="metodo-linha-central" />
+            <span className="metodo-linha-horizontal" />
+            <span className="metodo-linha-esquerda" />
+            <span className="metodo-linha-direita" />
           </div>
 
-          <div className="metodo-conector" aria-hidden="true">
-            <span className="metodo-conector-esquerda"></span>
-            <span className="metodo-conector-direita"></span>
+          <div className="metodo-desktop-base">
+            <Card pilar={pilares[1]} />
+            <Card pilar={pilares[2]} />
           </div>
 
         </div>
 
-        <div className="metodo-mobile-indicador">
-          {pilares.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              className={`metodo-dot ${
-                indice === index ? "ativo" : ""
-              }`}
-              aria-label={`Mostrar pilar ${index + 1}`}
-              onClick={() => irParaCard(index)}
-            />
-          ))}
+        {/* VERSÃO MOBILE */}
+
+        <div className="metodo-mobile">
+
+          <div
+            className="metodo-mobile-track"
+            ref={carrosselRef}
+            onScroll={atualizarIndice}
+          >
+            {pilares.map((pilar, index) => (
+              <div className="metodo-mobile-item" key={index}>
+                <Card pilar={pilar} destaque={index === 0} />
+              </div>
+            ))}
+          </div>
+
+          <div className="metodo-mobile-indicador">
+            {pilares.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                className={`metodo-dot ${
+                  indice === index ? "ativo" : ""
+                }`}
+                aria-label={`Mostrar pilar ${index + 1}`}
+                aria-current={indice === index ? "true" : undefined}
+                onClick={() => irParaCard(index)}
+              />
+            ))}
+          </div>
+
         </div>
 
         <a className="metodo-link" href="#/consultoria">
