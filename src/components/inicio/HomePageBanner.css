@@ -134,7 +134,7 @@
 }
 
 /* =========================================
-   FOTO DESKTOP — ENCOSTADA NA LATERAL
+   FOTO DESKTOP
 ========================================= */
 
 .hero .photo {
@@ -226,7 +226,8 @@
       "photo"
       "button";
 
-    gap: 0;
+    gap: 0 !important;
+    row-gap: 0 !important;
     align-items: stretch;
   }
 
@@ -242,7 +243,7 @@
     display: block !important;
     width: 100%;
 
-    margin: 0 0 1px !important;
+    margin: 0 !important;
     padding: 0 !important;
 
     color: #63a58e;
@@ -250,7 +251,7 @@
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 1.8px;
-    line-height: 1.2;
+    line-height: 1 !important;
 
     text-align: center !important;
     text-transform: uppercase;
@@ -267,10 +268,11 @@
     text-align: center;
 
     font-size: clamp(36px, 8.5vw, 46px);
-    line-height: 1.08;
+    line-height: 1 !important;
     letter-spacing: -1.5px;
 
-    margin: 0 0 1px;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .hero h1 em {
@@ -292,6 +294,7 @@
     height: clamp(390px, 52svh, 480px);
 
     margin: 0 !important;
+    margin-top: 0 !important;
     padding: 0 !important;
 
     overflow: hidden !important;
@@ -442,12 +445,12 @@
 
   .hero .eyebrow {
     font-size: 8px;
-    margin-bottom: 2px !important;
+    margin: 0 !important;
   }
 
   .hero h1 {
     font-size: 35px;
-    margin-bottom: 3px;
+    margin: 0 !important;
   }
 
   .hero .photo {
@@ -484,12 +487,12 @@
   }
 
   .hero .eyebrow {
-    margin-bottom: 2px !important;
+    margin: 0 !important;
   }
 
   .hero h1 {
     font-size: 35px;
-    margin-bottom: 3px;
+    margin: 0 !important;
   }
 
   .hero .photo {
