@@ -1,159 +1,142 @@
-
 /* =========================================
-   FM FINANÇAS — BANNER DO CURSO
-   MESMA IDENTIDADE VISUAL DA HOME
+   O QUE VOCÊ LEVA — DESKTOP
 ========================================= */
 
-.hero.sub {
+.curso-leva {
   width: 100%;
-  height: calc(100vh - 84px);
-  height: calc(100svh - 84px);
-  min-height: 520px;
-
-  display: flex;
-  align-items: stretch;
-
-  background: #1d4b59;
+  padding: 70px 0 60px;
+  box-sizing: border-box;
+  background: #fbf8f1;
   overflow: hidden;
 }
 
-/* =========================================
-   CONTAINER
-========================================= */
-
-.hero.sub .wrap {
+.curso-leva__wrap {
   width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-
-  display: grid;
-  grid-template-columns: 63.5% 36.5%;
-  align-items: stretch;
-}
-
-/* =========================================
-   CONTEÚDO
-========================================= */
-
-.hero.sub .txt {
-  width: 100%;
-  max-width: 520px;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-
-  padding: 55px 0 55px max(40px, calc((100vw - 1050px) / 2));
-
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px;
   box-sizing: border-box;
 }
 
-/* ETIQUETA */
+/* =========================================
+   TÍTULO
+========================================= */
 
-.hero.sub .eyebrow {
+.curso-leva__heading {
+  margin-bottom: 22px;
+}
+
+.curso-leva__eyebrow {
   display: block;
-  margin-bottom: 17px;
+  margin-bottom: 7px;
 
   color: #39866e;
-
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
 }
 
-/* TÍTULO */
-
-.hero.sub h1 {
-  max-width: 560px;
+.curso-leva__heading h2 {
   margin: 0;
 
-  color: #ffffff;
-
-  font-family: 'Manrope', sans-serif;
-  font-size: clamp(38px, 4.2vw, 52px);
+  color: #174b50;
+  font-size: clamp(25px, 3vw, 34px);
   font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -1.7px;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
 }
 
-.hero.sub h1 span {
+/* =========================================
+   CARDS DESKTOP
+========================================= */
+
+.curso-leva__track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.curso-leva__card {
+  min-width: 0;
+  min-height: 198px;
+
+  padding: 18px 20px;
+  box-sizing: border-box;
+
+  background: #fff;
+  border-radius: 13px;
+}
+
+.curso-leva__card h3 {
+  margin: 0 0 2px;
+
+  color: var(--coral, #f36b53);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.curso-leva__card strong {
   display: block;
-  color: #ff684f;
+  margin-bottom: 7px;
+
+  color: #174b50;
+  font-size: 15px;
+  font-weight: 800;
 }
 
-/* DESCRIÇÃO */
+.curso-leva__card p {
+  margin: 0;
 
-.hero.sub .lead {
-  max-width: 470px;
-  margin: 20px 0 0;
-
-  color: #d3e2e4;
-
-  font-family: 'DM Sans', sans-serif;
-  font-size: 16px;
-  line-height: 1.75;
+  color: #626262;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
-/* BOTÃO */
+/* =========================================
+   BOTÃO
+========================================= */
 
-.hero.sub .cta {
-  margin-top: 23px;
+.curso-leva__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
 }
 
-.hero.sub .btn.lg {
+.curso-leva__cta a {
+  min-height: 44px;
+  padding: 0 22px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  min-height: 46px;
-  padding: 0 27px;
+  box-sizing: border-box;
+  border-radius: 50px;
 
-  color: #ffffff;
-  background: #ff684f;
+  background: var(--coral, #f36b53);
+  color: #fff;
 
-  border: none;
-  border-radius: 30px;
-
-  font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 800;
   text-decoration: none;
 
-  transition:
-    background .25s ease,
-    transform .25s ease;
+  transition: transform .2s ease, filter .2s ease;
 }
 
-.hero.sub .btn.lg:hover {
-  background: #f45a43;
+.curso-leva__cta a:hover {
   transform: translateY(-2px);
+  filter: brightness(1.06);
 }
 
 /* =========================================
-   FOTO
+   INDICADOR DE ROLAGEM
 ========================================= */
 
-.hero.sub .photo {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-
-  overflow: hidden;
-}
-
-.hero.sub .photo img {
-  display: block;
-
-  width: 100%;
-  height: 100%;
-  min-height: 100%;
-
-  object-fit: cover;
-  object-position: 50% 15%;
+.curso-leva__progress {
+  display: none;
 }
 
 /* =========================================
@@ -162,139 +145,149 @@
 
 @media (max-width: 1024px) and (min-width: 821px) {
 
-  .hero.sub .wrap {
-    grid-template-columns: 60% 40%;
+  .curso-leva__wrap {
+    padding: 0 30px;
   }
 
-  .hero.sub .txt {
-    padding-left: 35px;
-    padding-right: 20px;
+  .curso-leva__track {
+    gap: 14px;
   }
 
-  .hero.sub h1 {
-    font-size: 46px;
-  }
-
-  .hero.sub .lead {
-    font-size: 15px;
+  .curso-leva__card {
+    padding: 18px;
   }
 
 }
 
 /* =========================================
-   MOBILE
+   MOBILE — CARROSSEL
 ========================================= */
 
 @media (max-width: 820px) {
 
-  .hero.sub {
-    height: auto;
-    min-height: 0;
-    display: block;
+  .curso-leva {
+    padding: 48px 0 45px;
   }
 
-  .hero.sub .wrap {
-    display: grid;
+  .curso-leva__wrap {
+    padding: 0;
+  }
 
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "eyebrow"
-      "title"
-      "photo"
-      "button";
+  .curso-leva__heading {
+    padding: 0 22px;
+    margin-bottom: 22px;
+  }
 
+  .curso-leva__eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    margin-bottom: 8px;
+  }
+
+  .curso-leva__heading h2 {
+    font-size: 27px;
+    line-height: 1.15;
+    letter-spacing: -0.6px;
+  }
+
+  /* TRILHO DO CARROSSEL */
+
+  .curso-leva__track {
+    display: flex;
+
+    width: 100%;
     gap: 0;
 
-    padding: 34px 20px 38px;
+    overflow-x: auto;
+    overflow-y: hidden;
 
-    box-sizing: border-box;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
   }
 
-  .hero.sub .txt {
-    display: contents;
+  .curso-leva__track::-webkit-scrollbar {
+    display: none;
   }
 
-  .hero.sub .eyebrow {
-    grid-area: eyebrow;
+  /* CADA CARD OCUPA UMA TELA DO CARROSSEL */
 
-    margin: 0 0 16px;
-
-    font-size: 10px;
-  }
-
-  .hero.sub h1 {
-    grid-area: title;
-
-    max-width: 550px;
-
-    margin: 0 0 22px;
-
-    font-size: clamp(34px, 8vw, 46px);
-    line-height: 1.08;
-    letter-spacing: -1px;
-  }
-
-  .hero.sub .photo {
-    grid-area: photo;
-
+  .curso-leva__card {
+    flex: 0 0 100%;
     width: 100%;
-    height: 340px;
+    min-width: 100%;
+    min-height: 200px;
 
-    min-height: 0;
-
-    border-radius: 16px;
-
-    overflow: hidden;
-  }
-
-  .hero.sub .photo img {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-
-    object-fit: cover;
-    object-position: center 15%;
-  }
-
-  .hero.sub .lead {
-    position: relative;
-    z-index: 1;
-
-    grid-area: photo;
-    align-self: end;
-
-    width: 100%;
-    max-width: none;
-
-    margin: 0;
-
-    padding: 45px 18px 18px;
+    padding: 25px 28px;
 
     box-sizing: border-box;
 
-    color: #ffffff;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .curso-leva__card h3 {
+    font-size: 48px;
+    margin-bottom: 3px;
+  }
+
+  .curso-leva__card strong {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+
+  .curso-leva__card p {
+    max-width: 340px;
     font-size: 14px;
-    line-height: 1.55;
-
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      rgba(13, 38, 45, .82)
-    );
-
-    border-radius: 0 0 16px 16px;
+    line-height: 1.6;
   }
 
-  .hero.sub .cta {
-    grid-area: button;
+  /* BARRINHA DE PROGRESSO */
 
-    margin-top: 18px;
+  .curso-leva__progress {
+    display: block;
+
+    width: calc(100% - 56px);
+    height: 4px;
+
+    margin: 0 auto;
+
+    position: relative;
+    overflow: hidden;
+
+    background: rgba(23, 75, 80, 0.15);
+    border-radius: 10px;
   }
 
-  .hero.sub .btn.lg {
-    min-height: 46px;
-    font-size: 13px;
+  .curso-leva__progress-thumb {
+    width: 33.333%;
+    height: 100%;
+
+    background: var(--coral, #f36b53);
+    border-radius: 10px;
+
+    transition: transform 0.25s ease;
+  }
+
+  /* BOTÃO */
+
+  .curso-leva__cta {
+    margin: 20px 22px 0;
+  }
+
+  .curso-leva__cta a {
+    width: 100%;
+    min-height: 50px;
+    font-size: 14px;
   }
 
 }
@@ -305,39 +298,38 @@
 
 @media (max-width: 380px) {
 
-  .hero.sub .wrap {
-    padding: 28px 16px 32px;
+  .curso-leva {
+    padding: 40px 0;
   }
 
-  .hero.sub h1 {
-    font-size: 34px;
+  .curso-leva__heading {
+    padding: 0 18px;
   }
 
-  .hero.sub .photo {
-    height: 290px;
+  .curso-leva__heading h2 {
+    font-size: 24px;
   }
 
-  .hero.sub .lead {
+  .curso-leva__card {
+    padding: 22px 24px;
+    min-height: 190px;
+  }
+
+  .curso-leva__card h3 {
+    font-size: 44px;
+  }
+
+  .curso-leva__card p {
     font-size: 13px;
-    padding: 40px 15px 15px;
   }
 
-}
-
-/* =========================================
-   TELAS BAIXAS
-========================================= */
-
-@media (min-width: 821px) and (max-height: 650px) {
-
-  .hero.sub {
-    min-height: 480px;
-    height: auto;
+  .curso-leva__progress {
+    width: calc(100% - 48px);
   }
 
-  .hero.sub .txt {
-    padding-top: 35px;
-    padding-bottom: 35px;
+  .curso-leva__cta {
+    margin-left: 18px;
+    margin-right: 18px;
   }
 
 }
