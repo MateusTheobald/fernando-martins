@@ -4,6 +4,7 @@ import SobrePageHistoria from "../components/sobre/SobrePageHistoria";
 import SobrePagePalestras from "../components/sobre/SobrePagePalestras";
 import SobrePageRedeDeApoio from "../components/sobre/SobrePageRedeDeApoio";
 import SobrePageMissaoEMetodo from "../components/sobre/SobrePageMissaoEMetodo";
+import SobrePageMissaoEMetodo from "../components/sobre/SobrePageChamadaFinal.jsx";
 
 export default function SobrePage() {
   return (
@@ -14,6 +15,7 @@ export default function SobrePage() {
       <SobrePagePalestras />
       <SobrePageRedeDeApoio />
       <SobrePageMissaoEMetodo />
+      <SobrePageChamadaFinal />
     </>
   );
 }
