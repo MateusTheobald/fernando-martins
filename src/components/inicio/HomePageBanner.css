@@ -242,7 +242,7 @@
     display: block !important;
     width: 100%;
 
-    margin: 0 0 3px !important;
+    margin: 0 0 5px !important;
     padding: 0 !important;
 
     color: #63a58e;
@@ -270,7 +270,7 @@
     line-height: 1.08 !important;
     letter-spacing: -1.5px;
 
-    margin: 0 0 5px !important;
+    margin: 0 0 8px !important;
     padding: 0 !important;
   }
 
@@ -443,12 +443,12 @@
 
   .hero .eyebrow {
     font-size: 8px;
-    margin: 0 0 3px !important;
+    margin: 0 0 5px !important;
   }
 
   .hero h1 {
     font-size: 35px;
-    margin: 0 0 5px !important;
+    margin: 0 0 8px !important;
   }
 
   .hero .photo {
@@ -485,12 +485,12 @@
   }
 
   .hero .eyebrow {
-    margin-bottom: 3px !important;
+    margin-bottom: 5px !important;
   }
 
   .hero h1 {
     font-size: 35px;
-    margin-bottom: 5px !important;
+    margin-bottom: 8px !important;
   }
 
   .hero .photo {
