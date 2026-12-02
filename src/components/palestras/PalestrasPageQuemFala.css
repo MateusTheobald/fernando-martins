@@ -16,7 +16,6 @@
   width: min(1080px, calc(100% - 48px));
   margin: 0 auto;
   box-sizing: border-box;
-
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
   align-items: center;
@@ -122,7 +121,7 @@
    ORDEM:
    1. QUEM FALA
    2. TÍTULO
-   3. FOTO
+   3. FOTOGRAFIA
    4. APRESENTAÇÃO
 ========================================= */
 
@@ -139,16 +138,19 @@
     gap: 0 !important;
   }
 
-  /* Identificação */
+  /* Permite ordenar os elementos internos */
+  .palestras-quem-fala-conteudo {
+    display: contents !important;
+  }
 
+  /* 1. QUEM FALA */
   .palestras-quem-fala-eyebrow {
     order: 1;
     font-size: 10px;
     margin-bottom: 8px;
   }
 
-  /* Título */
-
+  /* 2. TÍTULO */
   .palestras-quem-fala-conteudo h2 {
     order: 2;
     max-width: 100%;
@@ -157,10 +159,9 @@
     margin: 0 0 20px;
   }
 
-  /* Fotografia */
-
+  /* 3. FOTOGRAFIA */
   .palestras-quem-fala-foto {
-    order: 2;
+    order: 3;
     width: 100%;
     max-width: 300px;
     height: 360px;
@@ -169,21 +170,20 @@
   }
 
   .palestras-quem-fala-foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center top;
   }
 
-  /* Texto de apresentação */
-
-  .palestras-quem-fala-conteudo {
-    display: contents;
-  }
-
+  /* 4. TEXTO DE APRESENTAÇÃO */
   .palestras-quem-fala-conteudo p {
-    order: 3;
+    order: 4;
     max-width: 100%;
     font-size: 13px;
     line-height: 1.6;
+    margin: 0;
   }
 }
 
