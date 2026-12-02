@@ -1,0 +1,159 @@
+
+/* =========================================
+   IMPARCIALIDADE
+========================================= */
+
+.consultoria-imparcialidade {
+  width: 100%;
+  background: #1d4b59;
+  padding: 54px 0;
+}
+
+.consultoria-imparcialidade-container {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1.15fr 0.9fr;
+  align-items: center;
+  gap: 64px;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.consultoria-imparcialidade-eyebrow {
+  display: block;
+  color: #72b49a;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.consultoria-imparcialidade-conteudo h2 {
+  color: #fbf9f3;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.consultoria-imparcialidade-conteudo > p {
+  max-width: 540px;
+  color: #d5e2e3;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =========================================
+   LISTA DE COMPROMISSOS
+========================================= */
+
+.consultoria-imparcialidade-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.consultoria-imparcialidade-item {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 16px;
+
+  background: #fbf9f3;
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.consultoria-imparcialidade-check {
+  color: #39866e;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.consultoria-imparcialidade-item p {
+  color: #315563;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 820px) {
+  .consultoria-imparcialidade {
+    padding: 48px 0;
+  }
+
+  .consultoria-imparcialidade-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .consultoria-imparcialidade-conteudo h2 {
+    font-size: 29px;
+  }
+
+  .consultoria-imparcialidade-conteudo > p {
+    font-size: 14px;
+  }
+
+  .consultoria-imparcialidade-item {
+    padding: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .consultoria-imparcialidade {
+    padding: 46px 0 50px;
+  }
+
+  .consultoria-imparcialidade-container {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .consultoria-imparcialidade-conteudo h2 {
+    font-size: 29px;
+    line-height: 1.2;
+  }
+
+  .consultoria-imparcialidade-conteudo > p {
+    font-size: 14px;
+  }
+
+  .consultoria-imparcialidade-lista {
+    gap: 10px;
+  }
+
+  .consultoria-imparcialidade-item {
+    min-height: 48px;
+    padding: 13px 15px;
+  }
+
+  .consultoria-imparcialidade-item p {
+    font-size: 13px;
+  }
+}
