@@ -1,3 +1,188 @@
-/* Estilos específicos de PalestrasPageConteudoDaPalestra.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   CONTEÚDO DA PALESTRA
+========================================= */
+
+.palestras-conteudo {
+  width: 100%;
+  background: #fbf9f3;
+  padding: 58px 0 64px;
+}
+
+.palestras-conteudo-container {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.palestras-conteudo-header {
+  margin-bottom: 24px;
+}
+
+.palestras-conteudo-header > span {
+  display: block;
+  color: #39866e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.palestras-conteudo-header h2 {
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* =========================================
+   GRID DE CONTEÚDOS
+========================================= */
+
+.palestras-conteudo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.palestras-conteudo-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 88px;
+  padding: 15px 17px;
+
+  background: #ffffff;
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* =========================================
+   TOPO DO CARD
+========================================= */
+
+.palestras-conteudo-card-topo {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 6px;
+}
+
+.palestras-conteudo-numero {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  min-height: 19px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #39866e;
+  color: #ffffff;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.palestras-conteudo-card h3 {
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 1px 0 0;
+}
+
+/* =========================================
+   DESCRIÇÃO
+========================================= */
+
+.palestras-conteudo-card > p {
+  color: #52666a;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 0 28px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 820px) {
+  .palestras-conteudo {
+    padding: 50px 0 54px;
+  }
+
+  .palestras-conteudo-container {
+    width: calc(100% - 40px);
+  }
+
+  .palestras-conteudo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .palestras-conteudo-card {
+    min-height: 100px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .palestras-conteudo {
+    padding: 44px 0 48px;
+  }
+
+  .palestras-conteudo-container {
+    width: calc(100% - 40px);
+  }
+
+  .palestras-conteudo-header {
+    margin-bottom: 22px;
+  }
+
+  .palestras-conteudo-header h2 {
+    font-size: 27px;
+  }
+
+  .palestras-conteudo-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .palestras-conteudo-card {
+    min-height: 88px;
+    padding: 17px;
+  }
+
+  .palestras-conteudo-card h3 {
+    font-size: 14px;
+  }
+
+  .palestras-conteudo-card > p {
+    font-size: 12px;
+  }
+}
