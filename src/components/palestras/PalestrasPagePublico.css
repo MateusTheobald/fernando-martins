@@ -1,3 +1,196 @@
-/* Estilos específicos de PalestrasPagePublico.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   PARA QUEM É ESSA PALESTRA
+========================================= */
+
+.palestras-publico {
+  width: 100%;
+  background: #fbf9f3;
+  padding: 64px 0 58px;
+}
+
+.palestras-publico-container {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.palestras-publico-header {
+  margin-bottom: 22px;
+}
+
+.palestras-publico-header > span {
+  display: block;
+  color: #39866e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.palestras-publico-header h2 {
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.palestras-publico-header > p {
+  max-width: 720px;
+  color: #52666a;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =========================================
+   INDICADORES
+========================================= */
+
+.palestras-publico-indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  margin-top: 22px;
+}
+
+.palestras-publico-card {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 154px;
+  padding: 20px 22px;
+
+  background: #ffffff;
+  border-radius: 11px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* =========================================
+   PERCENTUAIS
+========================================= */
+
+.palestras-publico-card strong {
+  display: block;
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+/* =========================================
+   DESCRIÇÕES
+========================================= */
+
+.palestras-publico-card p {
+  color: #46585d;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+/* =========================================
+   FONTES
+========================================= */
+
+.palestras-publico-card small {
+  display: block;
+  color: #7b8585;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  line-height: 1.4;
+  margin-top: auto;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 820px) {
+  .palestras-publico {
+    padding: 52px 0 54px;
+  }
+
+  .palestras-publico-container {
+    width: calc(100% - 40px);
+  }
+
+  .palestras-publico-header h2 {
+    font-size: 30px;
+  }
+
+  .palestras-publico-indicadores {
+    gap: 12px;
+  }
+
+  .palestras-publico-card {
+    padding: 18px 16px;
+  }
+
+  .palestras-publico-card strong {
+    font-size: 32px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .palestras-publico {
+    padding: 46px 0 50px;
+  }
+
+  .palestras-publico-container {
+    width: calc(100% - 40px);
+  }
+
+  .palestras-publico-header {
+    margin-bottom: 24px;
+  }
+
+  .palestras-publico-header h2 {
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  .palestras-publico-header > p {
+    font-size: 14px;
+  }
+
+  .palestras-publico-indicadores {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .palestras-publico-card {
+    min-height: 135px;
+    padding: 20px;
+  }
+
+  .palestras-publico-card strong {
+    font-size: 36px;
+  }
+
+  .palestras-publico-card p {
+    font-size: 14px;
+  }
+
+  .palestras-publico-card small {
+    font-size: 10px;
+  }
+}
