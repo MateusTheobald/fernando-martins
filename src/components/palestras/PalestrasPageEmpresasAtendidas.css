@@ -5,30 +5,218 @@
 
 .empresas-atendidas-section {
   width: 100%;
-  padding: 85px 0 75px;
-
-  background: #143a46;
-  color: #FAF7F2;
-
   box-sizing: border-box;
+  background: #fbf9f3;
+  padding: 48px 0 52px;
+  overflow: hidden;
 }
 
-.empresas-atendidas-section h2 {
-  color: #FAF7F2;
+.empresas-atendidas-container {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
 }
 
-.empresas-atendidas-section .ph {
-  color: #263442;
+/* =========================================
+   TÍTULO
+========================================= */
+
+.empresas-atendidas-header {
+  text-align: center;
+  margin-bottom: 24px;
 }
+
+.empresas-atendidas-header span {
+  display: block;
+  color: #39866e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.empresas-atendidas-header h2 {
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* =========================================
+   GALERIA DESKTOP
+========================================= */
+
+.empresas-atendidas-galeria {
+  width: 100%;
+  overflow: hidden;
+}
+
+.empresas-atendidas-track {
+  display: flex;
+  width: 100%;
+}
+
+.empresas-atendidas-grupo {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  flex: 0 0 100%;
+}
+
+.empresas-atendidas-grupo:nth-child(2) {
+  display: none;
+}
+
+.empresas-atendidas-card {
+  height: 82px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.empresas-atendidas-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 150px;
+  max-height: 58px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 820px) {
   .empresas-atendidas-section {
-    padding: 65px 0;
+    padding: 42px 0 46px;
+  }
+
+  .empresas-atendidas-container {
+    width: calc(100% - 40px);
+  }
+
+  .empresas-atendidas-grupo {
+    gap: 10px;
+  }
+
+  .empresas-atendidas-card {
+    height: 75px;
+    padding: 10px;
   }
 }
 
-@media (max-width: 560px) {
+/* =========================================
+   MOBILE - CARROSSEL AUTOMÁTICO
+========================================= */
+
+@media (max-width: 600px) {
   .empresas-atendidas-section {
-    padding: 55px 0;
+    padding: 40px 0 44px;
+  }
+
+  .empresas-atendidas-container {
+    width: 100%;
+  }
+
+  .empresas-atendidas-header {
+    width: calc(100% - 40px);
+    margin: 0 auto 22px;
+  }
+
+  .empresas-atendidas-header span {
+    font-size: 9px;
+    letter-spacing: 1.7px;
+  }
+
+  .empresas-atendidas-header h2 {
+    font-size: 25px;
+  }
+
+  .empresas-atendidas-galeria {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .empresas-atendidas-track {
+    display: flex;
+    width: max-content;
+    animation: empresas-atendidas-carrossel 32s linear infinite;
+    will-change: transform;
+  }
+
+  .empresas-atendidas-grupo {
+    display: flex !important;
+    flex: 0 0 auto;
+    width: max-content;
+    gap: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+  }
+
+  .empresas-atendidas-card {
+    width: 68vw;
+    max-width: 260px;
+    height: 100px;
+    flex: 0 0 68vw;
+    padding: 15px 22px;
+    border-radius: 10px;
+  }
+
+  .empresas-atendidas-card img {
+    max-width: 180px;
+    max-height: 70px;
+  }
+
+  .empresas-atendidas-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 380px) {
+  .empresas-atendidas-card {
+    width: 75vw;
+    flex-basis: 75vw;
+    height: 92px;
+  }
+
+  .empresas-atendidas-header h2 {
+    font-size: 23px;
+  }
+}
+
+/* =========================================
+   ANIMAÇÃO CONTÍNUA
+========================================= */
+
+@keyframes empresas-atendidas-carrossel {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respeita preferência por movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+  .empresas-atendidas-track {
+    animation: none !important;
   }
 }
