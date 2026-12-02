@@ -28,7 +28,7 @@ const empresas = [
   },
   {
     nome: "Baldin Advogados",
-    imagem: "/assets/baldin.webp",
+    imagem: "/assets/baldin.jfif",
   },
   {
     nome: "BNI",
