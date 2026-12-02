@@ -12,8 +12,8 @@ export default function PalestrasPage() {
       <PalestrasPagePublico />
       <PalestrasPageConteudoDaPalestra />
       <PalestrasPageBeneficios />
-      <PalestrasPageEmpresasAtendidas />
       <PalestrasPageNaPratica />
+      <PalestrasPageEmpresasAtendidas />
       <PalestrasPageChamadaFinal />
   </>;
 }
