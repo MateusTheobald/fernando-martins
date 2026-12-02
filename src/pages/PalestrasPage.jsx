@@ -4,6 +4,7 @@ import PalestrasPageConteudoDaPalestra from "../components/palestras/PalestrasPa
 import PalestrasPageBeneficios from "../components/palestras/PalestrasPageBeneficios";
 import PalestrasPageEmpresasAtendidas from "../components/palestras/PalestrasPageEmpresasAtendidas";
 import PalestrasPageNaPratica from "../components/palestras/PalestrasPageNaPratica";
+import PalestrasPageQuemFala from "../components/palestras/PalestrasPageQuemFala";
 import PalestrasPageChamadaFinal from "../components/palestras/PalestrasPageChamadaFinal";
 
 export default function PalestrasPage() {
@@ -13,6 +14,7 @@ export default function PalestrasPage() {
       <PalestrasPageConteudoDaPalestra />
       <PalestrasPageBeneficios />
       <PalestrasPageNaPratica />
+      <PalestrasPageQuemFala />
       <PalestrasPageEmpresasAtendidas />
       <PalestrasPageChamadaFinal />
   </>;
