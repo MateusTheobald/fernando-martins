@@ -1,0 +1,153 @@
+
+/* =========================================
+   QUEM FALA
+========================================= */
+
+.palestras-quem-fala {
+  width: 100%;
+  background: #ffffff;
+  padding: 58px 0 64px;
+}
+
+.palestras-quem-fala-container {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+}
+
+/* =========================================
+   FOTOGRAFIA
+========================================= */
+
+.palestras-quem-fala-foto {
+  width: 210px;
+  height: 280px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #dce7e5;
+}
+
+.palestras-quem-fala-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.palestras-quem-fala-conteudo {
+  min-width: 0;
+}
+
+.palestras-quem-fala-eyebrow {
+  display: block;
+  color: #39866e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.palestras-quem-fala-conteudo h2 {
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.5px;
+  margin: 0 0 12px;
+}
+
+.palestras-quem-fala-conteudo p {
+  max-width: 760px;
+  color: #52666a;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 820px) {
+  .palestras-quem-fala {
+    padding: 48px 0 54px;
+  }
+
+  .palestras-quem-fala-container {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .palestras-quem-fala-foto {
+    width: 190px;
+    height: 255px;
+  }
+
+  .palestras-quem-fala-conteudo h2 {
+    font-size: 27px;
+  }
+
+  .palestras-quem-fala-conteudo p {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .palestras-quem-fala {
+    padding: 44px 0 48px;
+  }
+
+  .palestras-quem-fala-container {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .palestras-quem-fala-foto {
+    width: 100%;
+    max-width: 280px;
+    height: 340px;
+    margin: 0 auto;
+  }
+
+  .palestras-quem-fala-conteudo h2 {
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  .palestras-quem-fala-conteudo p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 380px) {
+  .palestras-quem-fala-foto {
+    height: 300px;
+  }
+
+  .palestras-quem-fala-conteudo h2 {
+    font-size: 25px;
+  }
+}
