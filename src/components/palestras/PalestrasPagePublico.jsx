@@ -1,21 +1,59 @@
+
 import "./PalestrasPagePublico.css";
 
-const markup = `<section>
-<div class="wrap split rev">
-<div class="stack">
-<h2>Para quem é essa palestra</h2>
-<p class="lead">Muitos profissionais enfrentam problemas financeiros em casa e acabam rendendo menos no trabalho. Com a palestra, eles ganham insights e ferramentas práticas para mudar essa realidade.</p>
-<div class="data">
-<div><b>60%+</b><span>das famílias brasileiras estão endividadas</span></div>
-<div><b>15%</b><span>a menos: quanto podem produzir funcionários com problemas financeiros</span></div>
-<div><b>60%</b><span>dos divórcios acontecem por conflitos financeiros</span></div>
-</div>
-<div class="bnote">Esses três dados vieram do material da palestra, sem fonte. Antes de usar em anúncio, citar a fonte de cada um.</div>
-</div>
-<div class="pic"><img alt="Fernando Martins sorrindo diante de uma plateia de colaboradores de uniforme azul" src="/assets/ca3476fdd81b.jpg" style="aspect-ratio:4/3;object-position:50% 20%"/></div>
-</div>
-</section>`;
+const indicadores = [
+  {
+    percentual: "81,6%",
+    descricao: "das famílias brasileiras estão endividadas.",
+    fonte: "Fonte: PEIC/CNC, outubro de 2026",
+  },
+  {
+    percentual: "53%",
+    descricao:
+      "apontam o dinheiro como principal motivo de discussão do casal.",
+    fonte: "Fonte: Serasa/Opinion Box",
+  },
+  {
+    percentual: "37%",
+    descricao: "perdem o sono por causa das finanças.",
+    fonte: "Fonte: Anbima/Datafolha, 2026",
+  },
+];
 
 export default function PalestrasPagePublico() {
-  return <div dangerouslySetInnerHTML={{ __html: markup }} />;
+  return (
+    <section className="palestras-publico">
+      <div className="palestras-publico-container">
+
+        <header className="palestras-publico-header">
+          <span>PARA QUEM É ESSA PALESTRA</span>
+
+          <h2>
+            Quando as contas apertam em casa, a cabeça vai junto para o trabalho.
+          </h2>
+
+          <p>
+            Com a palestra, o colaborador ganha clareza e ferramentas práticas
+            para mudar essa realidade.
+          </p>
+        </header>
+
+        <div className="palestras-publico-indicadores">
+          {indicadores.map((indicador) => (
+            <article
+              className="palestras-publico-card"
+              key={indicador.percentual}
+            >
+              <strong>{indicador.percentual}</strong>
+
+              <p>{indicador.descricao}</p>
+
+              <small>{indicador.fonte}</small>
+            </article>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
 }
