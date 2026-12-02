@@ -10,8 +10,6 @@
   background: #ffffff;
   padding: 58px 0 64px;
   overflow: hidden;
-  border: none;
-  outline: none;
 }
 
 .palestras-quem-fala-container {
@@ -44,10 +42,8 @@
   display: block;
   width: 100%;
   height: 100%;
-
   object-fit: cover;
   object-position: center top;
-
   border: none;
   outline: none;
 }
@@ -112,10 +108,6 @@
     height: 265px;
   }
 
-  .palestras-quem-fala-foto img {
-    object-position: center top;
-  }
-
   .palestras-quem-fala-conteudo h2 {
     font-size: 24px;
   }
@@ -127,41 +119,68 @@
 
 /* =========================================
    MOBILE
+   ORDEM:
+   1. QUEM FALA
+   2. TÍTULO
+   3. FOTO
+   4. APRESENTAÇÃO
 ========================================= */
 
 @media (max-width: 600px) {
   .palestras-quem-fala {
-    padding: 44px 0 48px;
+    padding: 40px 0 48px;
   }
 
   .palestras-quem-fala-container {
     width: calc(100% - 40px);
-    grid-template-columns: 1fr;
-    gap: 22px;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
   }
 
-  .palestras-quem-fala-foto {
-    width: 100%;
-    max-width: 300px;
-    height: 360px;
-    margin: 0 auto;
+  /* Identificação */
+
+  .palestras-quem-fala-eyebrow {
+    order: 1;
+    font-size: 10px;
+    margin-bottom: 8px;
   }
 
-  .palestras-quem-fala-foto img {
-    object-position: center top;
-  }
-
-  .palestras-quem-fala-conteudo {
-    max-width: 100%;
-  }
+  /* Título */
 
   .palestras-quem-fala-conteudo h2 {
+    order: 2;
     max-width: 100%;
     font-size: 25px;
     line-height: 1.2;
+    margin: 0 0 20px;
+  }
+
+  /* Fotografia */
+
+  .palestras-quem-fala-foto {
+    order: 2;
+    width: 100%;
+    max-width: 300px;
+    height: 360px;
+    margin: 0 auto 20px;
+    flex: none;
+  }
+
+  .palestras-quem-fala-foto img {
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* Texto de apresentação */
+
+  .palestras-quem-fala-conteudo {
+    display: contents;
   }
 
   .palestras-quem-fala-conteudo p {
+    order: 3;
     max-width: 100%;
     font-size: 13px;
     line-height: 1.6;
@@ -173,11 +192,11 @@
 ========================================= */
 
 @media (max-width: 380px) {
-  .palestras-quem-fala-foto {
-    height: 320px;
-  }
-
   .palestras-quem-fala-conteudo h2 {
     font-size: 23px;
+  }
+
+  .palestras-quem-fala-foto {
+    height: 320px;
   }
 }
