@@ -1,3 +1,134 @@
-/* Estilos específicos de ConsultoriaPageContatoDireto.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   CONTATO DIRETO / MINHA REDE
+========================================= */
+
+.consultoria-contato-direto {
+  width: 100%;
+  background: #fbf9f3;
+  padding: 64px 0 58px;
+}
+
+.consultoria-contato-container {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.consultoria-contato-header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.consultoria-contato-header span {
+  display: block;
+  color: #39866e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.consultoria-contato-header h2 {
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.consultoria-contato-header p {
+  color: #52666a;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 850px;
+}
+
+/* =========================================
+   ITENS DA REDE
+========================================= */
+
+.consultoria-contato-lista {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.consultoria-contato-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 18px;
+  min-height: 38px;
+  box-sizing: border-box;
+
+  border: 1px solid #dce2dc;
+  border-radius: 50px;
+  background: transparent;
+
+  color: #315563;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .consultoria-contato-lista {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .consultoria-contato-direto {
+    padding: 48px 0 50px;
+  }
+
+  .consultoria-contato-container {
+    width: calc(100% - 40px);
+  }
+
+  .consultoria-contato-header {
+    margin-bottom: 24px;
+  }
+
+  .consultoria-contato-header h2 {
+    font-size: 27px;
+  }
+
+  .consultoria-contato-header p {
+    font-size: 14px;
+  }
+
+  .consultoria-contato-lista {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .consultoria-contato-item {
+    font-size: 12px;
+    padding: 10px 14px;
+    white-space: normal;
+    text-align: center;
+  }
+}
