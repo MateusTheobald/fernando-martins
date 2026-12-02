@@ -4,7 +4,7 @@ import "./PalestrasPageEmpresasAtendidas.css";
 const empresas = [
   {
     nome: "SLB One Subsea",
-    imagem: "/assets/slb.webp",
+    imagem: "/assets/slb.jpg",
   },
   {
     nome: "AP Digital Services",
@@ -12,19 +12,19 @@ const empresas = [
   },
   {
     nome: "Soedil",
-    imagem: "/assets/soedil.webp",
+    imagem: "/assets/soedil.jfif",
   },
   {
     nome: "Adacamp",
-    imagem: "/assets/adacamp.webp",
+    imagem: "/assets/adacamp.jfif",
   },
   {
     nome: "DG Tallent",
-    imagem: "/assets/dg.webp",
+    imagem: "/assets/dg.png",
   },
   {
     nome: "Kasa Mais",
-    imagem: "/assets/kasa.webp",
+    imagem: "/assets/kasa.png",
   },
   {
     nome: "Baldin Advogados",
@@ -32,15 +32,15 @@ const empresas = [
   },
   {
     nome: "BNI",
-    imagem: "/assets/bni.webp",
+    imagem: "/assets/bni.jfif",
   },
   {
     nome: "RT Count",
-    imagem: "/assets/rrcount.webp",
+    imagem: "/assets/rrcount.png",
   },
   {
     nome: "Plano's Contabilidade",
-    imagem: "/assets/planos.webp",
+    imagem: "/assets/planos.png",
   },
 ];
 
