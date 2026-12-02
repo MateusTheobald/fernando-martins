@@ -51,10 +51,25 @@
 }
 
 .palestras-pratica-track {
+  display: flex;
+  width: 100%;
+}
+
+.palestras-pratica-grupo {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
+  width: 100%;
+  flex: 0 0 100%;
 }
+
+.palestras-pratica-grupo:nth-child(2) {
+  display: none;
+}
+
+/* =========================================
+   FOTOS
+========================================= */
 
 .palestras-pratica-foto {
   height: 260px;
@@ -90,8 +105,7 @@
     width: calc(100% - 40px);
   }
 
-  .palestras-pratica-track {
-    grid-template-columns: repeat(4, 220px);
+  .palestras-pratica-grupo {
     gap: 12px;
   }
 
@@ -133,6 +147,13 @@
     gap: 12px;
     animation: palestras-carrossel-infinito 24s linear infinite;
     will-change: transform;
+  }
+
+  .palestras-pratica-grupo {
+    display: flex !important;
+    width: max-content;
+    flex: 0 0 auto;
+    gap: 12px;
   }
 
   .palestras-pratica-foto {
