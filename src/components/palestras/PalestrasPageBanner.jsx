@@ -31,7 +31,7 @@ export default function PalestrasPageBanner() {
 
       <div className="palestras-banner-imagem">
         <img
-          src="/assets/palestras-banner.webp"
+          src="/assets/Treinamento.png"
           alt="Fernando Martins durante uma palestra de educação financeira para profissionais"
         />
       </div>
