@@ -1,3 +1,157 @@
-/* Estilos específicos de PalestrasPageBeneficios.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   BENEFÍCIOS PARA A EMPRESA
+========================================= */
+
+.palestras-beneficios {
+  width: 100%;
+  background: #fbf9f3;
+  padding: 52px 0 58px;
+}
+
+.palestras-beneficios-container {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.palestras-beneficios-header {
+  margin-bottom: 20px;
+}
+
+.palestras-beneficios-header > span {
+  display: block;
+  color: #39866e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.palestras-beneficios-header h2 {
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(25px, 2.8vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+  max-width: 1000px;
+}
+
+/* =========================================
+   GRID
+========================================= */
+
+.palestras-beneficios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.palestras-beneficios-card {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 76px;
+  padding: 14px 16px;
+
+  background: #cfe2e4;
+  border-radius: 9px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.palestras-beneficios-card h3 {
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+
+.palestras-beneficios-card p {
+  color: #52666a;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 820px) {
+  .palestras-beneficios {
+    padding: 46px 0 50px;
+  }
+
+  .palestras-beneficios-container {
+    width: calc(100% - 40px);
+  }
+
+  .palestras-beneficios-header h2 {
+    font-size: 28px;
+  }
+
+  .palestras-beneficios-grid {
+    gap: 12px;
+  }
+
+  .palestras-beneficios-card {
+    padding: 14px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .palestras-beneficios {
+    padding: 42px 0 48px;
+  }
+
+  .palestras-beneficios-container {
+    width: calc(100% - 40px);
+  }
+
+  .palestras-beneficios-header {
+    margin-bottom: 20px;
+  }
+
+  .palestras-beneficios-header h2 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .palestras-beneficios-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .palestras-beneficios-card {
+    min-height: 78px;
+    padding: 16px 18px;
+  }
+
+  .palestras-beneficios-card h3 {
+    font-size: 14px;
+  }
+
+  .palestras-beneficios-card p {
+    font-size: 12px;
+  }
+}
