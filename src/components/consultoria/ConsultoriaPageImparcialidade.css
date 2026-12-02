@@ -173,3 +173,8 @@
     letter-spacing: -0.6px;
   }
 }
+
+/* Correção definitiva da cor do título */
+.consultoria-imparcialidade .consultoria-imparcialidade-conteudo h2 {
+  color: #fbf9f3 !important;
+}
