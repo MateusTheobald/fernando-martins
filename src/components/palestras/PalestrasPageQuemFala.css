@@ -5,18 +5,24 @@
 
 .palestras-quem-fala {
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   background: #ffffff;
   padding: 58px 0 64px;
+  overflow: hidden;
+  border: none;
+  outline: none;
 }
 
 .palestras-quem-fala-container {
-  width: min(1120px, calc(100% - 48px));
+  width: min(1080px, calc(100% - 48px));
   margin: 0 auto;
+  box-sizing: border-box;
 
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-columns: 230px minmax(0, 1fr);
   align-items: center;
-  gap: 40px;
+  gap: 38px;
 }
 
 /* =========================================
@@ -24,11 +30,14 @@
 ========================================= */
 
 .palestras-quem-fala-foto {
-  width: 210px;
-  height: 280px;
+  width: 230px;
+  height: 290px;
   overflow: hidden;
   border-radius: 12px;
   background: #dce7e5;
+  border: none;
+  outline: none;
+  box-shadow: none;
 }
 
 .palestras-quem-fala-foto img {
@@ -37,6 +46,9 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+
+  border: none;
+  outline: none;
 }
 
 /* =========================================
@@ -45,6 +57,7 @@
 
 .palestras-quem-fala-conteudo {
   min-width: 0;
+  max-width: 620px;
 }
 
 .palestras-quem-fala-eyebrow {
@@ -88,13 +101,14 @@
   }
 
   .palestras-quem-fala-container {
-    grid-template-columns: 180px minmax(0, 1fr);
+    width: calc(100% - 40px);
+    grid-template-columns: 205px minmax(0, 1fr);
     gap: 26px;
   }
 
   .palestras-quem-fala-foto {
-    width: 180px;
-    height: 245px;
+    width: 205px;
+    height: 265px;
   }
 
   .palestras-quem-fala-conteudo h2 {
@@ -123,9 +137,13 @@
 
   .palestras-quem-fala-foto {
     width: 100%;
-    max-width: 280px;
-    height: 340px;
+    max-width: 300px;
+    height: 360px;
     margin: 0 auto;
+  }
+
+  .palestras-quem-fala-conteudo {
+    max-width: 100%;
   }
 
   .palestras-quem-fala-conteudo h2 {
@@ -147,7 +165,7 @@
 
 @media (max-width: 380px) {
   .palestras-quem-fala-foto {
-    height: 300px;
+    height: 320px;
   }
 
   .palestras-quem-fala-conteudo h2 {
