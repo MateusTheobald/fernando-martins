@@ -4,13 +4,17 @@
 ========================================= */
 
 .palestras-banner {
+  position: relative;
   width: 100%;
+  height: clamp(440px, 42vw, 564px);
   min-height: 440px;
+
   display: grid;
   grid-template-columns: 57% 43%;
-  align-items: stretch;
+
   background: #1d4b59;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 /* =========================================
@@ -18,11 +22,17 @@
 ========================================= */
 
 .palestras-banner-conteudo {
+  grid-column: 1;
+  grid-row: 1;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 45px 8%;
+
+  width: 100%;
+  height: 100%;
   box-sizing: border-box;
+  padding: 45px 8%;
 }
 
 .palestras-banner-texto {
@@ -32,7 +42,7 @@
 
 .palestras-banner-eyebrow {
   display: block;
-  color: #72b49a;
+  color: #72b49a !important;
   font-family: "DM Sans", sans-serif;
   font-size: 11px;
   font-weight: 800;
@@ -43,6 +53,7 @@
 .palestras-banner-texto h1 {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
+
   font-family: "Manrope", sans-serif;
   font-size: clamp(34px, 3.5vw, 46px);
   font-weight: 800;
@@ -74,6 +85,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   min-height: 46px;
   padding: 0 24px;
 
@@ -95,41 +107,59 @@
 }
 
 /* =========================================
-   IMAGEM
+   IMAGEM — OCUPA TODO O LADO DIREITO
 ========================================= */
 
 .palestras-banner-imagem {
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  align-self: stretch;
+  position: absolute !important;
+
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+
+  width: 43% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
   overflow: hidden;
-  margin: 0;
-  padding: 0;
 }
 
 .palestras-banner-imagem img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
+  position: absolute !important;
+  inset: 0 !important;
+
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+
   object-fit: cover;
   object-position: center 35%;
-  margin: 0;
+
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* =========================================
    TABLET
 ========================================= */
 
-@media (max-width: 820px) {
+@media (max-width: 820px) and (min-width: 601px) {
   .palestras-banner {
+    height: 440px;
+    min-height: 440px;
     grid-template-columns: 52% 48%;
-    min-height: 400px;
   }
 
   .palestras-banner-conteudo {
     padding: 35px 7%;
+  }
+
+  .palestras-banner-imagem {
+    width: 48% !important;
   }
 
   .palestras-banner-texto h1 {
@@ -149,27 +179,41 @@
   .palestras-banner {
     display: flex;
     flex-direction: column;
-    min-height: auto;
+
+    height: auto;
+    min-height: 0;
   }
 
   .palestras-banner-imagem {
+    position: relative !important;
+
     order: 1;
-    width: 100%;
-    height: 290px;
-    min-height: 290px;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    width: 100% !important;
+    height: 290px !important;
+    min-height: 290px !important;
   }
 
   .palestras-banner-imagem img {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+
     object-fit: cover;
     object-position: center 30%;
   }
 
   .palestras-banner-conteudo {
     order: 2;
+
     width: 100%;
+    height: auto;
     padding: 36px 24px 42px;
   }
 
@@ -208,8 +252,8 @@
 
 @media (max-width: 380px) {
   .palestras-banner-imagem {
-    height: 250px;
-    min-height: 250px;
+    height: 250px !important;
+    min-height: 250px !important;
   }
 
   .palestras-banner-texto h1 {
