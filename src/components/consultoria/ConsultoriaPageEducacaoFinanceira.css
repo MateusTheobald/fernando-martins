@@ -35,10 +35,11 @@
 .consultoria-educacao-header h2 {
   color: #1d4b59;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: clamp(27px, 2.65vw, 36px);
   font-weight: 800;
   line-height: 1.2;
   margin: 0 0 12px;
+  white-space: nowrap;
 }
 
 .consultoria-educacao-header > p {
@@ -108,7 +109,7 @@
   }
 
   .consultoria-educacao-header h2 {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .consultoria-educacao-cards {
@@ -140,6 +141,7 @@
   .consultoria-educacao-header h2 {
     font-size: 27px;
     line-height: 1.2;
+    white-space: normal;
   }
 
   .consultoria-educacao-header > p {
