@@ -1,14 +1,44 @@
+
 import "./VendasPageBanner.css";
 
-const markup = `<section class="hero" style="padding:0">
-<div class="wrap" style="min-height:0;grid-template-columns:1fr;padding-top:56px;padding-bottom:64px;text-align:center;justify-items:center">
-<h1 style="font-size:clamp(34px,5.4vw,68px);max-width:16ch">Organize suas finanças em <em>30 dias</em></h1>
-<p class="lead" style="margin:20px auto 32px">Assista ao vídeo e veja como o método Revolução Financeira funciona.</p>
-<div class="video" style="width:min(860px,100%)"><div aria-hidden="true" class="play"></div><small>Espaço do vídeo de vendas do Fernando</small></div>
-<div style="margin-top:34px"><a class="btn lg eduzz" data-note="Eduzz (nova aba)" href="#" rel="noopener" target="_blank">Quero começar agora</a></div>
-</div>
-</section>`;
+const YOUTUBE_VIDEO_ID = "COLOQUE_O_ID_DO_VIDEO";
 
 export default function VendasPageBanner() {
-  return <div dangerouslySetInnerHTML={{ __html: markup }} />;
+  return (
+    <section className="vendas-banner">
+      <div className="vendas-banner-container">
+
+        <div className="vendas-banner-conteudo">
+          <span className="vendas-banner-eyebrow">
+            QUERO COMEÇAR
+          </span>
+
+          <h1>
+            Organize suas
+            <br />
+            finanças <span>em 30 dias</span>
+          </h1>
+
+          <p>
+            Método criado com base em mais de 500 famílias atendidas.
+            Você pode começar a sua revolução agora.
+          </p>
+
+          <a href="#contato" className="vendas-banner-botao">
+            Quero começar agora
+          </a>
+        </div>
+
+        <div className="vendas-banner-video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&modestbranding=1&rel=0&playsinline=1`}
+            title="Apresentação do método Revolução Financeira"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+        </div>
+
+      </div>
+    </section>
+  );
 }
