@@ -24,10 +24,14 @@ export default function VendasPageBanner() {
             Você pode começar a sua revolução agora.
           </p>
 
-          <div className="vendas-banner-conteudo">
-            <span className="vendas-banner-eyebrow">
+          <a
+            className="btn lg eduzz"
+            data-note="Eduzz (nova aba), cupom REVOLUCAO30"
+            href="#"
+            rel="noopener"
+            target="_blank"
+          >
             Quero começar agora
-            </span>
           </a>
         </div>
 
