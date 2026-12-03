@@ -5,7 +5,7 @@
 
 .vendas-banner {
   width: 100%;
-  min-height: 420px;
+  min-height: 340px;
   background: #1d4b59;
   display: flex;
   align-items: center;
@@ -17,11 +17,12 @@
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: 1fr 320px;
   align-items: center;
-  gap: 65px;
-  padding: 30px 0;
+  gap: 60px;
+  padding: 16px 0;
   box-sizing: border-box;
+  transform: translateY(-12px);
 }
 
 /* =========================================
@@ -30,6 +31,7 @@
 
 .vendas-banner-conteudo {
   max-width: 560px;
+  transform: translateY(-5px);
 }
 
 .vendas-banner-eyebrow {
@@ -39,17 +41,17 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
-  margin-bottom: 12px;
+  margin-bottom: 9px;
 }
 
 .vendas-banner-conteudo h1 {
   color: #ffffff;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(34px, 4vw, 46px);
+  font-size: clamp(32px, 3.5vw, 42px);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -1px;
-  margin: 0 0 14px;
+  margin: 0 0 11px;
 }
 
 .vendas-banner-conteudo h1 span {
@@ -62,7 +64,7 @@
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   line-height: 1.6;
-  margin: 0 0 20px;
+  margin: 0 0 16px;
 }
 
 /* =========================================
@@ -96,8 +98,8 @@
 
 .vendas-banner-video {
   width: 100%;
-  max-width: 340px;
-  height: 360px;
+  max-width: 320px;
+  height: 320px;
   overflow: hidden;
   border-radius: 14px;
   background: #123943;
@@ -124,6 +126,11 @@
     grid-template-columns: minmax(0, 1fr) 290px;
     gap: 35px;
     padding: 25px 0;
+    transform: none;
+  }
+
+  .vendas-banner-conteudo {
+    transform: none;
   }
 
   .vendas-banner-video {
@@ -156,6 +163,7 @@
     align-items: stretch;
     gap: 0;
     padding: 0;
+    transform: none;
   }
 
   .vendas-banner-video {
@@ -171,6 +179,7 @@
     max-width: none;
     padding: 24px 24px 30px;
     box-sizing: border-box;
+    transform: none;
   }
 
   .vendas-banner-eyebrow {
