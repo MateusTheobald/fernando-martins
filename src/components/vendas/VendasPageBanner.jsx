@@ -24,8 +24,10 @@ export default function VendasPageBanner() {
             Você pode começar a sua revolução agora.
           </p>
 
-          <a href="#contato" className="vendas-banner-botao">
+          <div className="vendas-banner-conteudo">
+            <span className="vendas-banner-eyebrow">
             Quero começar agora
+            </span>
           </a>
         </div>
 
