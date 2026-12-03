@@ -1,3 +1,164 @@
-/* Estilos específicos de VendasPageDorDoPublico.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   DOR DO PÚBLICO
+========================================= */
+
+.vendas-dor {
+  width: 100%;
+  background: #fbf9f3;
+  padding: 48px 0 50px;
+  box-sizing: border-box;
+}
+
+.vendas-dor-container {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.vendas-dor-header {
+  margin-bottom: 22px;
+}
+
+.vendas-dor-eyebrow {
+  display: block;
+  color: #39866e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.vendas-dor-header h2 {
+  max-width: 850px;
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.vendas-dor-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vendas-dor-card {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 10px;
+}
+
+.vendas-dor-icone {
+  flex: 0 0 auto;
+  color: #f36b53;
+  font-family: "DM Sans", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.vendas-dor-card p {
+  color: #52666a;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 820px) {
+  .vendas-dor {
+    padding: 42px 0 44px;
+  }
+
+  .vendas-dor-header h2 {
+    font-size: 27px;
+  }
+
+  .vendas-dor-card {
+    padding: 10px 12px;
+  }
+
+  .vendas-dor-card p {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .vendas-dor {
+    padding: 34px 0 38px;
+  }
+
+  .vendas-dor-container {
+    width: calc(100% - 40px);
+  }
+
+  .vendas-dor-header {
+    margin-bottom: 18px;
+  }
+
+  .vendas-dor-eyebrow {
+    font-size: 9px;
+    margin-bottom: 8px;
+  }
+
+  .vendas-dor-header h2 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .vendas-dor-lista {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .vendas-dor-card {
+    min-height: 52px;
+    padding: 11px 14px;
+    gap: 10px;
+  }
+
+  .vendas-dor-card p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 380px) {
+  .vendas-dor-header h2 {
+    font-size: 22px;
+  }
+
+  .vendas-dor-card p {
+    font-size: 11px;
+  }
+}
