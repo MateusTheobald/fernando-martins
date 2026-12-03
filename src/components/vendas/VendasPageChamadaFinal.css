@@ -1,3 +1,100 @@
-/* Estilos específicos de VendasPageChamadaFinal.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   CHAMADA FINAL
+========================================= */
+
+.finalcta {
+  width: 100%;
+  box-sizing: border-box;
+  background: #1d4b59;
+  padding: 65px 24px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.finalcta .wrap {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+/* TÍTULO */
+
+.finalcta h2 {
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+  margin: 0 0 14px;
+}
+
+/* TEXTO */
+
+.finalcta .lead {
+  color: #d5e2e3;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 25px;
+}
+
+/* BOTÃO */
+
+.finalcta .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 50px;
+  background: #f36b53;
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.finalcta .btn:hover {
+  background: #e65c45;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .finalcta {
+    padding: 48px 24px;
+  }
+
+  .finalcta h2 {
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .finalcta .lead {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  .finalcta .btn {
+    min-height: 46px;
+    padding: 0 24px;
+    font-size: 13px;
+  }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 380px) {
+  .finalcta h2 {
+    font-size: 25px;
+  }
+}
