@@ -3,24 +3,33 @@
    CHAMADA FINAL
 ========================================= */
 
-.finalcta {
-  width: 100%;
-  box-sizing: border-box;
-  background: #1d4b59;
-  padding: 65px 24px;
-  text-align: center;
+section.dark.finalcta {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+
+  background: #1d4b59 !important;
+  background-color: #1d4b59 !important;
+  background-image: none !important;
+
+  color: #ffffff !important;
+  padding: 65px 24px !important;
+  text-align: center !important;
   overflow: hidden;
 }
 
-.finalcta .wrap {
+section.dark.finalcta .wrap {
   width: min(1120px, 100%);
   margin: 0 auto;
 }
 
 /* TÍTULO */
 
-.finalcta h2 {
-  color: #ffffff;
+section.dark.finalcta h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+
   font-family: "Manrope", sans-serif;
   font-size: clamp(30px, 4vw, 40px);
   font-weight: 800;
@@ -31,8 +40,10 @@
 
 /* TEXTO */
 
-.finalcta .lead {
-  color: #d5e2e3;
+section.dark.finalcta .lead {
+  color: #d5e2e3 !important;
+  -webkit-text-fill-color: #d5e2e3 !important;
+
   font-family: "DM Sans", sans-serif;
   font-size: 16px;
   line-height: 1.6;
@@ -41,25 +52,31 @@
 
 /* BOTÃO */
 
-.finalcta .btn {
-  display: inline-flex;
+section.dark.finalcta a.btn {
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
+
   min-height: 48px;
-  padding: 0 28px;
-  border: none;
-  border-radius: 50px;
-  background: #f36b53;
-  color: #ffffff;
+  padding: 0 28px !important;
+
+  border: none !important;
+  border-radius: 50px !important;
+
+  background: #f36b53 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-weight: 800;
-  text-decoration: none;
+  text-decoration: none !important;
+
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.finalcta .btn:hover {
-  background: #e65c45;
+section.dark.finalcta a.btn:hover {
+  background: #e65c45 !important;
   transform: translateY(-2px);
 }
 
@@ -68,33 +85,30 @@
 ========================================= */
 
 @media (max-width: 600px) {
-  .finalcta {
-    padding: 48px 24px;
+  section.dark.finalcta {
+    padding: 48px 24px !important;
   }
 
-  .finalcta h2 {
+  section.dark.finalcta h2 {
     font-size: 28px;
     line-height: 1.2;
-    margin-bottom: 12px;
   }
 
-  .finalcta .lead {
+  section.dark.finalcta .lead {
     font-size: 14px;
     line-height: 1.6;
     margin-bottom: 22px;
   }
 
-  .finalcta .btn {
+  section.dark.finalcta a.btn {
     min-height: 46px;
-    padding: 0 24px;
+    padding: 0 24px !important;
     font-size: 13px;
   }
 }
 
-/* CELULARES PEQUENOS */
-
 @media (max-width: 380px) {
-  .finalcta h2 {
+  section.dark.finalcta h2 {
     font-size: 25px;
   }
 }
