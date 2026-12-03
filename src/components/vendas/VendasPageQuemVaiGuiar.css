@@ -1,3 +1,202 @@
-/* Estilos específicos de VendasPageQuemVaiGuiar.
-   Os estilos compartilhados permanecem em src/styles/global.css.
-   Use este arquivo para ajustes exclusivos deste bloco. */
+
+/* =========================================
+   QUEM FALA
+========================================= */
+
+.palestras-quem-fala {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  padding: 58px 0 64px;
+  overflow: hidden;
+}
+
+.palestras-quem-fala-container {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  align-items: center;
+  gap: 38px;
+}
+
+/* =========================================
+   FOTOGRAFIA
+========================================= */
+
+.palestras-quem-fala-foto {
+  width: 230px;
+  height: 290px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.palestras-quem-fala-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border: none;
+  outline: none;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.palestras-quem-fala-conteudo {
+  min-width: 0;
+  max-width: 620px;
+}
+
+.palestras-quem-fala-eyebrow {
+  display: block;
+  color: #39866e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.palestras-quem-fala-conteudo h2 {
+  max-width: 540px;
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  margin: 0 0 10px;
+}
+
+.palestras-quem-fala-conteudo p {
+  max-width: 540px;
+  color: #52666a;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 820px) {
+  .palestras-quem-fala {
+    padding: 48px 0 54px;
+  }
+
+  .palestras-quem-fala-container {
+    width: calc(100% - 40px);
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .palestras-quem-fala-foto {
+    width: 205px;
+    height: 265px;
+  }
+
+  .palestras-quem-fala-conteudo h2 {
+    font-size: 24px;
+  }
+
+  .palestras-quem-fala-conteudo p {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   MOBILE
+   ORDEM:
+   1. QUEM FALA
+   2. TÍTULO
+   3. FOTOGRAFIA
+   4. APRESENTAÇÃO
+========================================= */
+
+@media (max-width: 600px) {
+  .palestras-quem-fala {
+    padding: 40px 0 48px;
+  }
+
+  .palestras-quem-fala-container {
+    width: calc(100% - 40px);
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+  }
+
+  /* Permite ordenar os elementos internos */
+  .palestras-quem-fala-conteudo {
+    display: contents !important;
+  }
+
+  /* 1. QUEM FALA */
+  .palestras-quem-fala-eyebrow {
+    order: 1;
+    font-size: 10px;
+    margin-bottom: 8px;
+  }
+
+  /* 2. TÍTULO */
+  .palestras-quem-fala-conteudo h2 {
+    order: 2;
+    max-width: 100%;
+    font-size: 25px;
+    line-height: 1.2;
+    margin: 0 0 20px;
+  }
+
+  /* 3. FOTOGRAFIA */
+  .palestras-quem-fala-foto {
+    order: 3;
+    width: 100%;
+    max-width: 300px;
+    height: 360px;
+    margin: 0 auto 20px;
+    flex: none;
+  }
+
+  .palestras-quem-fala-foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* 4. TEXTO DE APRESENTAÇÃO */
+  .palestras-quem-fala-conteudo p {
+    order: 4;
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 380px) {
+  .palestras-quem-fala-conteudo h2 {
+    font-size: 23px;
+  }
+
+  .palestras-quem-fala-foto {
+    height: 320px;
+  }
+}
