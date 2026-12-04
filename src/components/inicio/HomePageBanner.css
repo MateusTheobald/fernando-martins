@@ -44,10 +44,12 @@
 
 .hero .txt {
   width: 100%;
-  max-width: 620px;
+  max-width: none;
   min-width: 0;
 
-  padding: 35px 35px 35px clamp(30px, 8.3vw, 120px);
+  /* ESPAÇAMENTO LATERAL RESPONSIVO */
+  padding: 35px clamp(25px, 4vw, 65px)
+           35px clamp(35px, 6vw, 110px);
 
   box-sizing: border-box;
 
@@ -56,10 +58,13 @@
   justify-content: center;
   align-items: flex-start;
 
+  /* TEXTO MAIS ACIMA */
   transform: translateY(-45px);
 }
 
-/* IDENTIFICAÇÃO SUPERIOR */
+/* =========================================
+   IDENTIFICAÇÃO SUPERIOR
+========================================= */
 
 .hero .eyebrow {
   display: block;
@@ -248,8 +253,8 @@
   }
 
   .hero .txt {
-    padding-left: clamp(25px, 4vw, 45px);
-    padding-right: 20px;
+    padding-left: clamp(28px, 4vw, 55px);
+    padding-right: 22px;
 
     transform: translateY(-25px);
   }
