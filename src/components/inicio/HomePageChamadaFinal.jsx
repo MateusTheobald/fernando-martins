@@ -2,8 +2,7 @@ import "./HomePageChamadaFinal.css";
 
 const markup = `<section class="dark finalcta">
 <div class="wrap">
-<h2>Vamos começar essa jornada juntos?</h2>
-<p class="lead">Agende seu diagnóstico financeiro e descubra o primeiro passo para o seu plano.</p>
+<h2>Seu sonho já tem nome. Agora ele precisa de um plano</h2>
 <a class="btn lg wa" data-msg="geral" data-note="WhatsApp · WA-GERAL" href="#" rel="noopener" target="_blank">Falar no WhatsApp</a>
 </div>
 </section>`;
