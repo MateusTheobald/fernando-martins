@@ -19,9 +19,7 @@
   box-sizing: border-box;
 }
 
-/* =========================================
-   CONTAINER PRINCIPAL
-========================================= */
+/* CONTAINER */
 
 .hero .wrap {
   width: 100%;
@@ -38,17 +36,17 @@
 }
 
 /* =========================================
-   ÁREA DO TEXTO
+   TEXTO - COMPUTADOR
 ========================================= */
 
 .hero .wrap > .txt {
   width: 100%;
-  max-width: 520px;
+  max-width: none;
 
-  padding-top: 55px;
-  padding-right: clamp(25px, 4vw, 65px);
+  padding-top: clamp(75px, 9vw, 125px);
+  padding-right: clamp(30px, 4vw, 75px);
   padding-bottom: 20px;
-  padding-left: clamp(50px, 7vw, 110px);
+  padding-left: clamp(50px, 8.3vw, 160px);
 
   display: flex;
   flex-direction: column;
@@ -61,66 +59,61 @@
   box-sizing: border-box;
 }
 
-/* =========================================
-   IDENTIFICAÇÃO
-========================================= */
+/* IDENTIFICAÇÃO */
 
 .hero .eyebrow {
   display: block;
 
-  font-size: clamp(8px, 0.85vw, 11px);
+  font-size: clamp(8px, 0.75vw, 11px);
   font-weight: 700;
   letter-spacing: 2px;
   line-height: 1.4;
   text-transform: uppercase;
 
-  margin: 0 0 10px;
+  margin: 0 0 clamp(8px, 0.8vw, 14px);
 
-  color: var(--green, #638b65);
+  color: var(--green, #78ad89);
 }
 
-/* =========================================
-   TÍTULO
-========================================= */
+/* TÍTULO EM UMA ÚNICA LINHA */
 
 .hero h1 {
   width: 100%;
+  max-width: none;
 
-  font-size: clamp(32px, 4.2vw, 58px);
+  white-space: nowrap;
+
+  font-size: clamp(30px, 4.1vw, 58px);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -1.5px;
 
-  margin: 0 0 clamp(14px, 1.5vw, 22px);
+  margin: 0 0 clamp(18px, 2vw, 28px);
 
-  color: var(--text, #202820);
+  color: var(--text, #ffffff);
 }
 
 .hero h1 em {
-  color: var(--coral, #ed786b);
+  color: var(--coral, #ff705c);
   font-style: normal;
 }
 
-/* =========================================
-   DESCRIÇÃO
-========================================= */
+/* DESCRIÇÃO */
 
 .hero .lead {
   width: 100%;
-  max-width: 480px;
+  max-width: 760px;
 
   font-size: clamp(13px, 1.25vw, 17px);
   line-height: 1.6;
   font-weight: 400;
 
-  margin: 0 0 clamp(18px, 2vw, 28px);
+  margin: 0 0 clamp(20px, 2.5vw, 34px);
 
-  color: var(--text, #454545);
+  color: var(--text, #ffffff);
 }
 
-/* =========================================
-   BOTÃO
-========================================= */
+/* BOTÃO */
 
 .hero .cta {
   display: flex;
@@ -132,7 +125,7 @@
 }
 
 .hero .cta .btn {
-  min-height: 54px;
+  min-height: clamp(46px, 4vw, 56px);
   padding: 0 clamp(20px, 2vw, 30px);
 
   display: inline-flex;
@@ -142,7 +135,7 @@
   border: none;
   border-radius: 999px;
 
-  background: var(--coral, #ed786b);
+  background: var(--coral, #ff705c);
   color: #fff;
 
   font-size: clamp(13px, 1.2vw, 16px);
@@ -152,14 +145,11 @@
   text-align: center;
   text-decoration: none;
 
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .hero .cta .btn:hover {
   background: #df695d;
-  transform: translateY(-2px);
 }
 
 /* =========================================
@@ -192,26 +182,27 @@
 
 @media (min-width: 821px) and (max-width: 1100px) {
   .hero .wrap {
-    grid-template-columns: 58% 42%;
+    grid-template-columns: 60% 40%;
   }
 
   .hero .wrap > .txt {
-    padding-top: 55px;
+    padding-top: 75px;
     padding-left: 40px;
-    padding-right: 22px;
+    padding-right: 20px;
   }
 
   .hero h1 {
-    font-size: clamp(32px, 4.2vw, 46px);
+    font-size: clamp(28px, 3.5vw, 40px);
+    letter-spacing: -1px;
   }
 
   .hero .lead {
-    font-size: clamp(13px, 1.3vw, 16px);
+    font-size: clamp(12px, 1.3vw, 15px);
   }
 }
 
 /* =========================================
-   CELULAR E TABLET
+   MOBILE - MANTIDO
 ========================================= */
 
 @media (max-width: 820px) {
@@ -271,6 +262,7 @@
 
     width: 100%;
 
+    white-space: normal;
     text-align: center;
 
     font-size: clamp(36px, 8.5vw, 46px);
@@ -352,9 +344,7 @@
   }
 }
 
-/* =========================================
-   CELULARES PEQUENOS
-========================================= */
+/* CELULARES PEQUENOS */
 
 @media (max-width: 380px) {
   .hero .wrap {
@@ -379,9 +369,7 @@
   }
 }
 
-/* =========================================
-   CELULARES COM POUCA ALTURA
-========================================= */
+/* CELULARES COM POUCA ALTURA */
 
 @media (max-width: 820px) and (max-height: 720px) {
   .hero .wrap {
