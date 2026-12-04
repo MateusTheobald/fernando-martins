@@ -1,24 +1,22 @@
-
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import "./HomePageDepoimentos.css";
 
 const depoimentos = [
   {
-    id: 1,
-    texto: "Espaço demonstrativo reservado para compartilhar uma experiência de organização financeira e planejamento familiar.",
-    assinatura: "Participante anônimo",
+    texto:
+      "Espaço demonstrativo reservado para compartilhar uma experiência de organização financeira e planejamento familiar.",
+    autor: "Participante anônimo",
     inicial: "A",
   },
   {
-    id: 2,
-    texto: "Espaço demonstrativo reservado para compartilhar uma experiência de conquista de objetivos e transformação financeira.",
-    assinatura: "Participante anônimo",
+    texto:
+      "Espaço demonstrativo reservado para compartilhar uma experiência de conquista de objetivos e transformação financeira.",
+    autor: "Participante anônimo",
     inicial: "M",
   },
   {
-    id: 3,
-    texto: "Espaço demonstrativo reservado para compartilhar uma experiência de acompanhamento e construção de patrimônio.",
-    assinatura: "Participante anônimo",
+    texto:
+      "Espaço demonstrativo reservado para compartilhar uma experiência de acompanhamento e construção de patrimônio.",
+    autor: "Participante anônimo",
     inicial: "F",
   },
 ];
@@ -27,41 +25,34 @@ const TOTAL = depoimentos.length;
 const INDICE_INICIAL = TOTAL;
 
 const slides = [
-  ...depoimentos.map((item, index) => ({
-    ...item,
-    chave: `anterior-${index}`,
-  })),
-  ...depoimentos.map((item, index) => ({
-    ...item,
-    chave: `principal-${index}`,
-  })),
-  ...depoimentos.map((item, index) => ({
-    ...item,
-    chave: `proxima-${index}`,
-  })),
-];
+  ...depoimentos,
+  ...depoimentos,
+  ...depoimentos,
+].map((depoimento, posicao) => ({
+  ...depoimento,
+  posicao,
+}));
 
 export default function HomePageDepoimentos() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const indiceRef = useRef(INDICE_INICIAL);
-  const intervaloRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const fallbackRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const animandoRef = useRef(false);
-
   const [indice, setIndice] = useState(INDICE_INICIAL);
 
-  // Centraliza o card selecionado
-  const posicionarCard = useCallback((numero: number, animar = true) => {
+  const trackRef = useRef(null);
+  const indiceRef = useRef(INDICE_INICIAL);
+  const intervaloRef = useRef(null);
+  const fallbackRef = useRef(null);
+  const animandoRef = useRef(false);
+
+  // Posiciona o card selecionado no centro da área visível
+  const posicionarCard = useCallback((numero, animar = true) => {
     const track = trackRef.current;
+
     if (!track) return;
 
-    const cards = track.querySelectorAll<HTMLElement>(".depoimento-card");
+    const viewport = track.parentElement;
+    const cards = track.querySelectorAll(".depoimento-card");
     const card = cards[numero];
 
-    if (!card) return;
-
-    const viewport = track.parentElement;
-    if (!viewport) return;
+    if (!viewport || !card) return;
 
     const destino =
       card.offsetLeft -
@@ -72,28 +63,94 @@ export default function HomePageDepoimentos() {
       : "none";
 
     track.style.transform = `translate3d(${-destino}px, 0, 0)`;
-
-    if (!animar) {
-      track.getBoundingClientRect();
-    }
   }, []);
 
-  // Libera a navegação
-  const liberarAnimacao = useCallback(() => {
-    animandoRef.current = false;
-
+  // Limpa o temporizador de segurança
+  const limparFallback = useCallback(() => {
     if (fallbackRef.current) {
       clearTimeout(fallbackRef.current);
       fallbackRef.current = null;
     }
   }, []);
 
+  // Finaliza a animação e reposiciona o carrossel quando necessário
+  const finalizarTransicao = useCallback(() => {
+    limparFallback();
+
+    let novoIndice = indiceRef.current;
+
+    if (novoIndice >= TOTAL * 2) {
+      novoIndice -= TOTAL;
+    } else if (novoIndice < TOTAL) {
+      novoIndice += TOTAL;
+    }
+
+    if (novoIndice !== indiceRef.current) {
+      indiceRef.current = novoIndice;
+      setIndice(novoIndice);
+      posicionarCard(novoIndice, false);
+    }
+
+    animandoRef.current = false;
+  }, [limparFallback, posicionarCard]);
+
+  // Inicia uma navegação
+  const navegar = useCallback(
+    (direcao) => {
+      if (animandoRef.current) return;
+
+      const novoIndice = indiceRef.current + direcao;
+
+      if (novoIndice < 0 || novoIndice >= slides.length) {
+        return;
+      }
+
+      animandoRef.current = true;
+      indiceRef.current = novoIndice;
+      setIndice(novoIndice);
+
+      posicionarCard(novoIndice, true);
+
+      // Segurança caso o transitionend não seja disparado
+      limparFallback();
+
+      fallbackRef.current = setTimeout(() => {
+        finalizarTransicao();
+      }, 850);
+    },
+    [posicionarCard, limparFallback, finalizarTransicao]
+  );
+
+  // Navegação pelos indicadores inferiores
+  const irParaDepoimento = useCallback(
+    (numero) => {
+      if (animandoRef.current) return;
+
+      const novoIndice = TOTAL + numero;
+
+      if (novoIndice === indiceRef.current) return;
+
+      animandoRef.current = true;
+      indiceRef.current = novoIndice;
+      setIndice(novoIndice);
+
+      posicionarCard(novoIndice, true);
+
+      limparFallback();
+
+      fallbackRef.current = setTimeout(() => {
+        finalizarTransicao();
+      }, 850);
+    },
+    [posicionarCard, limparFallback, finalizarTransicao]
+  );
+
   // Posicionamento inicial
   useLayoutEffect(() => {
     posicionarCard(INDICE_INICIAL, false);
   }, [posicionarCard]);
 
-  // Recalcula quando a tela muda
+  // Ajusta o carrossel quando a janela muda de tamanho
   useEffect(() => {
     const ajustarPosicao = () => {
       posicionarCard(indiceRef.current, false);
@@ -106,69 +163,7 @@ export default function HomePageDepoimentos() {
     };
   }, [posicionarCard]);
 
-  // Navegação
-  const navegar = useCallback((direcao: number) => {
-    if (animandoRef.current) return;
-
-    const novoIndice = indiceRef.current + direcao;
-
-    if (novoIndice < 0 || novoIndice >= slides.length) return;
-
-    animandoRef.current = true;
-
-    indiceRef.current = novoIndice;
-    setIndice(novoIndice);
-
-    posicionarCard(novoIndice, true);
-
-    // Proteção caso o transitionend não seja disparado
-    if (fallbackRef.current) {
-      clearTimeout(fallbackRef.current);
-    }
-
-    fallbackRef.current = setTimeout(() => {
-      const atual = indiceRef.current;
-      let destino = atual;
-
-      if (atual >= TOTAL * 2) {
-        destino = atual - TOTAL;
-      } else if (atual < TOTAL) {
-        destino = atual + TOTAL;
-      }
-
-      if (destino !== atual) {
-        indiceRef.current = destino;
-        setIndice(destino);
-        posicionarCard(destino, false);
-      }
-
-      liberarAnimacao();
-    }, 850);
-  }, [posicionarCard, liberarAnimacao]);
-
-  // Indicadores
-  const irParaDepoimento = useCallback((numero: number) => {
-    if (animandoRef.current) return;
-
-    const novoIndice = TOTAL + numero;
-
-    animandoRef.current = true;
-
-    indiceRef.current = novoIndice;
-    setIndice(novoIndice);
-
-    posicionarCard(novoIndice, true);
-
-    if (fallbackRef.current) {
-      clearTimeout(fallbackRef.current);
-    }
-
-    fallbackRef.current = setTimeout(() => {
-      liberarAnimacao();
-    }, 850);
-  }, [posicionarCard, liberarAnimacao]);
-
-  // Avanço automático
+  // Reprodução automática
   useEffect(() => {
     intervaloRef.current = setInterval(() => {
       navegar(1);
@@ -178,141 +173,104 @@ export default function HomePageDepoimentos() {
       if (intervaloRef.current) {
         clearInterval(intervaloRef.current);
       }
+
+      limparFallback();
     };
-  }, [navegar]);
+  }, [navegar, limparFallback]);
 
-  // Loop infinito
-  const finalizarTransicao = (event: React.TransitionEvent<HTMLDivElement>) => {
-    if (event.target !== trackRef.current) return;
-    if (event.propertyName !== "transform") return;
+  // Detecta o fim da animação CSS
+  const aoFinalizarAnimacao = (evento) => {
+    if (evento.target !== trackRef.current) return;
+    if (evento.propertyName !== "transform") return;
 
-    const atual = indiceRef.current;
-    let destino = atual;
-
-    if (atual >= TOTAL * 2) {
-      destino = atual - TOTAL;
-    } else if (atual < TOTAL) {
-      destino = atual + TOTAL;
-    }
-
-    if (destino !== atual) {
-      indiceRef.current = destino;
-      setIndice(destino);
-
-      posicionarCard(destino, false);
-    }
-
-    liberarAnimacao();
+    finalizarTransicao();
   };
 
-  // Índice real do depoimento
-  const indiceReal = ((indice % TOTAL) + TOTAL) % TOTAL;
+  const indiceAtivo = indice % TOTAL;
 
   return (
     <section className="depoimentos-section">
+      <div className="depoimentos-container">
 
-      <div className="wrap">
-        <div className="depoimentos-heading">
+        <div className="depoimentos-header">
+          <h2>O que dizem sobre o nosso trabalho</h2>
 
-          <span className="depoimentos-eyebrow">
-            QUEM JÁ VIVEU ISSO
-          </span>
-
-          <h2>
-            O que as famílias dizem depois do plano.
-          </h2>
-
-        </div>
-      </div>
-
-      <div className="depoimentos-carousel">
-
-        <button
-          type="button"
-          className="depoimentos-arrow prev"
-          onClick={() => navegar(-1)}
-          aria-label="Depoimento anterior"
-        >
-          &#8249;
-        </button>
-
-        <div className="depoimentos-viewport">
-
-          <div
-            className="depoimentos-track"
-            ref={trackRef}
-            onTransitionEnd={finalizarTransicao}
-          >
-
-            {slides.map((item, index) => {
-              const ativo = indice === index;
-
-              return (
-                <article
-                  className={`depoimento-card ${ativo ? "active" : ""}`}
-                  key={item.chave}
-                  aria-hidden={!ativo}
-                >
-
-                  <div className="depoimento-content">
-
-                    <span className="depoimento-quote">
-                      “
-                    </span>
-
-                    <p className="depoimento-text">
-                      {item.texto}
-                    </p>
-
-                  </div>
-
-                  <div className="depoimento-footer">
-
-                    <div className="depoimento-avatar">
-                      {item.inicial}
-                    </div>
-
-                    <div className="depoimento-identificacao">
-                      <strong>{item.assinatura}</strong>
-                      <span>Cidade ou profissão</span>
-                    </div>
-
-                  </div>
-
-                </article>
-              );
-            })}
-
-          </div>
+          <p>
+            Histórias de pessoas que estão transformando sua relação
+            com o dinheiro e construindo um futuro mais tranquilo.
+          </p>
         </div>
 
-        <button
-          type="button"
-          className="depoimentos-arrow next"
-          onClick={() => navegar(1)}
-          aria-label="Próximo depoimento"
-        >
-          &#8250;
-        </button>
+        <div className="depoimentos-carousel">
 
-      </div>
-
-      <div className="depoimentos-dots">
-
-        {depoimentos.map((item, index) => (
           <button
             type="button"
-            key={item.id}
-            className={`depoimento-dot ${
-              indiceReal === index ? "active" : ""
-            }`}
-            onClick={() => irParaDepoimento(index)}
-            aria-label={`Ir para depoimento ${index + 1}`}
-          />
-        ))}
+            className="depoimentos-arrow prev"
+            onClick={() => navegar(-1)}
+            aria-label="Depoimento anterior"
+          >
+            &#10094;
+          </button>
+
+          <div className="depoimentos-viewport">
+            <div
+              className="depoimentos-track"
+              ref={trackRef}
+              onTransitionEnd={aoFinalizarAnimacao}
+            >
+              {slides.map((depoimento) => (
+                <article
+                  key={depoimento.posicao}
+                  className={`depoimento-card ${
+                    depoimento.posicao === indice ? "active" : ""
+                  }`}
+                >
+                  <p className="depoimento-texto">
+                    “{depoimento.texto}”
+                  </p>
+
+                  <div className="depoimento-autor">
+                    <div className="depoimento-avatar">
+                      {depoimento.inicial}
+                    </div>
+
+                    <div className="depoimento-autor-info">
+                      <strong>{depoimento.autor}</strong>
+                      <span>Experiência de cliente</span>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="depoimentos-arrow next"
+            onClick={() => navegar(1)}
+            aria-label="Próximo depoimento"
+          >
+            &#10095;
+          </button>
+
+        </div>
+
+        <div className="depoimentos-dots">
+          {depoimentos.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              className={`depoimento-dot ${
+                indiceAtivo === index ? "active" : ""
+              }`}
+              onClick={() => irParaDepoimento(index)}
+              aria-label={`Ir para o depoimento ${index + 1}`}
+              aria-current={indiceAtivo === index ? "true" : undefined}
+            />
+          ))}
+        </div>
 
       </div>
-
     </section>
   );
 }
