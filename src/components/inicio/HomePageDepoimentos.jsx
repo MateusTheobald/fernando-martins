@@ -1,3 +1,4 @@
+import "./HomePageDepoimentos.css";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const depoimentos = [
