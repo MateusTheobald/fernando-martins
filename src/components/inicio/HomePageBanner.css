@@ -1,3 +1,4 @@
+
 /* =========================================
    HOME BANNER — DESKTOP
 ========================================= */
@@ -51,9 +52,8 @@
   max-width: none;
   min-width: 0;
 
-  /* ESPAÇAMENTO LATERAL */
-  padding-top: 35px;
-  padding-bottom: 35px;
+  padding-top: clamp(90px, 13vh, 145px);
+  padding-bottom: 25px;
   padding-left: clamp(50px, 7vw, 110px);
   padding-right: clamp(25px, 4vw, 65px);
 
@@ -64,11 +64,10 @@
   display: flex;
   flex-direction: column;
 
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
 
-  /* SOBE O CONJUNTO */
-  transform: translateY(-45px);
+  transform: none;
 }
 
 /* =========================================
@@ -79,7 +78,7 @@
   display: block;
   width: 100%;
 
-  margin: 0 0 8px;
+  margin: 0 0 clamp(5px, 0.7vw, 8px);
 
   color: #63a58e;
 
@@ -100,7 +99,7 @@
   width: 100%;
   max-width: 100%;
 
-  margin: 0 0 clamp(16px, 1.8vw, 24px);
+  margin: 0 0 clamp(14px, 1.5vw, 22px);
 
   color: #f3f4f2;
 
@@ -131,12 +130,12 @@
   width: 100%;
   max-width: 46ch;
 
-  margin: 0 0 clamp(18px, 2.2vw, 30px);
+  margin: 0 0 clamp(18px, 2vw, 28px);
 
   color: #d6e0e2;
 
   font-size: clamp(13px, 1.25vw, 17px);
-  line-height: 1.65;
+  line-height: 1.6;
 
   text-align: left;
 
@@ -232,7 +231,6 @@
 
 .hero .photo img {
   position: absolute !important;
-
   inset: 0 !important;
 
   display: block !important;
@@ -257,13 +255,13 @@
 }
 
 /* =========================================
-   TELAS DESKTOP MÉDIAS
+   DESKTOP — TELAS GRANDES
 ========================================= */
 
 @media (min-width: 1101px) {
 
   .hero .wrap > .txt {
-    padding-left: clamp(70px, 7vw, 110px) !important;
+    padding-left: clamp(70px, 7vw, 110px);
   }
 
 }
@@ -279,10 +277,9 @@
   }
 
   .hero .wrap > .txt {
-    padding-left: clamp(35px, 4.5vw, 55px) !important;
-    padding-right: 22px !important;
-
-    transform: translateY(-25px);
+    padding-top: clamp(75px, 12vh, 110px);
+    padding-left: clamp(35px, 4.5vw, 55px);
+    padding-right: 22px;
   }
 
   .hero h1 {
@@ -298,13 +295,13 @@
 }
 
 /* =========================================
-   TELAS DESKTOP MAIS BAIXAS
+   DESKTOP — TELAS MAIS BAIXAS
 ========================================= */
 
 @media (min-width: 821px) and (max-height: 700px) {
 
   .hero .wrap > .txt {
-    transform: translateY(-15px);
+    padding-top: clamp(65px, 12vh, 90px);
   }
 
   .hero h1 {
@@ -378,8 +375,6 @@
 
     align-items: stretch;
   }
-
-  /* ORGANIZAÇÃO DO TEXTO */
 
   .hero .wrap > .txt {
     display: contents !important;
