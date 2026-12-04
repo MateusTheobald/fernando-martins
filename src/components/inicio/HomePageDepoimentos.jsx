@@ -1,5 +1,5 @@
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./HomePageDepoimentos.css";
 
 const depoimentos = [
@@ -42,24 +42,26 @@ const slides = [
 ];
 
 export default function HomePageDepoimentos() {
-  const trackRef = useRef(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const indiceRef = useRef(INDICE_INICIAL);
-  const intervaloRef = useRef(null);
+  const intervaloRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const fallbackRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const animandoRef = useRef(false);
 
   const [indice, setIndice] = useState(INDICE_INICIAL);
 
   // Centraliza o card selecionado
-  const posicionarCard = (numero, animar = true) => {
+  const posicionarCard = useCallback((numero: number, animar = true) => {
     const track = trackRef.current;
     if (!track) return;
 
-    const cards = track.querySelectorAll(".depoimento-card");
+    const cards = track.querySelectorAll<HTMLElement>(".depoimento-card");
     const card = cards[numero];
 
     if (!card) return;
 
     const viewport = track.parentElement;
+    if (!viewport) return;
 
     const destino =
       card.offsetLeft -
@@ -72,16 +74,26 @@ export default function HomePageDepoimentos() {
     track.style.transform = `translate3d(${-destino}px, 0, 0)`;
 
     if (!animar) {
-      track.offsetHeight;
+      track.getBoundingClientRect();
     }
-  };
+  }, []);
+
+  // Libera a navegação
+  const liberarAnimacao = useCallback(() => {
+    animandoRef.current = false;
+
+    if (fallbackRef.current) {
+      clearTimeout(fallbackRef.current);
+      fallbackRef.current = null;
+    }
+  }, []);
 
   // Posicionamento inicial
   useLayoutEffect(() => {
     posicionarCard(INDICE_INICIAL, false);
-  }, []);
+  }, [posicionarCard]);
 
-  // Atualiza a posição quando a tela muda de tamanho
+  // Recalcula quando a tela muda
   useEffect(() => {
     const ajustarPosicao = () => {
       posicionarCard(indiceRef.current, false);
@@ -92,35 +104,69 @@ export default function HomePageDepoimentos() {
     return () => {
       window.removeEventListener("resize", ajustarPosicao);
     };
-  }, []);
+  }, [posicionarCard]);
 
   // Navegação
-  const navegar = (direcao) => {
+  const navegar = useCallback((direcao: number) => {
     if (animandoRef.current) return;
-
-    animandoRef.current = true;
 
     const novoIndice = indiceRef.current + direcao;
 
-    indiceRef.current = novoIndice;
-    setIndice(novoIndice);
-
-    posicionarCard(novoIndice, true);
-  };
-
-  // Navegação pelos indicadores
-  const irParaDepoimento = (numero) => {
-    if (animandoRef.current) return;
+    if (novoIndice < 0 || novoIndice >= slides.length) return;
 
     animandoRef.current = true;
 
+    indiceRef.current = novoIndice;
+    setIndice(novoIndice);
+
+    posicionarCard(novoIndice, true);
+
+    // Proteção caso o transitionend não seja disparado
+    if (fallbackRef.current) {
+      clearTimeout(fallbackRef.current);
+    }
+
+    fallbackRef.current = setTimeout(() => {
+      const atual = indiceRef.current;
+      let destino = atual;
+
+      if (atual >= TOTAL * 2) {
+        destino = atual - TOTAL;
+      } else if (atual < TOTAL) {
+        destino = atual + TOTAL;
+      }
+
+      if (destino !== atual) {
+        indiceRef.current = destino;
+        setIndice(destino);
+        posicionarCard(destino, false);
+      }
+
+      liberarAnimacao();
+    }, 850);
+  }, [posicionarCard, liberarAnimacao]);
+
+  // Indicadores
+  const irParaDepoimento = useCallback((numero: number) => {
+    if (animandoRef.current) return;
+
     const novoIndice = TOTAL + numero;
+
+    animandoRef.current = true;
 
     indiceRef.current = novoIndice;
     setIndice(novoIndice);
 
     posicionarCard(novoIndice, true);
-  };
+
+    if (fallbackRef.current) {
+      clearTimeout(fallbackRef.current);
+    }
+
+    fallbackRef.current = setTimeout(() => {
+      liberarAnimacao();
+    }, 850);
+  }, [posicionarCard, liberarAnimacao]);
 
   // Avanço automático
   useEffect(() => {
@@ -129,17 +175,18 @@ export default function HomePageDepoimentos() {
     }, 5000);
 
     return () => {
-      clearInterval(intervaloRef.current);
+      if (intervaloRef.current) {
+        clearInterval(intervaloRef.current);
+      }
     };
-  }, []);
+  }, [navegar]);
 
-  // Loop infinito: troca a cópia sem animar o reposicionamento
-  const finalizarTransicao = (event) => {
+  // Loop infinito
+  const finalizarTransicao = (event: React.TransitionEvent<HTMLDivElement>) => {
     if (event.target !== trackRef.current) return;
     if (event.propertyName !== "transform") return;
 
     const atual = indiceRef.current;
-
     let destino = atual;
 
     if (atual >= TOTAL * 2) {
@@ -148,10 +195,6 @@ export default function HomePageDepoimentos() {
       destino = atual + TOTAL;
     }
 
-    const track = trackRef.current;
-
-    if (!track) return;
-
     if (destino !== atual) {
       indiceRef.current = destino;
       setIndice(destino);
@@ -159,10 +202,10 @@ export default function HomePageDepoimentos() {
       posicionarCard(destino, false);
     }
 
-    animandoRef.current = false;
+    liberarAnimacao();
   };
 
-  // Identifica o depoimento original
+  // Índice real do depoimento
   const indiceReal = ((indice % TOTAL) + TOTAL) % TOTAL;
 
   return (
@@ -185,6 +228,7 @@ export default function HomePageDepoimentos() {
       <div className="depoimentos-carousel">
 
         <button
+          type="button"
           className="depoimentos-arrow prev"
           onClick={() => navegar(-1)}
           aria-label="Depoimento anterior"
@@ -205,9 +249,7 @@ export default function HomePageDepoimentos() {
 
               return (
                 <article
-                  className={`depoimento-card ${
-                    ativo ? "active" : ""
-                  }`}
+                  className={`depoimento-card ${ativo ? "active" : ""}`}
                   key={item.chave}
                   aria-hidden={!ativo}
                 >
@@ -245,6 +287,7 @@ export default function HomePageDepoimentos() {
         </div>
 
         <button
+          type="button"
           className="depoimentos-arrow next"
           onClick={() => navegar(1)}
           aria-label="Próximo depoimento"
@@ -258,6 +301,7 @@ export default function HomePageDepoimentos() {
 
         {depoimentos.map((item, index) => (
           <button
+            type="button"
             key={item.id}
             className={`depoimento-dot ${
               indiceReal === index ? "active" : ""
