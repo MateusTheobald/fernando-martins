@@ -2,7 +2,7 @@ import "./HomePageChamadaFinal.css";
 
 const markup = `<section class="dark finalcta">
 <div class="wrap">
-<h2>Seu sonho já tem nome. Agora ele precisa de um plano</h2>
+<h2>Seu sonho já tem nome. Agora ele precisa de um plano.</h2>
 <a class="btn lg wa" data-msg="geral" data-note="WhatsApp · WA-GERAL" href="#" rel="noopener" target="_blank">Falar no WhatsApp</a>
 </div>
 </section>`;
