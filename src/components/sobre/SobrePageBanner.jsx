@@ -7,7 +7,7 @@ const markup = `
 
     <div class="sobre-fernando-foto">
       <img
-        src="/assets/4bb2d9e3f384.jpg"
+        src="/assets/Screenshot_1.png"
         alt="Fernando Martins"
       />
     </div>
