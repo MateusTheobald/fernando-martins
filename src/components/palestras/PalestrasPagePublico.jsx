@@ -29,7 +29,7 @@ export default function PalestrasPagePublico() {
           <span>PARA QUEM É ESSA PALESTRA</span>
 
           <h2>
-            Quando as contas apertam em casa, a cabeça vai junto para o trabalho.
+            A preocupação com dinheiro não fica em casa. Ela vem para o trabalho.
           </h2>
 
           <p>
