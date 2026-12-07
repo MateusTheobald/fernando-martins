@@ -8,7 +8,7 @@ const markup = `
 
     <div class="sobre-palestras__foto">
       <img
-        src="/assets/eb57d06a22b2.jpg"
+        src="/assets/foto_sin_saude.png"
         alt="Fernando Martins palestrando em uma empresa"
       />
     </div>
