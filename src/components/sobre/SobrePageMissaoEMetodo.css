@@ -1,4 +1,3 @@
-
 /* =========================================
    MISSÃO E MÉTODO
 ========================================= */
@@ -22,24 +21,28 @@
 
 .missao-metodo-missao {
   width: 100%;
-  padding: 55px 24px 60px;
+  padding: 70px 24px 75px;
+
   box-sizing: border-box;
   text-align: center;
+
   background: #1d4b59;
 }
 
 .missao-metodo-eyebrow {
   display: block;
-  margin-bottom: 15px;
+  margin-bottom: 17px;
 
   color: #72b49a;
 
   font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
+
+/* TEXTO PRINCIPAL */
 
 .missao-metodo-missao h2 {
   max-width: 1050px;
@@ -48,22 +51,23 @@
   color: #ffffff;
 
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(25px, 3vw, 35px);
+  font-size: clamp(27px, 3.2vw, 38px);
   font-weight: 800;
   line-height: 1.35;
   letter-spacing: -0.7px;
 }
 
-/* CADA LINHA DO TEXTO */
+/* CADA LINHA DA MISSÃO */
 
 .missao-linha {
   display: block;
   white-space: nowrap;
+  color: #ffffff;
 }
 
-/* PALAVRAS EM DESTAQUE */
+/* PALAVRAS EM CORAL */
 
-.missao-destaque {
+.missao-metodo-missao h2 .missao-destaque {
   color: #f36b53;
 }
 
@@ -74,6 +78,7 @@
 .missao-metodo-crencas {
   width: 100%;
   padding: 48px 24px 60px;
+
   box-sizing: border-box;
 
   background: #fbf9f3;
@@ -84,6 +89,8 @@
   margin-bottom: 10px;
   color: #39866e;
 }
+
+/* TÍTULO DA SEÇÃO */
 
 .missao-metodo-crencas h3 {
   margin: 0 0 30px;
@@ -109,9 +116,11 @@
   text-align: left;
 }
 
+/* CARD INDIVIDUAL */
+
 .missao-metodo-card {
-  min-height: 125px;
-  padding: 23px 20px;
+  min-height: 135px;
+  padding: 25px 22px;
 
   box-sizing: border-box;
 
@@ -128,21 +137,27 @@
     box-shadow .25s ease;
 }
 
+/* EFEITO AO PASSAR O MOUSE */
+
 .missao-metodo-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
 }
 
+/* TÍTULO DOS CARDS */
+
 .missao-metodo-card h4 {
-  margin: 0 0 10px;
+  margin: 0 0 11px;
 
   color: #1d4b59;
 
   font-family: 'Manrope', sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
-  line-height: 1.35;
+  line-height: 1.4;
 }
+
+/* DESCRIÇÃO DOS CARDS */
 
 .missao-metodo-card p {
   margin: 0;
@@ -150,9 +165,9 @@
   color: #586464;
 
   font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 /* =========================================
@@ -169,32 +184,40 @@
 
 @media (max-width: 800px) {
 
+  /* MISSÃO */
+
   .missao-metodo-missao {
-    padding: 50px 24px;
+    padding: 60px 24px;
   }
 
   .missao-metodo-missao h2 {
-    font-size: clamp(19px, 3.2vw, 26px);
+    font-size: 23px;
   }
+
+  /* CRENÇAS */
 
   .missao-metodo-crencas {
     padding: 42px 24px 50px;
   }
+
+  /* CARDS */
 
   .missao-metodo-cards {
     gap: 14px;
   }
 
   .missao-metodo-card {
-    padding: 19px 16px;
+    min-height: 135px;
+    padding: 21px 17px;
   }
 
   .missao-metodo-card h4 {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .missao-metodo-card p {
-    font-size: 12px;
+    font-size: 13px;
+    line-height: 1.7;
   }
 
 }
@@ -205,24 +228,28 @@
 
 @media (max-width: 600px) {
 
+  /* MISSÃO */
+
   .missao-metodo-missao {
-    padding: 48px 12px 42px;
+    padding: 55px 12px 50px;
   }
 
   .missao-metodo-missao .missao-metodo-eyebrow {
     font-size: 9px;
-    margin-bottom: 13px;
+    margin-bottom: 15px;
   }
 
   .missao-metodo-missao h2 {
     font-size: clamp(10px, 3.3vw, 18px);
-    line-height: 1.55;
+    line-height: 1.6;
     letter-spacing: -0.3px;
   }
 
   .missao-linha {
     white-space: nowrap;
   }
+
+  /* CRENÇAS */
 
   .missao-metodo-crencas {
     padding: 35px 0 48px;
@@ -242,6 +269,8 @@
     font-size: 25px;
     margin-bottom: 25px;
   }
+
+  /* CARROSSEL */
 
   .missao-metodo-cards {
     display: flex;
@@ -264,12 +293,14 @@
     display: none;
   }
 
+  /* CARDS NO CELULAR */
+
   .missao-metodo-card {
     flex: 0 0 82%;
     min-width: 0;
-    min-height: 145px;
+    min-height: 155px;
 
-    padding: 24px 21px;
+    padding: 25px 22px;
 
     border-radius: 13px;
 
@@ -277,16 +308,19 @@
   }
 
   .missao-metodo-card h4 {
-    font-size: 16px;
-    margin-bottom: 11px;
+    font-size: 17px;
+    margin-bottom: 12px;
+    line-height: 1.4;
   }
 
   .missao-metodo-card p {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.7;
   }
 
-  /* BARRINHAS CENTRALIZADAS */
+  /* =====================================
+     BARRINHAS CENTRALIZADAS
+  ===================================== */
 
   .missao-metodo-indicadores {
     display: flex;
@@ -329,11 +363,15 @@
 @media (max-width: 360px) {
 
   .missao-metodo-missao {
-    padding: 42px 8px 38px;
+    padding: 48px 8px 43px;
   }
 
   .missao-metodo-missao h2 {
     font-size: 10px;
+  }
+
+  .missao-metodo-crencas {
+    padding-top: 32px;
   }
 
   .missao-metodo-crencas h3 {
@@ -342,7 +380,16 @@
 
   .missao-metodo-card {
     flex-basis: 86%;
-    padding: 21px 18px;
+    min-height: 150px;
+    padding: 22px 19px;
+  }
+
+  .missao-metodo-card h4 {
+    font-size: 16px;
+  }
+
+  .missao-metodo-card p {
+    font-size: 14px;
   }
 
 }
