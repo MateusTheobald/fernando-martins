@@ -1,3 +1,81 @@
+
+/* =========================================
+   COMO FUNCIONA
+========================================= */
+
+.consultoria-como-funciona {
+  background: #fbf9f3;
+  padding: 76px 0 90px;
+}
+
+.consultoria-como-funciona .wrap {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.consultoria-como-funciona-header {
+  margin-bottom: 44px;
+}
+
+.consultoria-como-funciona-header span {
+  display: block;
+  color: #39866e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.consultoria-como-funciona-header h2 {
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.consultoria-como-funciona .steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.consultoria-como-funciona .step {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 296px;
+  padding: 26px 24px;
+
+  background: #cfe2e4;
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  overflow: hidden;
+}
+
+/* Remove numeração automática antiga */
+
+.consultoria-como-funciona .step::before,
+.consultoria-como-funciona .step::after {
+  content: none !important;
+  display: none !important;
+}
+
 /* =========================================
    NÚMEROS
 ========================================= */
@@ -10,7 +88,7 @@
 
   border-radius: 50%;
   background: #f36b53;
-  color: #ffffff;
+  color: #fff;
 
   display: flex;
   align-items: center;
@@ -22,4 +100,118 @@
 
   margin-bottom: 17px;
   flex-shrink: 0;
+}
+
+/* =========================================
+   TÍTULOS DOS CARDS
+========================================= */
+
+.consultoria-como-funciona .step h3 {
+  width: 100%;
+  min-width: 0;
+
+  color: #39866e;
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+
+  margin: 0 0 9px;
+
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Acompanhamento sempre em uma linha */
+
+.consultoria-como-funciona .step:last-child h3 {
+  white-space: nowrap;
+  font-size: clamp(15px, 1.45vw, 20px);
+  letter-spacing: -0.6px;
+}
+
+/* =========================================
+   DESCRIÇÕES
+========================================= */
+
+.consultoria-como-funciona .step p {
+  width: 100%;
+  min-width: 0;
+
+  color: #315563;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+
+  margin: 0;
+}
+
+/* =========================================
+   TABLET E MOBILE
+========================================= */
+
+@media (max-width: 820px) {
+  .consultoria-como-funciona {
+    padding: 54px 0 64px;
+  }
+
+  .consultoria-como-funciona .wrap {
+    width: calc(100% - 40px);
+  }
+
+  .consultoria-como-funciona-header {
+    margin-bottom: 28px;
+  }
+
+  .consultoria-como-funciona-header h2 {
+    font-size: 30px;
+  }
+
+  .consultoria-como-funciona .steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .consultoria-como-funciona .step {
+    height: 230px;
+    padding: 23px;
+  }
+
+  .consultoria-como-funciona .step h3 {
+    font-size: 21px;
+  }
+
+  .consultoria-como-funciona .step:last-child h3 {
+    font-size: 21px;
+    white-space: nowrap;
+  }
+
+  .consultoria-como-funciona .step p {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 380px) {
+  .consultoria-como-funciona .step {
+    height: 240px;
+    padding: 21px;
+  }
+
+  .consultoria-como-funciona .step h3 {
+    font-size: 20px;
+  }
+
+  .consultoria-como-funciona .step:last-child h3 {
+    font-size: 19px;
+  }
+
+  .consultoria-como-funciona .step p {
+    font-size: 14px;
+  }
 }
