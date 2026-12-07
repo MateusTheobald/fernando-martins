@@ -1,4 +1,3 @@
-
 import "./ConsultoriaPageBanner.css";
 
 const markup = `
@@ -39,6 +38,7 @@ const markup = `
 
       <p class="consultoria-hero-descricao">
         Junto com o plano, você aprende o porquê de cada
+        <br />
         decisão, para poder decidir sozinho no futuro.
       </p>
 
