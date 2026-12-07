@@ -19,19 +19,16 @@ const markup = `
         ALÉM DOS NÚMEROS, EXISTE UMA HISTÓRIA
       </span>
 
-      <h2>Pai de quatro, casado e planejador financeiro.</h2>
+      <h2>Casado, Pai de 4 filhos e planejador financeiro.</h2>
 
       <p class="sobre-rede-apoio-descricao">
-        Eu planejo as finanças das famílias como planejo as da minha.
-        Planejar não é cortar sonhos, é dar data para eles.
-      </p>
+        Passamos 7 anos esperando os filhos chegarem. Aí, em um ano e meio, 
+        a nossa família foi de 2 para 6: adotamos nossos meninos e, dois meses depois, 
+        Deus mandou mais um presente, a nossa menininha.
+        De uma hora para outra, casa, orçamento e sonhos tiveram que caber em seis. 
+        Planejo as finanças das famílias como planejo as da minha: sonho grande, orçamento real e data para acontecer. 
 
-      <a
-        class="sobre-rede-apoio-link"
-        href="#/sobre"
-      >
-        Conheça minha história <span>→</span>
-      </a>
+      </p>
 
     </div>
 
