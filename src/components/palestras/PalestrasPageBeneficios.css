@@ -19,14 +19,14 @@
 ========================================= */
 
 .palestras-beneficios-header {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .palestras-beneficios-header > span {
   display: block;
   color: #39866e;
   font-family: "DM Sans", sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
   margin-bottom: 8px;
@@ -49,7 +49,7 @@
 .palestras-beneficios-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
   align-items: stretch;
 }
 
@@ -60,8 +60,8 @@
 .palestras-beneficios-card {
   box-sizing: border-box;
   min-width: 0;
-  min-height: 76px;
-  padding: 14px 16px;
+  min-height: 105px;
+  padding: 19px 20px;
 
   background: #cfe2e4;
   border-radius: 9px;
@@ -74,18 +74,18 @@
 .palestras-beneficios-card h3 {
   color: #1d4b59;
   font-family: "Manrope", sans-serif;
-  font-size: 12px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.35;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .palestras-beneficios-card p {
   color: #52666a;
   font-family: "DM Sans", sans-serif;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.6;
   margin: 0;
 }
 
@@ -111,7 +111,16 @@
   }
 
   .palestras-beneficios-card {
-    padding: 14px;
+    min-height: 110px;
+    padding: 16px;
+  }
+
+  .palestras-beneficios-card h3 {
+    font-size: 16px;
+  }
+
+  .palestras-beneficios-card p {
+    font-size: 14px;
   }
 }
 
@@ -129,7 +138,7 @@
   }
 
   .palestras-beneficios-header {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
   }
 
   .palestras-beneficios-header h2 {
@@ -139,19 +148,21 @@
 
   .palestras-beneficios-grid {
     grid-template-columns: 1fr;
-    gap: 11px;
+    gap: 13px;
   }
 
   .palestras-beneficios-card {
-    min-height: 78px;
-    padding: 16px 18px;
+    min-height: 100px;
+    padding: 19px 20px;
   }
 
   .palestras-beneficios-card h3 {
-    font-size: 14px;
+    font-size: 17px;
+    margin-bottom: 8px;
   }
 
   .palestras-beneficios-card p {
-    font-size: 12px;
+    font-size: 15px;
+    line-height: 1.6;
   }
 }
