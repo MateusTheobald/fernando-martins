@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import "./SobrePageMissaoEMetodo.css";
 
@@ -23,6 +22,10 @@ const cards = [
 export default function SobrePageMissaoEMetodo() {
   const cardsRef = useRef(null);
   const [cardAtivo, setCardAtivo] = useState(0);
+
+  // =========================================
+  // CARROSSEL AUTOMÁTICO NO MOBILE
+  // =========================================
 
   useEffect(() => {
     const intervalo = setInterval(() => {
@@ -51,6 +54,10 @@ export default function SobrePageMissaoEMetodo() {
     return () => clearInterval(intervalo);
   }, []);
 
+  // =========================================
+  // ATUALIZAR CARD ATIVO AO ARRASTAR
+  // =========================================
+
   function atualizarCardAtivo() {
     const container = cardsRef.current;
 
@@ -73,6 +80,10 @@ export default function SobrePageMissaoEMetodo() {
     );
   }
 
+  // =========================================
+  // NAVEGAR PELOS INDICADORES
+  // =========================================
+
   function irParaCard(index) {
     const container = cardsRef.current;
 
@@ -90,10 +101,16 @@ export default function SobrePageMissaoEMetodo() {
     setCardAtivo(index);
   }
 
+  // =========================================
+  // RENDERIZAÇÃO
+  // =========================================
+
   return (
     <section className="missao-metodo">
 
-      {/* MINHA MISSÃO */}
+      {/* =====================================
+          MINHA MISSÃO
+      ===================================== */}
 
       <div className="missao-metodo-missao">
         <div className="missao-metodo-container">
@@ -103,17 +120,32 @@ export default function SobrePageMissaoEMetodo() {
           </span>
 
           <h2>
-            Levar educação financeira para as famílias, para
-            que o dinheiro deixe de ser motivo de
-            <span> discussão </span>
-            e passe a ser motivo de
-            <span> alegria.</span>
+            <span className="missao-linha">
+              Levar educação financeira para as famílias, para
+            </span>
+
+            <span className="missao-linha">
+              que o dinheiro deixe de ser motivo de{" "}
+              <span className="missao-destaque">
+                discussão
+              </span>{" "}
+              e
+            </span>
+
+            <span className="missao-linha">
+              passe a ser motivo de{" "}
+              <span className="missao-destaque">
+                alegria.
+              </span>
+            </span>
           </h2>
 
         </div>
       </div>
 
-      {/* NO QUE EU ACREDITO */}
+      {/* =====================================
+          NO QUE EU ACREDITO
+      ===================================== */}
 
       <div className="missao-metodo-crencas">
         <div className="missao-metodo-container">
@@ -122,7 +154,11 @@ export default function SobrePageMissaoEMetodo() {
             NO QUE EU ACREDITO
           </span>
 
-          <h3>O que guia o meu trabalho.</h3>
+          <h3>
+            O que guia o meu trabalho.
+          </h3>
+
+          {/* CARDS */}
 
           <div
             className="missao-metodo-cards"
@@ -135,14 +171,18 @@ export default function SobrePageMissaoEMetodo() {
                 key={index}
               >
                 <h4>{card.titulo}</h4>
+
                 <p>{card.descricao}</p>
               </article>
             ))}
           </div>
 
-          {/* INDICADORES DO CARROSSEL */}
+          {/* =================================
+              INDICADORES DO CARROSSEL
+          ================================= */}
 
           <div className="missao-metodo-indicadores">
+
             {cards.map((card, index) => (
               <button
                 key={index}
@@ -152,8 +192,12 @@ export default function SobrePageMissaoEMetodo() {
                 }`}
                 onClick={() => irParaCard(index)}
                 aria-label={`Ver card ${index + 1}: ${card.titulo}`}
+                aria-current={
+                  cardAtivo === index ? "true" : undefined
+                }
               />
             ))}
+
           </div>
 
         </div>
