@@ -1,4 +1,3 @@
-
 /* =========================================
    CONSULTORIA — BANNER DESKTOP
 ========================================= */
@@ -99,9 +98,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: center;
 
-  padding: 18px clamp(28px, 3.5vw, 52px);
+  padding: 30px clamp(28px, 3.5vw, 52px);
 
   box-sizing: border-box;
 }
@@ -110,7 +109,7 @@
 
 .consultoria-hero-eyebrow {
   display: block;
-  margin: 0;
+  margin: 0 0 22px;
 
   color: #72b49a;
 
@@ -152,7 +151,7 @@
   width: 100%;
   max-width: 100%;
 
-  margin: 16px 0 0;
+  margin: 20px 0 0;
 
   color: #d6e2e3;
 
@@ -166,7 +165,7 @@
 ========================================= */
 
 .consultoria-hero-cta {
-  margin-top: 18px;
+  margin-top: 24px;
 }
 
 .consultoria-hero-cta .btn {
@@ -223,7 +222,11 @@
   }
 
   .consultoria-hero-conteudo {
-    padding: 18px 30px;
+    padding: 25px 30px;
+  }
+
+  .consultoria-hero-eyebrow {
+    margin-bottom: 18px;
   }
 
   .consultoria-hero-conteudo h1 {
@@ -232,6 +235,11 @@
 
   .consultoria-hero-descricao {
     font-size: 15px;
+    margin-top: 17px;
+  }
+
+  .consultoria-hero-cta {
+    margin-top: 20px;
   }
 
   .consultoria-hero-cta .btn {
@@ -255,13 +263,13 @@
   }
 
   .consultoria-hero-conteudo {
-    padding: 22px 25px;
-    justify-content: space-between;
+    padding: 25px;
+    justify-content: center;
   }
 
   .consultoria-hero-eyebrow {
     font-size: 9px;
-    margin-bottom: 0;
+    margin-bottom: 16px;
   }
 
   .consultoria-hero-conteudo h1 {
@@ -271,11 +279,11 @@
 
   .consultoria-hero-descricao {
     font-size: 14px;
-    margin-top: 12px;
+    margin-top: 15px;
   }
 
   .consultoria-hero-cta {
-    margin-top: 15px;
+    margin-top: 18px;
   }
 
   .consultoria-hero-cta .btn {
