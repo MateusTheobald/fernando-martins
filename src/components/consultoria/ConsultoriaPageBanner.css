@@ -54,8 +54,6 @@
   overflow: hidden;
 }
 
-/* FOTO / COLAGEM */
-
 .consultoria-hero-foto {
   width: 100%;
   height: 100%;
@@ -96,13 +94,14 @@
   grid-row: 1;
 
   width: 100%;
+  height: 100%;
 
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: space-between;
 
-  padding: 40px clamp(30px, 4vw, 65px);
+  padding: 18px clamp(28px, 3.5vw, 52px);
 
   box-sizing: border-box;
 }
@@ -111,7 +110,7 @@
 
 .consultoria-hero-eyebrow {
   display: block;
-  margin-bottom: 20px;
+  margin: 0;
 
   color: #72b49a;
 
@@ -135,7 +134,7 @@
   color: #ffffff;
 
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(36px, 3.8vw, 48px);
+  font-size: clamp(38px, 4vw, 52px);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -1.5px;
@@ -153,7 +152,7 @@
   width: 100%;
   max-width: 100%;
 
-  margin: 20px 0 0;
+  margin: 16px 0 0;
 
   color: #d6e2e3;
 
@@ -167,7 +166,7 @@
 ========================================= */
 
 .consultoria-hero-cta {
-  margin-top: 25px;
+  margin-top: 18px;
 }
 
 .consultoria-hero-cta .btn {
@@ -175,8 +174,8 @@
   align-items: center;
   justify-content: center;
 
-  min-height: 48px;
-  padding: 0 27px;
+  min-height: 54px;
+  padding: 0 32px;
 
   border-radius: 50px;
 
@@ -184,7 +183,7 @@
   color: #ffffff;
 
   font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   text-decoration: none;
 
@@ -224,7 +223,7 @@
   }
 
   .consultoria-hero-conteudo {
-    padding: 30px 35px;
+    padding: 18px 30px;
   }
 
   .consultoria-hero-conteudo h1 {
@@ -235,6 +234,10 @@
     font-size: 15px;
   }
 
+  .consultoria-hero-cta .btn {
+    min-height: 50px;
+    font-size: 14px;
+  }
 }
 
 /* =========================================
@@ -252,12 +255,13 @@
   }
 
   .consultoria-hero-conteudo {
-    padding: 25px 25px 35px;
+    padding: 22px 25px;
+    justify-content: space-between;
   }
 
   .consultoria-hero-eyebrow {
     font-size: 9px;
-    margin-bottom: 15px;
+    margin-bottom: 0;
   }
 
   .consultoria-hero-conteudo h1 {
@@ -267,13 +271,17 @@
 
   .consultoria-hero-descricao {
     font-size: 14px;
-    margin-top: 15px;
+    margin-top: 12px;
   }
 
   .consultoria-hero-cta {
-    margin-top: 20px;
+    margin-top: 15px;
   }
 
+  .consultoria-hero-cta .btn {
+    min-height: 46px;
+    font-size: 13px;
+  }
 }
 
 /* =========================================
@@ -445,7 +453,6 @@
     padding: 0 22px;
     font-size: 13px;
   }
-
 }
 
 /* =========================================
@@ -480,5 +487,4 @@
     min-height: 42px;
     font-size: 12px;
   }
-
 }
