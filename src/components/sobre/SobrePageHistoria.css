@@ -17,7 +17,7 @@
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
+  grid-template-columns: minmax(0, 1.8fr) minmax(270px, 0.8fr);
   align-items: start;
   gap: 65px;
 }
@@ -35,7 +35,6 @@
 .sobre-historia__eyebrow {
   display: block;
   margin: 0 0 12px;
-
   color: #39866e;
 
   font-family: 'DM Sans', sans-serif;
@@ -49,7 +48,6 @@
 
 .sobre-historia__texto h2 {
   margin: 0 0 22px;
-
   color: #174b50;
 
   font-family: 'Manrope', sans-serif;
@@ -64,7 +62,6 @@
 .sobre-historia__texto p {
   max-width: 720px;
   margin: 0 0 18px;
-
   color: #555b5b;
 
   font-family: 'DM Sans', sans-serif;
@@ -83,6 +80,7 @@
 
 .sobre-historia__cards {
   width: 100%;
+  max-width: 350px;
 
   display: flex;
   flex-direction: column;
@@ -118,7 +116,6 @@
 
 .sobre-historia__aspas {
   display: block;
-
   height: auto;
   margin: 0 0 15px !important;
 
@@ -134,7 +131,6 @@
 
 .sobre-historia__card--quote p {
   margin: 0;
-
   color: #ffffff;
 
   font-family: 'DM Sans', sans-serif;
@@ -156,7 +152,6 @@
 
 .sobre-historia__card--ajuda h3 {
   margin: 0 0 10px;
-
   color: #174b50;
 
   font-family: 'Manrope', sans-serif;
@@ -167,7 +162,6 @@
 
 .sobre-historia__card--ajuda p {
   margin: 0;
-
   color: #4e6263;
 
   font-family: 'DM Sans', sans-serif;
@@ -185,8 +179,12 @@
   }
 
   .sobre-historia__container {
-    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    grid-template-columns: minmax(0, 1.7fr) minmax(250px, 0.8fr);
     gap: 38px;
+  }
+
+  .sobre-historia__cards {
+    max-width: 320px;
   }
 
   .sobre-historia__texto h2 {
@@ -218,6 +216,10 @@
   .sobre-historia__container {
     grid-template-columns: minmax(0, 1.35fr) minmax(230px, 1fr);
     gap: 28px;
+  }
+
+  .sobre-historia__cards {
+    max-width: 280px;
   }
 
   .sobre-historia__eyebrow {
@@ -292,7 +294,6 @@
   .sobre-historia__texto p {
     max-width: 100%;
     margin-bottom: 17px;
-
     font-size: 15px;
     line-height: 1.75;
   }
@@ -301,6 +302,7 @@
 
   .sobre-historia__cards {
     width: 100%;
+    max-width: 100%;
     gap: 15px;
   }
 
