@@ -1,3 +1,4 @@
+
 import "./ConsultoriaPageBanner.css";
 
 const markup = `
@@ -5,28 +6,14 @@ const markup = `
 
   <div class="consultoria-hero-container">
 
-    <!-- COLAGEM DE FOTOS -->
+    <!-- COLAGEM DE FOTOS DOS CLIENTES -->
 
     <div class="consultoria-hero-fotos">
 
-      <div class="consultoria-hero-foto consultoria-hero-foto-1">
+      <div class="consultoria-hero-foto consultoria-hero-foto-colagem">
         <img
-          src="/assets/consultoria-familia-1.webp"
-          alt="Fernando em reunião online com uma família"
-        />
-      </div>
-
-      <div class="consultoria-hero-foto consultoria-hero-foto-2">
-        <img
-          src="/assets/consultoria-familia-2.webp"
-          alt="Fernando conversando com clientes em reunião online"
-        />
-      </div>
-
-      <div class="consultoria-hero-foto consultoria-hero-foto-3">
-        <img
-          src="/assets/consultoria-familia-3.webp"
-          alt="Fernando em acompanhamento com uma família"
+          src="/assets/planejamento_colagem_clientes.png"
+          alt="Colagem de fotos de clientes e famílias atendidas na consultoria de planejamento financeiro"
         />
       </div>
 
