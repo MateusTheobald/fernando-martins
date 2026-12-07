@@ -19,8 +19,8 @@ const empresas = [
     imagem: "/assets/adacamp.jfif",
   },
   {
-    nome: "DG Tallent",
-    imagem: "/assets/dg.png",
+    nome: "Sin Saude",
+    imagem: "/assets/sin_saude.png",
   },
   {
     nome: "Kasa Mais",
