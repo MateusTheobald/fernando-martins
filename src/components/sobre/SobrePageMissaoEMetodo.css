@@ -1,4 +1,3 @@
-
 /* =========================================
    MISSÃO E MÉTODO
 ========================================= */
@@ -130,8 +129,8 @@
 /* CARD INDIVIDUAL */
 
 .missao-metodo-card {
-  min-height: 150px;
-  padding: 28px 25px;
+  min-height: 165px;
+  padding: 29px 26px;
 
   box-sizing: border-box;
 
@@ -155,20 +154,20 @@
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
 }
 
-/* TÍTULO DOS CARDS */
+/* TÍTULOS DOS CARDS */
 
 .missao-metodo-card h4 {
-  margin: 0 0 13px;
+  margin: 0 0 14px;
 
   color: #1d4b59;
 
   font-family: 'Manrope', sans-serif;
-  font-size: 18px !important;
+  font-size: 19px !important;
   font-weight: 800;
   line-height: 1.4;
 }
 
-/* DESCRIÇÃO DOS CARDS */
+/* DESCRIÇÕES DOS CARDS */
 
 .missao-metodo-card p {
   margin: 0;
@@ -176,7 +175,7 @@
   color: #586464;
 
   font-family: 'DM Sans', sans-serif;
-  font-size: 15px !important;
+  font-size: 16px !important;
   font-weight: 400;
   line-height: 1.75;
 }
@@ -222,16 +221,16 @@
   }
 
   .missao-metodo-card {
-    min-height: 145px;
-    padding: 22px 17px;
+    min-height: 155px;
+    padding: 23px 18px;
   }
 
   .missao-metodo-card h4 {
-    font-size: 16px !important;
+    font-size: 17px !important;
   }
 
   .missao-metodo-card p {
-    font-size: 14px !important;
+    font-size: 15px !important;
   }
 
 }
@@ -312,7 +311,7 @@
   .missao-metodo-card {
     flex: 0 0 82%;
     min-width: 0;
-    min-height: 165px;
+    min-height: 175px;
 
     padding: 27px 23px;
 
@@ -322,13 +321,13 @@
   }
 
   .missao-metodo-card h4 {
-    font-size: 18px !important;
+    font-size: 19px !important;
     margin-bottom: 13px;
     line-height: 1.4;
   }
 
   .missao-metodo-card p {
-    font-size: 15px !important;
+    font-size: 16px !important;
     line-height: 1.75;
   }
 
@@ -394,7 +393,7 @@
 
   .missao-metodo-card {
     flex-basis: 86%;
-    min-height: 155px;
+    min-height: 165px;
     padding: 23px 19px;
   }
 
@@ -403,7 +402,7 @@
   }
 
   .missao-metodo-card p {
-    font-size: 14px !important;
+    font-size: 15px !important;
   }
 
 }
