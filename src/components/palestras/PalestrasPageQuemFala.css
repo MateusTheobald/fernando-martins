@@ -81,7 +81,7 @@
   max-width: 540px;
   color: #52666a;
   font-family: "DM Sans", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 1.65;
   margin: 0;
@@ -112,7 +112,7 @@
   }
 
   .palestras-quem-fala-conteudo p {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -181,8 +181,8 @@
   .palestras-quem-fala-conteudo p {
     order: 4;
     max-width: 100%;
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.7;
     margin: 0;
   }
 }
@@ -198,5 +198,9 @@
 
   .palestras-quem-fala-foto {
     height: 320px;
+  }
+
+  .palestras-quem-fala-conteudo p {
+    font-size: 14px;
   }
 }
