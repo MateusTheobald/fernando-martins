@@ -10,8 +10,8 @@
   box-sizing: border-box;
   overflow: hidden;
 
-  background: #1d4b59;
-  color: #ffffff;
+  background: #ffffff;
+  color: #343c3d;
 }
 
 .sobre-palestras__container {
@@ -64,7 +64,7 @@
 
   margin: 0 0 16px;
 
-  color: #ffffff;
+  color: #174b50;
 
   font-family: 'Manrope', sans-serif;
   font-size: clamp(27px, 3.5vw, 38px);
@@ -80,7 +80,7 @@
 
   margin: 0;
 
-  color: #d6e2e3;
+  color: #555b5b;
 
   font-family: 'DM Sans', sans-serif;
   font-size: 15px;
@@ -98,7 +98,7 @@
 
   margin-top: 25px;
 
-  color: #ff806b;
+  color: #e96b55;
 
   font-family: 'DM Sans', sans-serif;
   font-size: 14px;
@@ -111,7 +111,7 @@
 }
 
 .sobre-palestras__link:hover {
-  color: #ffab9c;
+  color: #c94e3a;
   gap: 13px;
 }
 
