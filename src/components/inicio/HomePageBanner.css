@@ -1,3 +1,4 @@
+
 /* =========================================
    HOME BANNER — DESKTOP
 ========================================= */
@@ -58,7 +59,7 @@
 
   align-self: start;
 
-  padding-top: 160px;
+  padding-top: 0;
   padding-bottom: 0;
   padding-left: 95px;
   padding-right: clamp(25px, 4vw, 65px);
@@ -84,11 +85,11 @@
   display: block;
   width: 100%;
 
-  margin: 0 0 8px;
+  margin: 0 0 12px;
 
   color: #63a58e;
 
-  font-size: clamp(8px, 0.85vw, 11px);
+  font-size: clamp(10px, 0.9vw, 13px);
   font-weight: 800;
 
   letter-spacing: clamp(1px, 0.15vw, 2px);
@@ -98,22 +99,22 @@
 }
 
 /* =========================================
-   TÍTULO
+   TÍTULO — DESKTOP
 ========================================= */
 
 .hero h1 {
   width: 100%;
   max-width: 100%;
 
-  margin: 0 0 clamp(16px, 1.8vw, 24px);
+  margin: 0 0 clamp(20px, 2vw, 28px);
 
   color: #f3f4f2;
 
-  font-size: clamp(28px, 4.2vw, 58px);
+  font-size: clamp(38px, 4.5vw, 70px);
   font-weight: 700;
 
   line-height: 1.08;
-  letter-spacing: clamp(-2px, -0.14vw, -1px);
+  letter-spacing: clamp(-2.5px, -0.16vw, -1px);
 
   text-align: left;
 
@@ -129,18 +130,18 @@
 }
 
 /* =========================================
-   DESCRIÇÃO
+   DESCRIÇÃO — DESKTOP
 ========================================= */
 
 .hero .lead {
   width: 100%;
-  max-width: 46ch;
+  max-width: 52ch;
 
-  margin: 0 0 clamp(18px, 2.2vw, 30px);
+  margin: 0 0 clamp(22px, 2.4vw, 34px);
 
   color: #d6e0e2;
 
-  font-size: clamp(13px, 1.25vw, 17px);
+  font-size: clamp(15px, 1.35vw, 19px);
   line-height: 1.65;
 
   text-align: left;
@@ -170,10 +171,10 @@
   width: fit-content;
   max-width: 100%;
 
-  min-height: clamp(42px, 4vw, 54px);
+  min-height: clamp(48px, 4vw, 58px);
 
-  padding: clamp(10px, 1.2vw, 14px)
-           clamp(18px, 2.2vw, 28px);
+  padding: clamp(12px, 1.2vw, 16px)
+           clamp(22px, 2.2vw, 32px);
 
   display: inline-flex;
 
@@ -188,7 +189,7 @@
   background: var(--coral);
   color: #fff;
 
-  font-size: clamp(12px, 1.2vw, 16px);
+  font-size: clamp(14px, 1.2vw, 17px);
   font-weight: 700;
 
   text-align: center;
@@ -292,7 +293,7 @@
 
     width: 100%;
 
-    padding-top: 55px;
+    padding-top: 0;
     padding-left: 40px;
     padding-right: 22px;
 
@@ -305,12 +306,12 @@
   }
 
   .hero h1 {
-    font-size: clamp(24px, 3.5vw, 40px);
-    letter-spacing: -1px;
+    font-size: clamp(30px, 3.8vw, 43px);
+    letter-spacing: -1.5px;
   }
 
   .hero .lead {
-    font-size: clamp(13px, 1.45vw, 15px);
+    font-size: clamp(14px, 1.5vw, 16px);
     line-height: 1.55;
   }
 
@@ -318,23 +319,23 @@
 
 /* =========================================
    TELAS DESKTOP MAIS BAIXAS
-   NÃO MUDA A POSIÇÃO DO TEXTO
 ========================================= */
 
 @media (min-width: 821px) and (max-height: 700px) {
 
   .hero .wrap > .txt {
-    padding-top: 70px;
+    margin-top: 70px !important;
+    padding-top: 0;
     transform: none !important;
   }
 
   .hero h1 {
-    font-size: clamp(24px, 3.8vw, 46px);
+    font-size: clamp(30px, 3.8vw, 52px);
     margin-bottom: 16px;
   }
 
   .hero .lead {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
     margin-bottom: 20px;
   }
@@ -380,6 +381,7 @@
     box-sizing: border-box;
 
     display: grid;
+
     grid-template-columns: minmax(0, 1fr);
 
     grid-template-areas:
@@ -467,18 +469,19 @@
 
   /* FOTO MOBILE */
 
-  .hero .photo {
-    grid-area: photo;
+  .hero .wrap > .photo {
+    grid-area: photo !important;
 
     position: relative !important;
     z-index: 1;
 
-    display: block;
+    display: block !important;
 
     width: 100% !important;
     height: 100% !important;
 
-    min-height: 0;
+    min-width: 0 !important;
+    min-height: 0 !important;
 
     margin: 0 !important;
     padding: 0 !important;
@@ -494,9 +497,11 @@
     background: transparent !important;
 
     line-height: 0 !important;
+
+    box-sizing: border-box !important;
   }
 
-  .hero .photo img {
+  .hero .wrap > .photo img {
     position: absolute !important;
     inset: 0 !important;
 
@@ -505,6 +510,10 @@
     width: 100% !important;
     height: 100% !important;
 
+    min-width: 100% !important;
+    min-height: 100% !important;
+
+    max-width: none !important;
     max-height: none !important;
 
     margin: 0 !important;
@@ -715,11 +724,18 @@
   font-style: normal;
 }
 
+/* =========================================
+   POSIÇÃO DO TEXTO — DESKTOP
+========================================= */
+
 @media (min-width: 821px) {
+
   .hero .wrap > .txt {
     margin-top: 160px !important;
     padding-top: 0 !important;
+
     align-self: start !important;
     transform: none !important;
   }
+
 }
