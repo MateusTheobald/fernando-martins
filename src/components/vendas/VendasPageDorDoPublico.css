@@ -55,31 +55,41 @@
 }
 
 .vendas-dor-card {
-  min-height: 48px;
+  min-height: 54px;
+
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 16px;
+
+  padding: 12px 16px;
   box-sizing: border-box;
+
   background: #ffffff;
+
+  /* BORDA AZUL */
+  border: 1px solid #1d4b59;
   border-radius: 10px;
 }
 
 .vendas-dor-icone {
   flex: 0 0 auto;
+
   color: #f36b53;
+
   font-family: "DM Sans", sans-serif;
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 700;
   line-height: 1;
 }
 
 .vendas-dor-card p {
   color: #52666a;
+
   font-family: "DM Sans", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.45;
+
   margin: 0;
 }
 
@@ -97,11 +107,11 @@
   }
 
   .vendas-dor-card {
-    padding: 10px 12px;
+    padding: 11px 12px;
   }
 
   .vendas-dor-card p {
-    font-size: 12px;
+    font-size: 14px;
   }
 }
 
@@ -138,13 +148,17 @@
   }
 
   .vendas-dor-card {
-    min-height: 52px;
-    padding: 11px 14px;
+    min-height: 56px;
+    padding: 12px 14px;
     gap: 10px;
   }
 
+  .vendas-dor-icone {
+    font-size: 20px;
+  }
+
   .vendas-dor-card p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.45;
   }
 }
@@ -159,6 +173,6 @@
   }
 
   .vendas-dor-card p {
-    font-size: 11px;
+    font-size: 13px;
   }
 }
