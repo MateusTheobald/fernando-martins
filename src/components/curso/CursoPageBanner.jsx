@@ -1,51 +1,37 @@
 
-import "./CursoPageBanner.css";
+import "./CursoPageChamadaFinal.css";
+
+const NUMERO_WHATSAPP = "5519981833892"; // Substitua pelo número correto
+
+const MENSAGEM = encodeURIComponent(
+  "Olá! Gostaria de tirar uma dúvida sobre o curso Revolução Financeira."
+);
 
 const markup = `
-<section class="hero curso-hero">
-  <div class="wrap">
+<section class="curso-finalcta">
+  <div class="curso-finalcta__wrap">
 
-    <div class="txt">
+    <span class="curso-finalcta__eyebrow">
+      PREFERE FALAR COMIGO ANTES?
+    </span>
 
-      <span class="eyebrow">
-        CURSO DIGITAL
-      </span>
+    <h2>
+      Tire sua dúvida direto no WhatsApp.
+    </h2>
 
-      <h1>
-        Revolução
-        <br class="hero-desktop-break" />
-        Financeira <em>em 30</em>
-        <br class="hero-desktop-break" />
-        <em>dias</em>
-      </h1>
-
-      <p class="lead">
-        O método que uso com as minhas famílias de consultoria,
-        em formato de curso, para você começar hoje.
-      </p>
-
-      <div class="cta">
-        <a
-          class="btn lg"
-          href="#/revolucao-financeira"
-        >
-          Ver tudo sobre o curso
-        </a>
-      </div>
-
-    </div>
-
-    <div class="photo">
-      <img
-        alt="Fernando Martins com microfone"
-        src="/assets/4bb2d9e3f384.jpg"
-      />
-    </div>
+    <a
+      class="curso-finalcta__btn"
+      href="https://wa.me/${NUMERO_WHATSAPP}?text=${MENSAGEM}"
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      Tirar dúvida sobre o curso
+    </a>
 
   </div>
 </section>
 `;
 
-export default function CursoPageBanner() {
+export default function CursoPageChamadaFinal() {
   return <div dangerouslySetInnerHTML={{ __html: markup }} />;
 }
