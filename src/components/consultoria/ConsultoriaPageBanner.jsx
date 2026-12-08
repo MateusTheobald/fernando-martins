@@ -1,4 +1,3 @@
-
 import "./ConsultoriaPageBanner.css";
 
 const markup = `
@@ -32,9 +31,8 @@ const markup = `
       </span>
 
       <h1>
-        Um plano feito para a<br class="consultoria-desktop-break" />
-        sua família e <span>um ano de</span><br class="consultoria-desktop-break" />
-        <span>acompanhamento</span><br class="consultoria-desktop-break" />
+        Um plano feito para a sua família e
+        <span> um ano de acompanhamento </span>
         direto comigo.
       </h1>
 
