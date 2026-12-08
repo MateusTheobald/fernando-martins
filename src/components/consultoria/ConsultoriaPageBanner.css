@@ -1,3 +1,4 @@
+
 /* =========================================
    CONSULTORIA — BANNER DESKTOP
 ========================================= */
@@ -121,21 +122,21 @@
 }
 
 /* =========================================
-   TÍTULO
+   TÍTULO DESKTOP
 ========================================= */
 
 .consultoria-hero-conteudo h1 {
   width: 100%;
-  max-width: 100%;
+  max-width: 600px;
 
   margin: 0;
 
   color: #ffffff;
 
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(38px, 4vw, 52px);
+  font-size: clamp(38px, 3.6vw, 48px);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: -1.5px;
 }
 
@@ -230,7 +231,9 @@
   }
 
   .consultoria-hero-conteudo h1 {
+    max-width: 540px;
     font-size: clamp(32px, 3.5vw, 42px);
+    line-height: 1.12;
   }
 
   .consultoria-hero-descricao {
