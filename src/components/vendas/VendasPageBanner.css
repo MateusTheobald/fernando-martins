@@ -5,8 +5,7 @@
 
 .vendas-banner {
   width: 100%;
-  min-height: calc(100vh - 84px);
-  min-height: calc(100svh - 84px);
+  min-height: 620px;
 
   background: #1d4b59;
 
@@ -17,25 +16,23 @@
   overflow: hidden;
 }
 
-.vendas-banner-container {
-  width: min(1228px, calc(100% - 48px));
+/* CONTAINER PRINCIPAL */
 
-  min-height: calc(100vh - 84px);
-  min-height: calc(100svh - 84px);
+.vendas-banner-container {
+  width: min(1228px, calc(100% - 120px));
+  min-height: 620px;
 
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 322px;
+  grid-template-columns: minmax(0, 1fr) 280px;
 
   align-items: center;
-  gap: clamp(60px, 13vw, 170px);
+  gap: 70px;
 
-  padding: 20px 0;
+  padding: 35px 0;
+
   box-sizing: border-box;
-
-  /* SOBE TEXTO E VÍDEO JUNTOS */
-  transform: translateY(-100px);
 }
 
 /* =========================================
@@ -140,25 +137,28 @@
 }
 
 /* =========================================
-   VÍDEO — PROPORÇÃO ORIGINAL 322 x 576
+   VÍDEO — PROPORÇÃO ORIGINAL
 ========================================= */
 
 .vendas-banner-video {
   position: relative;
 
-  width: 322px;
+  width: 250px;
   max-width: 100%;
 
   aspect-ratio: 322 / 576;
   height: auto;
 
-  justify-self: end;
+  justify-self: start;
   align-self: center;
+
+  /* Aproxima o vídeo do texto */
+  transform: translateX(-45px);
 
   overflow: hidden;
 
   border-radius: 14px;
-  background: transparent;
+  background: #000000;
 
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
@@ -183,20 +183,17 @@
 @media (max-width: 1024px) and (min-width: 601px) {
 
   .vendas-banner {
-    min-height: calc(100svh - 84px);
+    min-height: 580px;
   }
 
   .vendas-banner-container {
     width: calc(100% - 64px);
+    min-height: 580px;
 
-    min-height: calc(100svh - 84px);
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 35px;
 
-    grid-template-columns: minmax(0, 1fr) 270px;
-    gap: 40px;
-
-    padding: 20px 0;
-
-    transform: translateY(-25px);
+    padding: 30px 0;
   }
 
   .vendas-banner-conteudo {
@@ -212,11 +209,8 @@
   }
 
   .vendas-banner-video {
-    width: 270px;
-    max-width: 100%;
-
-    aspect-ratio: 322 / 576;
-    height: auto;
+    width: 230px;
+    transform: translateX(-15px);
   }
 }
 
@@ -248,13 +242,13 @@
   /* VÍDEO MOBILE */
 
   .vendas-banner-video {
-    width: min(calc(100% - 48px), 322px);
-    max-width: 322px;
+    width: min(calc(100% - 48px), 280px);
+    max-width: 280px;
 
     height: auto;
     aspect-ratio: 322 / 576;
 
-    margin: 20px auto 0;
+    margin: 24px auto 0;
 
     justify-self: center;
     transform: none;
@@ -313,7 +307,7 @@
 @media (max-width: 380px) {
 
   .vendas-banner-video {
-    width: min(calc(100% - 48px), 322px);
+    width: min(calc(100% - 48px), 260px);
   }
 
   .vendas-banner-conteudo h1 {
