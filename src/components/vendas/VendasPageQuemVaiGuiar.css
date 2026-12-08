@@ -1,4 +1,3 @@
-
 /* =========================================
    QUEM FALA
 ========================================= */
@@ -60,30 +59,30 @@
   display: block;
   color: #39866e;
   font-family: "DM Sans", sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .palestras-quem-fala-conteudo h2 {
   max-width: 540px;
   color: #1d4b59;
   font-family: "Manrope", sans-serif;
-  font-size: 27px;
+  font-size: 31px;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.4px;
-  margin: 0 0 10px;
+  margin: 0 0 14px;
 }
 
 .palestras-quem-fala-conteudo p {
   max-width: 540px;
   color: #52666a;
   font-family: "DM Sans", sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.7;
   margin: 0;
 }
 
@@ -107,12 +106,16 @@
     height: 265px;
   }
 
+  .palestras-quem-fala-eyebrow {
+    font-size: 11px;
+  }
+
   .palestras-quem-fala-conteudo h2 {
-    font-size: 24px;
+    font-size: 28px;
   }
 
   .palestras-quem-fala-conteudo p {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -138,7 +141,6 @@
     gap: 0 !important;
   }
 
-  /* Permite ordenar os elementos internos */
   .palestras-quem-fala-conteudo {
     display: contents !important;
   }
@@ -146,15 +148,15 @@
   /* 1. QUEM FALA */
   .palestras-quem-fala-eyebrow {
     order: 1;
-    font-size: 10px;
-    margin-bottom: 8px;
+    font-size: 11px;
+    margin-bottom: 9px;
   }
 
   /* 2. TÍTULO */
   .palestras-quem-fala-conteudo h2 {
     order: 2;
     max-width: 100%;
-    font-size: 25px;
+    font-size: 28px;
     line-height: 1.2;
     margin: 0 0 20px;
   }
@@ -165,7 +167,7 @@
     width: 100%;
     max-width: 300px;
     height: 360px;
-    margin: 0 auto 20px;
+    margin: 0 auto 22px;
     flex: none;
   }
 
@@ -181,8 +183,8 @@
   .palestras-quem-fala-conteudo p {
     order: 4;
     max-width: 100%;
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.7;
     margin: 0;
   }
 }
@@ -193,7 +195,11 @@
 
 @media (max-width: 380px) {
   .palestras-quem-fala-conteudo h2 {
-    font-size: 23px;
+    font-size: 26px;
+  }
+
+  .palestras-quem-fala-conteudo p {
+    font-size: 14px;
   }
 
   .palestras-quem-fala-foto {
