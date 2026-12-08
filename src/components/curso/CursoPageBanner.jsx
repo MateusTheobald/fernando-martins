@@ -12,7 +12,10 @@ const markup = `
       </span>
 
       <h1>
-        Revolução Financeira
+        Revolução
+        <br class="hero-desktop-break" />
+        Financeira
+        <br class="hero-desktop-break" />
         <em>em 30 dias</em>
       </h1>
 
