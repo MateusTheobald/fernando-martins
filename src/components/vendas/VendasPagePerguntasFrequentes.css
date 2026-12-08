@@ -54,34 +54,114 @@
   gap: 11px;
 }
 
+/* =========================================
+   CARD
+========================================= */
+
 .vendas-faq-item {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 9px;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease;
+}
+
+.vendas-faq-item.aberta {
+  box-shadow: 0 3px 12px rgba(29, 75, 89, 0.07);
+}
+
+/* =========================================
+   PERGUNTA CLICÁVEL
+========================================= */
+
+.vendas-faq-pergunta {
   width: 100%;
   min-height: 76px;
   box-sizing: border-box;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   padding: 15px 20px;
-  background: #ffffff;
-  border-radius: 9px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
 }
 
-.vendas-faq-item h3 {
+.vendas-faq-pergunta > span:first-child {
   color: #1d4b59;
   font-family: "Manrope", sans-serif;
   font-size: 16px;
   font-weight: 800;
   line-height: 1.4;
-  margin: 0 0 5px;
 }
 
-.vendas-faq-item p {
+/* =========================================
+   SETA
+========================================= */
+
+.vendas-faq-seta {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e8f1ef;
+  color: #1d4b59;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.vendas-faq-seta svg {
+  width: 17px;
+  height: 17px;
+}
+
+.vendas-faq-item.aberta .vendas-faq-seta {
+  transform: rotate(180deg);
+  background: #d1e4e5;
+}
+
+/* =========================================
+   RESPOSTA
+========================================= */
+
+.vendas-faq-resposta {
+  padding: 0 20px 19px;
+  animation: vendas-faq-entrada 0.25s ease;
+}
+
+.vendas-faq-resposta[hidden] {
+  display: none;
+}
+
+.vendas-faq-resposta p {
   color: #52666a;
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0;
+  padding-top: 2px;
+}
+
+/* =========================================
+   ANIMAÇÃO
+========================================= */
+
+@keyframes vendas-faq-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* =========================================
@@ -101,7 +181,7 @@
     font-size: 32px;
   }
 
-  .vendas-faq-item {
+  .vendas-faq-pergunta {
     min-height: 74px;
   }
 }
@@ -137,21 +217,22 @@
     gap: 11px;
   }
 
-  .vendas-faq-item {
-    min-height: 82px;
-    padding: 16px;
-    border-radius: 9px;
+  .vendas-faq-pergunta {
+    min-height: 76px;
+    padding: 15px 16px;
   }
 
-  .vendas-faq-item h3 {
+  .vendas-faq-pergunta > span:first-child {
     font-size: 15px;
-    line-height: 1.4;
-    margin-bottom: 6px;
   }
 
-  .vendas-faq-item p {
+  .vendas-faq-resposta {
+    padding: 0 16px 17px;
+  }
+
+  .vendas-faq-resposta p {
     font-size: 13px;
-    line-height: 1.55;
+    line-height: 1.6;
   }
 }
 
@@ -164,11 +245,11 @@
     font-size: 28px;
   }
 
-  .vendas-faq-item h3 {
+  .vendas-faq-pergunta > span:first-child {
     font-size: 14px;
   }
 
-  .vendas-faq-item p {
+  .vendas-faq-resposta p {
     font-size: 12px;
   }
 }
