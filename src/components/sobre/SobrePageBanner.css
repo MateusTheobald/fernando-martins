@@ -1,3 +1,4 @@
+
 /* =========================================
    SOBRE FERNANDO — BANNER DESKTOP
 ========================================= */
@@ -134,6 +135,7 @@
 ========================================= */
 
 @media (max-width: 1200px) and (min-width: 1025px) {
+
   .sobre-fernando-container {
     grid-template-columns: 60% 40%;
     min-height: 480px;
@@ -159,6 +161,7 @@
 ========================================= */
 
 @media (max-width: 1024px) and (min-width: 801px) {
+
   .sobre-fernando-container {
     grid-template-columns: 58% 42%;
     min-height: 430px;
@@ -192,6 +195,7 @@
 ========================================= */
 
 @media (max-width: 800px) and (min-width: 601px) {
+
   .sobre-fernando-container {
     grid-template-columns: 55% 45%;
     min-height: 400px;
@@ -226,8 +230,11 @@
 ========================================= */
 
 @media (max-width: 600px) {
+
   .sobre-fernando {
+    width: 100%;
     padding: 0;
+    overflow: hidden;
   }
 
   .sobre-fernando-container {
@@ -236,6 +243,7 @@
     align-items: stretch;
     gap: 0;
 
+    width: 100%;
     min-height: 0;
   }
 
@@ -244,6 +252,9 @@
   .sobre-fernando-foto {
     order: 1;
 
+    display: block;
+    position: relative;
+
     width: 100%;
     max-width: 100%;
     height: 380px;
@@ -251,9 +262,17 @@
 
     margin: 0;
     border-radius: 0;
+
+    overflow: hidden;
+
+    opacity: 0;
+    animation: sobreFotoEntrada .8s ease forwards;
+    animation-delay: .1s;
   }
 
   .sobre-fernando-foto img {
+    display: block;
+
     width: 100%;
     height: 100%;
     min-height: 0;
@@ -277,6 +296,10 @@
 
     box-sizing: border-box;
     transform: none;
+
+    opacity: 0;
+    animation: sobreTextoEntrada .8s ease forwards;
+    animation-delay: .35s;
   }
 
   .sobre-fernando-eyebrow {
@@ -307,6 +330,7 @@
 ========================================= */
 
 @media (max-width: 360px) {
+
   .sobre-fernando-foto {
     height: 320px;
   }
@@ -321,5 +345,47 @@
 
   .sobre-fernando-descricao {
     font-size: 14px;
+  }
+}
+
+/* =========================================
+   ANIMAÇÃO DE ENTRADA — MOBILE
+========================================= */
+
+@keyframes sobreFotoEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sobreTextoEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sobre-fernando-foto,
+  .sobre-fernando-conteudo {
+    opacity: 1;
+    animation: none;
+    transform: none;
   }
 }
