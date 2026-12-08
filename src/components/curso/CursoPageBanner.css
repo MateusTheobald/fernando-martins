@@ -87,9 +87,17 @@
   word-break: normal;
 }
 
+/* DESTAQUE EM LARANJA */
+
 .hero h1 em {
   color: var(--coral);
   font-style: normal;
+}
+
+/* QUEBRA DO TÍTULO SOMENTE NO DESKTOP */
+
+.hero-desktop-break {
+  display: block;
 }
 
 /* =========================================
@@ -302,6 +310,12 @@
 
     margin: 0 0 22px !important;
     padding: 0 !important;
+  }
+
+  /* REMOVE AS QUEBRAS FORÇADAS NO MOBILE */
+
+  .hero-desktop-break {
+    display: none;
   }
 
   .hero h1 em {
@@ -547,7 +561,7 @@
 }
 
 /* =========================================
-   SONHOS EM LARANJA
+   DESTAQUE EM LARANJA
 ========================================= */
 
 .hero h1 em {
