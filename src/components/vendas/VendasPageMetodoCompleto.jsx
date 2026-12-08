@@ -36,7 +36,7 @@ const pilares = [
 
 export default function VendasPageMetodoCompleto() {
   return (
-    <section className="vendas-metodo">
+    <section id="metodo" className="vendas-metodo">
       <div className="vendas-metodo-container">
 
         <header className="vendas-metodo-header">
