@@ -1,37 +1,35 @@
+import "./CursoPageBanner.css";
 
-import "./CursoPageChamadaFinal.css";
+export default function CursoPageBanner() {
+  return (
+    <section class="hero curso-hero">
+      <div class="hero-content">
+        <span class="hero-eyebrow">
+          PLANEJAMENTO FINANCEIRO
+        </span>
 
-const NUMERO_WHATSAPP = "5519981833892"; // Substitua pelo número correto
+        <h1>
+          Revolução<br class="hero-desktop-break" />
+          Financeira <em>em 30</em><br class="hero-desktop-break" />
+          <em>dias</em>
+        </h1>
 
-const MENSAGEM = encodeURIComponent(
-  "Olá! Gostaria de tirar uma dúvida sobre o curso Revolução Financeira."
-);
+        <p>
+          Transforme sua relação com o dinheiro e aprenda a organizar
+          sua vida financeira com um método simples e prático.
+        </p>
 
-const markup = `
-<section class="curso-finalcta">
-  <div class="curso-finalcta__wrap">
+        <a href="#/revolucao-financeira" class="hero-button">
+          Quero transformar minha vida financeira
+        </a>
+      </div>
 
-    <span class="curso-finalcta__eyebrow">
-      PREFERE FALAR COMIGO ANTES?
-    </span>
-
-    <h2>
-      Tire sua dúvida direto no WhatsApp.
-    </h2>
-
-    <a
-      class="curso-finalcta__btn"
-      href="https://wa.me/${NUMERO_WHATSAPP}?text=${MENSAGEM}"
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      Tirar dúvida sobre o curso
-    </a>
-
-  </div>
-</section>
-`;
-
-export default function CursoPageChamadaFinal() {
-  return <div dangerouslySetInnerHTML={{ __html: markup }} />;
+      <div class="hero-image">
+        <img
+          src="/assets/4bb2d9e3f384.jpg"
+          alt="Revolução Financeira em 30 dias"
+        />
+      </div>
+    </section>
+  );
 }
