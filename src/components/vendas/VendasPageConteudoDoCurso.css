@@ -105,8 +105,8 @@
 .vendas-conteudo-grupo {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 22px;
+  align-items: stretch;
+  gap: 16px;
   width: 100%;
   flex: 0 0 100%;
 }
@@ -124,16 +124,19 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  background: #ffffff;
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: 0 2px 9px rgba(29, 75, 89, 0.07);
+  text-align: left;
 }
 
 .vendas-conteudo-imagem {
   width: 100%;
   aspect-ratio: 1.5 / 1;
   overflow: hidden;
-  border-radius: 10px;
   background: #ffffff;
+  flex: none;
 }
 
 .vendas-conteudo-imagem img {
@@ -146,12 +149,18 @@
 
 .vendas-conteudo-aula p {
   width: 100%;
-  color: #1d4b59;
-  font-family: "Manrope", sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.45;
-  margin: 12px 0 0;
+  min-height: 35px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 7px 11px;
+  margin: 0;
+  color: #52666a;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
 }
 
 /* =========================================
@@ -190,7 +199,7 @@
   }
 
   .vendas-conteudo-aula p {
-    font-size: 15px;
+    font-size: 12px;
   }
 }
 
@@ -270,12 +279,13 @@
   .vendas-conteudo-aula {
     width: calc((85vw - 24px) / 3);
     flex: 0 0 calc((85vw - 24px) / 3);
+    border-radius: 8px;
   }
 
   .vendas-conteudo-imagem {
     width: 100%;
     aspect-ratio: 1.5 / 1;
-    border-radius: 8px;
+    border-radius: 0;
   }
 
   .vendas-conteudo-imagem img {
@@ -285,9 +295,10 @@
   }
 
   .vendas-conteudo-aula p {
-    font-size: 13px;
-    line-height: 1.45;
-    margin-top: 10px;
+    min-height: 34px;
+    padding: 6px 7px;
+    font-size: 10px;
+    line-height: 1.3;
   }
 
   .vendas-conteudo-track:hover {
@@ -318,7 +329,7 @@
   }
 
   .vendas-conteudo-aula p {
-    font-size: 12px;
+    font-size: 10px;
   }
 }
 
