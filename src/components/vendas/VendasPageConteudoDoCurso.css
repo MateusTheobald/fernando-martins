@@ -6,13 +6,13 @@
 .vendas-conteudo-curso {
   width: 100%;
   background: #fbf9f3;
-  padding: 30px 0 36px;
+  padding: 48px 0 55px;
   box-sizing: border-box;
   overflow: hidden;
 }
 
 .vendas-conteudo-container {
-  width: min(1200px, calc(100% - 40px));
+  width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
   box-sizing: border-box;
 }
@@ -22,26 +22,26 @@
 ========================================= */
 
 .vendas-conteudo-header {
-  text-align: left;
-  margin-bottom: 22px;
+  text-align: center;
+  margin-bottom: 28px;
 }
 
 .vendas-conteudo-header span {
   display: block;
   color: #39866e;
   font-family: "DM Sans", sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
 }
 
 .vendas-conteudo-header h2 {
   color: #1d4b59;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(25px, 3vw, 32px);
+  font-size: clamp(27px, 3vw, 34px);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.2;
   margin: 0;
 }
 
@@ -52,15 +52,15 @@
 .vendas-conteudo-beneficios {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
   width: 100%;
-  margin-bottom: 19px;
+  margin-bottom: 36px;
 }
 
 .vendas-conteudo-beneficio {
   min-width: 0;
-  min-height: 105px;
-  padding: 16px 15px;
+  min-height: 160px;
+  padding: 24px 18px;
   box-sizing: border-box;
   background: #d1e4e5;
   border: none;
@@ -74,18 +74,18 @@
 .vendas-conteudo-beneficio h3 {
   color: #1d4b59;
   font-family: "Manrope", sans-serif;
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 800;
-  line-height: 1.3;
-  margin: 0 0 8px;
+  line-height: 1.35;
+  margin: 0 0 11px;
 }
 
 .vendas-conteudo-beneficio p {
   color: #3f5559;
   font-family: "DM Sans", sans-serif;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.6;
   margin: 0;
 }
 
@@ -107,7 +107,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: 14px;
+  gap: 22px;
   width: 100%;
   flex: 0 0 100%;
 }
@@ -124,44 +124,33 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  text-align: left;
-  background: #ffffff;
-  border-radius: 10px;
-  overflow: hidden;
+  align-items: center;
+  text-align: center;
 }
-
-/* Imagens */
 
 .vendas-conteudo-imagem {
   width: 100%;
-  aspect-ratio: 1.35 / 1;
   overflow: hidden;
+  border-radius: 10px;
   background: #ffffff;
 }
 
 .vendas-conteudo-imagem img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   object-position: center;
 }
 
-/* Legendas */
-
 .vendas-conteudo-aula p {
   width: 100%;
-  min-height: 29px;
-  padding: 6px 10px;
-  box-sizing: border-box;
-  color: #52666a;
-  font-family: "DM Sans", sans-serif;
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 1.4;
-  text-align: left;
-  margin: 0;
+  color: #1d4b59;
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 13px 0 0;
 }
 
 /* =========================================
@@ -170,36 +159,37 @@
 
 @media (max-width: 820px) {
   .vendas-conteudo-curso {
-    padding: 34px 0 40px;
+    padding: 42px 0 48px;
   }
 
   .vendas-conteudo-container {
-    width: calc(100% - 32px);
-  }
-
-  .vendas-conteudo-header h2 {
-    font-size: 27px;
+    width: calc(100% - 40px);
   }
 
   .vendas-conteudo-beneficios {
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
   }
 
   .vendas-conteudo-beneficio {
-    min-height: 110px;
-    padding: 14px 12px;
+    min-height: 155px;
+    padding: 23px 17px;
   }
 
   .vendas-conteudo-beneficio h3 {
-    font-size: 12px;
+    font-size: 18px;
   }
 
   .vendas-conteudo-beneficio p {
-    font-size: 10px;
+    font-size: 15px;
   }
 
   .vendas-conteudo-grupo {
-    gap: 12px;
+    gap: 14px;
+  }
+
+  .vendas-conteudo-aula p {
+    font-size: 15px;
   }
 }
 
@@ -209,7 +199,7 @@
 
 @media (max-width: 600px) {
   .vendas-conteudo-curso {
-    padding: 30px 0 36px;
+    padding: 36px 0 42px;
   }
 
   .vendas-conteudo-container {
@@ -217,42 +207,40 @@
   }
 
   .vendas-conteudo-header {
-    text-align: left;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
   }
 
   .vendas-conteudo-header span {
-    font-size: 9px;
-    margin-bottom: 7px;
+    font-size: 10px;
   }
 
   .vendas-conteudo-header h2 {
-    font-size: 24px;
-    line-height: 1.2;
+    font-size: 26px;
   }
 
   /* BENEFÍCIOS */
 
   .vendas-conteudo-beneficios {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 30px;
   }
 
   .vendas-conteudo-beneficio {
-    min-height: 112px;
-    padding: 14px 12px;
-    border-radius: 8px;
+    min-height: 165px;
+    padding: 20px 14px;
+    border: none;
   }
 
   .vendas-conteudo-beneficio h3 {
-    font-size: 13px;
-    margin-bottom: 7px;
+    font-size: 17px;
+    line-height: 1.35;
+    margin-bottom: 9px;
   }
 
   .vendas-conteudo-beneficio p {
-    font-size: 11px;
-    line-height: 1.45;
+    font-size: 14px;
+    line-height: 1.55;
   }
 
   /* GALERIA */
@@ -271,32 +259,27 @@
 
   .vendas-conteudo-grupo {
     display: flex !important;
-    width: 90vw;
-    flex: 0 0 90vw;
-    gap: 10px;
-    padding-right: 10px;
+    width: 85vw;
+    flex: 0 0 85vw;
+    gap: 12px;
+    padding-right: 12px;
     box-sizing: border-box;
   }
 
   .vendas-conteudo-aula {
-    width: calc((90vw - 20px) / 3);
-    flex: 0 0 calc((90vw - 20px) / 3);
-    border-radius: 8px;
+    width: calc((85vw - 24px) / 3);
+    flex: 0 0 calc((85vw - 24px) / 3);
   }
 
   .vendas-conteudo-imagem {
-    aspect-ratio: 1 / 1.15;
-  }
-
-  .vendas-conteudo-imagem img {
-    object-fit: cover;
+    width: 100%;
+    border-radius: 8px;
   }
 
   .vendas-conteudo-aula p {
-    min-height: 38px;
-    padding: 6px;
-    font-size: 10px;
-    line-height: 1.3;
+    font-size: 13px;
+    line-height: 1.45;
+    margin-top: 10px;
   }
 
   .vendas-conteudo-track:hover {
@@ -310,24 +293,24 @@
 
 @media (max-width: 380px) {
   .vendas-conteudo-header h2 {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .vendas-conteudo-beneficio {
-    min-height: 115px;
-    padding: 12px 10px;
+    min-height: 165px;
+    padding: 18px 12px;
   }
 
   .vendas-conteudo-beneficio h3 {
-    font-size: 12px;
+    font-size: 16px;
   }
 
   .vendas-conteudo-beneficio p {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .vendas-conteudo-aula p {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
