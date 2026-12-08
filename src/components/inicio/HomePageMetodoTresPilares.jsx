@@ -164,10 +164,7 @@ export default function HomePageMetodoTresPilares() {
 
         </div>
 
-        <a className="metodo-link" href="/revolucao-financeira#metodo">
-          Conhecer o método
-        </a>
-
+      
       </div>
     </section>
   );
