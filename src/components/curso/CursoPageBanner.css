@@ -41,7 +41,7 @@
   height: 100%;
   max-width: none;
 
-  padding: 35px 35px 35px clamp(40px, 8.3vw, 120px);
+  padding: 0 35px 0 clamp(40px, 8.3vw, 120px);
 
   box-sizing: border-box;
 
@@ -49,6 +49,9 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
+
+  /* SOBE TODO O CONTEÚDO */
+  transform: translateY(-55px);
 }
 
 /* IDENTIFICAÇÃO SUPERIOR */
@@ -87,6 +90,8 @@
   overflow-wrap: normal;
   word-break: normal;
 }
+
+/* DESTAQUE EM LARANJA */
 
 .hero h1 em {
   color: var(--coral);
@@ -267,6 +272,7 @@
 
   .hero .txt {
     display: contents;
+    transform: none;
   }
 
   /* IDENTIFICAÇÃO MOBILE */
@@ -500,6 +506,7 @@
   .hero .txt .lead {
     font-size: 12px;
     line-height: 1.4;
+
     padding: 55px 10px 14px 15px;
   }
 
