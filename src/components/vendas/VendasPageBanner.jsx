@@ -37,9 +37,9 @@ export default function VendasPageBanner() {
 
         <div className="vendas-banner-video">
           <iframe
-            src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?controls=1&autoplay=0&mute=0&playsinline=1&rel=0`}
+            src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=1&playsinline=1&rel=0`}
             title="Apresentação do método Revolução Financeira"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allow="autoplay; encrypted-media; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
