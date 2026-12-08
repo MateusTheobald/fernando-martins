@@ -6,7 +6,7 @@
 .vendas-depoimentos {
   width: 100%;
   background: #fbf9f3;
-  padding: 46px 0 52px;
+  padding: 28px 0 35px;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -22,14 +22,14 @@
 
 .vendas-depoimentos-header {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .vendas-depoimentos-header span {
   display: block;
   color: #39866e;
   font-family: "DM Sans", sans-serif;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: 2px;
   margin-bottom: 8px;
@@ -38,65 +38,73 @@
 .vendas-depoimentos-header h2 {
   color: #1d4b59;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(25px, 3vw, 32px);
+  font-size: clamp(22px, 3vw, 32px);
   font-weight: 800;
   line-height: 1.2;
   margin: 0;
 }
 
 /* =========================================
-   GALERIA DESKTOP
+   GALERIA
 ========================================= */
 
 .vendas-depoimentos-galeria {
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .vendas-depoimentos-track {
   display: flex;
   width: 100%;
+  justify-content: center;
 }
+
+/* Dois depoimentos lado a lado */
 
 .vendas-depoimentos-grupo {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   justify-content: center;
-  align-items: stretch;
-  gap: 24px;
-  width: 100%;
-  flex: 0 0 100%;
+  gap: 14px;
+  width: min(650px, 100%);
+  flex: 0 0 auto;
 }
 
-.vendas-depoimentos-grupo:nth-child(2) {
+/* Esconde grupos adicionais */
+
+.vendas-depoimentos-grupo:nth-child(n + 2) {
   display: none;
 }
 
 /* =========================================
-   CARDS E IMAGENS
+   IMAGENS DOS DEPOIMENTOS
 ========================================= */
 
 .vendas-depoimentos-card {
   width: 100%;
-  height: 340px;
+  height: auto;
   min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
+  display: block;
+  padding: 0;
+  margin: 0;
   box-sizing: border-box;
-  background: #ffffff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 3px 12px rgba(29, 75, 89, 0.05);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .vendas-depoimentos-card img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: none;
   object-fit: contain;
-  object-position: center;
+  object-position: top center;
+  border: none;
+  border-radius: 0;
 }
 
 /* =========================================
@@ -105,30 +113,34 @@
 
 @media (max-width: 820px) {
   .vendas-depoimentos {
-    padding: 40px 0 44px;
+    padding: 32px 0 38px;
   }
 
   .vendas-depoimentos-container {
     width: calc(100% - 40px);
   }
 
-  .vendas-depoimentos-grupo {
-    gap: 16px;
+  .vendas-depoimentos-header {
+    margin-bottom: 20px;
   }
 
-  .vendas-depoimentos-card {
-    height: 300px;
-    padding: 10px;
+  .vendas-depoimentos-header h2 {
+    font-size: 27px;
+  }
+
+  .vendas-depoimentos-grupo {
+    width: min(540px, 100%);
+    gap: 12px;
   }
 }
 
 /* =========================================
-   MOBILE - CARROSSEL AUTOMÁTICO
+   MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
   .vendas-depoimentos {
-    padding: 36px 0 42px;
+    padding: 24px 0 30px;
   }
 
   .vendas-depoimentos-container {
@@ -136,56 +148,60 @@
   }
 
   .vendas-depoimentos-header {
-    width: calc(100% - 40px);
-    margin: 0 auto 20px;
+    width: calc(100% - 24px);
+    margin: 0 auto 16px;
   }
 
   .vendas-depoimentos-header span {
-    font-size: 9px;
+    font-size: 8px;
+    letter-spacing: 1.8px;
+    margin-bottom: 7px;
   }
 
   .vendas-depoimentos-header h2 {
-    font-size: 25px;
+    font-size: clamp(19px, 5.3vw, 24px);
+    line-height: 1.2;
   }
 
   .vendas-depoimentos-galeria {
     width: 100%;
-    overflow: hidden;
+    overflow: visible;
   }
 
   .vendas-depoimentos-track {
     display: flex;
-    width: max-content;
-    animation: vendas-depoimentos-carrossel 20s linear infinite;
-    will-change: transform;
+    width: 100%;
+    justify-content: center;
+    animation: none !important;
   }
 
   .vendas-depoimentos-grupo {
-    display: flex !important;
-    width: max-content;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    width: min(290px, calc(100% - 40px));
     flex: 0 0 auto;
-    gap: 14px;
-    padding-right: 14px;
+    gap: 10px;
+    padding: 0;
   }
 
   .vendas-depoimentos-card {
-    width: 78vw;
-    max-width: 330px;
-    height: 340px;
-    flex: 0 0 78vw;
-    padding: 12px;
-    border-radius: 12px;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .vendas-depoimentos-card img {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: contain;
-    object-position: center;
-  }
-
-  .vendas-depoimentos-track:hover {
-    animation-play-state: paused;
+    object-position: top center;
   }
 }
 
@@ -195,29 +211,18 @@
 
 @media (max-width: 380px) {
   .vendas-depoimentos-header h2 {
-    font-size: 23px;
+    font-size: 19px;
   }
 
-  .vendas-depoimentos-card {
-    width: 84vw;
-    flex-basis: 84vw;
-    height: 310px;
+  .vendas-depoimentos-grupo {
+    width: calc(100% - 32px);
+    gap: 9px;
   }
 }
 
 /* =========================================
-   ANIMAÇÃO CONTÍNUA
+   ACESSIBILIDADE
 ========================================= */
-
-@keyframes vendas-depoimentos-carrossel {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .vendas-depoimentos-track {
