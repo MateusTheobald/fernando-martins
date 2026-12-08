@@ -164,7 +164,7 @@ export default function HomePageMetodoTresPilares() {
 
         </div>
 
-        <a className="metodo-link" href="#/consultoria">
+        <a className="metodo-link" href="#metodo">
           Conhecer o método
         </a>
 
