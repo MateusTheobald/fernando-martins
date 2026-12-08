@@ -50,7 +50,7 @@
   align-items: flex-start;
 
   /* SOBE TODO O CONTEÚDO 20PX */
-  transform: translateY(-20px);
+  transform: translateY(-50px) !important;
 }
 
 /* IDENTIFICAÇÃO SUPERIOR */
