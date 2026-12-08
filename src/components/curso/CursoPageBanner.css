@@ -565,3 +565,11 @@
   color: var(--coral);
   font-style: normal;
 }
+
+@media (min-width: 821px) {
+  .curso-hero .txt {
+    position: relative !important;
+    top: -50px !important;
+    transform: none !important;
+  }
+}
