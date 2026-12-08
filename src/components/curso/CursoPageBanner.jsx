@@ -35,7 +35,7 @@ const markup = `
     <div class="photo">
       <img
         alt="Fernando Martins com microfone"
-        src="/assets/eb57d06a22b2.jpg"
+        src="/assets/4bb2d9e3f384.jpg"
       />
     </div>
 
