@@ -14,9 +14,9 @@ const markup = `
       <h1>
         Revolução
         <br class="hero-desktop-break" />
-        Financeira
+        Financeira <em>em 30 </em>
         <br class="hero-desktop-break" />
-        <em>em 30 dias</em>
+        <em>dias</em>
       </h1>
 
       <p class="lead">
