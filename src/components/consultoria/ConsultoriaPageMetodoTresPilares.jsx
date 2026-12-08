@@ -163,11 +163,6 @@ export default function ConsultoriaPageMetodoTresPilares() {
           </div>
 
         </div>
-
-        <a className="metodo-link" href="#/consultoria">
-          Conhecer o método
-        </a>
-
       </div>
     </section>
   );
