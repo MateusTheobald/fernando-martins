@@ -1,22 +1,15 @@
-
 import "./CursoPageBanner.css";
 
 const markup = `
-<section class="hero">
+<section class="hero curso-hero">
   <div class="wrap">
 
     <div class="txt">
-
-      <span class="eyebrow">
-        CURSO DIGITAL
-      </span>
+      <span class="eyebrow">CURSO DIGITAL</span>
 
       <h1>
-        Revolução
-        <br class="hero-desktop-break" />
-        Financeira <em>em 30 </em>
-        <br class="hero-desktop-break" />
-        <em>dias</em>
+        Revolução<br />
+        Financeira <em>em 30<br />dias</em>
       </h1>
 
       <p class="lead">
@@ -25,14 +18,10 @@ const markup = `
       </p>
 
       <div class="cta">
-        <a
-          class="btn lg"
-          href="#/revolucao-financeira"
-        >
+        <a class="btn lg" href="#/revolucao-financeira">
           Ver tudo sobre o curso
         </a>
       </div>
-
     </div>
 
     <div class="photo">
