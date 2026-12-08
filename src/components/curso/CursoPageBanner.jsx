@@ -2,7 +2,7 @@
 import "./CursoPageBanner.css";
 
 const markup = `
-<section class="hero">
+<section class="hero curso-hero">
   <div class="wrap">
 
     <div class="txt">
