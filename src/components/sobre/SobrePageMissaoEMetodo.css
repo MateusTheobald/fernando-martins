@@ -58,7 +58,7 @@
   letter-spacing: -1px;
 }
 
-/* TRÊS LINHAS FIXAS */
+/* TRÊS LINHAS */
 
 .missao-linha {
   display: block;
@@ -181,6 +181,10 @@
     font-size: 30px !important;
   }
 
+  .missao-linha {
+    white-space: normal;
+  }
+
   .missao-metodo-crencas {
     padding: 48px 22px 55px;
   }
@@ -213,27 +217,47 @@
 
 @media (max-width: 600px) {
 
+  .missao-metodo,
+  .missao-metodo-container,
+  .missao-metodo-missao,
+  .missao-metodo-crencas {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: clip;
+  }
+
   /* MISSÃO */
 
   .missao-metodo-missao {
-    padding: 65px 10px 65px;
+    padding: 55px 20px 60px;
   }
 
   .missao-metodo-missao .missao-metodo-eyebrow {
     font-size: 10px;
     margin-bottom: 18px;
+    letter-spacing: 2px;
   }
 
-  /* ÚNICA ALTERAÇÃO: TEXTO DA MISSÃO MAIOR */
-
   .missao-metodo-missao h2 {
-    font-size: clamp(19px, 5vw, 24px) !important;
-    line-height: 1.5;
-    letter-spacing: -0.4px;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0 auto;
+
+    box-sizing: border-box;
+
+    font-size: clamp(20px, 5.2vw, 25px) !important;
+    line-height: 1.45;
+    letter-spacing: -0.5px;
+
+    overflow-wrap: break-word;
+    word-break: normal;
   }
 
   .missao-linha {
-    white-space: nowrap;
+    display: inline;
+    white-space: normal;
   }
 
   /* CRENÇAS */
@@ -244,8 +268,8 @@
 
   .missao-metodo-crencas .missao-metodo-eyebrow,
   .missao-metodo-crencas h3 {
-    margin-left: 22px;
-    margin-right: 22px;
+    margin-left: 20px;
+    margin-right: 20px;
   }
 
   .missao-metodo-crencas .missao-metodo-eyebrow {
@@ -254,6 +278,7 @@
 
   .missao-metodo-crencas h3 {
     font-size: 27px;
+    line-height: 1.2;
     margin-bottom: 28px;
   }
 
@@ -261,13 +286,23 @@
 
   .missao-metodo-cards {
     display: flex;
+
+    width: 100%;
+    max-width: 100%;
+
+    box-sizing: border-box;
+
     gap: 14px;
+
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 4px 22px 10px;
+
+    padding: 4px 20px 10px;
+
     scroll-snap-type: x mandatory;
-    scroll-padding-left: 22px;
+    scroll-padding-left: 20px;
     scroll-behavior: smooth;
+
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -281,8 +316,13 @@
   .missao-metodo-card {
     flex: 0 0 82%;
     min-width: 0;
+    max-width: 82%;
+
     min-height: 175px;
     padding: 27px 23px;
+
+    box-sizing: border-box;
+
     border-radius: 13px;
     scroll-snap-align: start;
   }
@@ -295,7 +335,8 @@
 
   .missao-metodo-card p {
     font-size: 16px !important;
-    line-height: 1.75;
+    line-height: 1.65;
+    overflow-wrap: break-word;
   }
 
   /* INDICADORES DO CARROSSEL */
@@ -335,11 +376,12 @@
 @media (max-width: 360px) {
 
   .missao-metodo-missao {
-    padding: 55px 7px 55px;
+    padding: 48px 16px 52px;
   }
 
   .missao-metodo-missao h2 {
     font-size: 19px !important;
+    line-height: 1.5;
   }
 
   .missao-metodo-crencas {
@@ -350,8 +392,14 @@
     font-size: 24px;
   }
 
+  .missao-metodo-cards {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .missao-metodo-card {
     flex-basis: 86%;
+    max-width: 86%;
     min-height: 165px;
     padding: 23px 19px;
   }
