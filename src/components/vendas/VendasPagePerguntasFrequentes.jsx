@@ -1,4 +1,7 @@
 
+"use client";
+
+import { useState } from "react";
 import "./VendasPagePerguntasFrequentes.css";
 
 const perguntas = [
@@ -24,6 +27,12 @@ const perguntas = [
 ];
 
 export default function VendasPagePerguntasFrequentes() {
+  const [perguntaAberta, setPerguntaAberta] = useState(null);
+
+  function alternarPergunta(index) {
+    setPerguntaAberta((atual) => (atual === index ? null : index));
+  }
+
   return (
     <section className="vendas-faq">
       <div className="vendas-faq-container">
@@ -34,15 +43,50 @@ export default function VendasPagePerguntasFrequentes() {
         </header>
 
         <div className="vendas-faq-lista">
-          {perguntas.map((item) => (
-            <article
-              className="vendas-faq-item"
-              key={item.pergunta}
-            >
-              <h3>{item.pergunta}</h3>
-              <p>{item.resposta}</p>
-            </article>
-          ))}
+          {perguntas.map((item, index) => {
+            const aberta = perguntaAberta === index;
+
+            return (
+              <article
+                className={`vendas-faq-item ${aberta ? "aberta" : ""}`}
+                key={item.pergunta}
+              >
+                <button
+                  type="button"
+                  className="vendas-faq-pergunta"
+                  onClick={() => alternarPergunta(index)}
+                  aria-expanded={aberta}
+                  aria-controls={`vendas-faq-resposta-${index}`}
+                >
+                  <span>{item.pergunta}</span>
+
+                  <span className="vendas-faq-seta" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M6 9L12 15L18 9"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+
+                <div
+                  id={`vendas-faq-resposta-${index}`}
+                  className="vendas-faq-resposta"
+                  hidden={!aberta}
+                >
+                  <p>{item.resposta}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
       </div>
