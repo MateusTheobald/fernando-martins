@@ -1,9 +1,9 @@
 
 /* =========================================
-   HOME BANNER — DESKTOP
+   CURSO BANNER — DESKTOP
 ========================================= */
 
-.hero {
+.curso-hero {
   width: 100%;
   height: calc(100vh - 84px);
   height: calc(100svh - 84px);
@@ -18,7 +18,7 @@
   padding: 0;
 }
 
-.hero .wrap {
+.curso-hero .wrap {
   width: 100%;
   max-width: 100%;
   height: 100%;
@@ -28,15 +28,13 @@
   grid-template-columns: 59% 41%;
   align-items: center;
   gap: 0;
-
-  zoom: 1;
 }
 
 /* =========================================
    TEXTO DESKTOP
 ========================================= */
 
-.hero .txt {
+.curso-hero .txt {
   width: 100%;
   max-width: none;
 
@@ -49,15 +47,14 @@
   justify-content: center;
   align-items: flex-start;
 
-  /* SOBE TODO O CONTEÚDO 20PX */
-  transform: translateY(-50px) !important;
+  /* SOBE TODO O CONTEÚDO NO DESKTOP */
+  transform: translateY(-50px);
 }
 
 /* IDENTIFICAÇÃO SUPERIOR */
 
-.hero .eyebrow {
+.curso-hero .eyebrow {
   display: block;
-
   margin: 0 0 12px;
 
   color: #63a58e;
@@ -72,7 +69,7 @@
    TÍTULO DESKTOP
 ========================================= */
 
-.hero h1 {
+.curso-hero h1 {
   display: block;
   width: 100%;
   max-width: 520px;
@@ -90,24 +87,22 @@
   word-break: normal;
 }
 
-/* DESTAQUE EM LARANJA */
-
-.hero h1 em {
+.curso-hero h1 em {
   color: var(--coral);
   font-style: normal;
 }
 
-/* QUEBRA DO TÍTULO SOMENTE NO DESKTOP */
+/* QUEBRA DO TÍTULO */
 
-.hero-desktop-break {
+.curso-hero .hero-desktop-break {
   display: block;
 }
 
 /* =========================================
-   DESCRIÇÃO DESKTOP
+   DESCRIÇÃO
 ========================================= */
 
-.hero .lead {
+.curso-hero .lead {
   max-width: 390px;
   margin: 0 0 22px;
 
@@ -117,16 +112,16 @@
 }
 
 /* =========================================
-   BOTÃO DESKTOP
+   BOTÃO
 ========================================= */
 
-.hero .cta {
+.curso-hero .cta {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.hero .cta .btn {
+.curso-hero .cta .btn {
   min-height: 40px;
   padding: 10px 23px;
 
@@ -147,7 +142,7 @@
   transition: transform .2s ease, filter .2s ease;
 }
 
-.hero .cta .btn:hover {
+.curso-hero .cta .btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
 }
@@ -156,7 +151,7 @@
    FOTO DESKTOP
 ========================================= */
 
-.hero .photo {
+.curso-hero .photo {
   width: 100%;
   height: 100%;
 
@@ -173,7 +168,7 @@
   box-shadow: none !important;
 }
 
-.hero .photo img {
+.curso-hero .photo img {
   display: block;
 
   width: 100%;
@@ -191,34 +186,34 @@
 
 @media (max-width: 1024px) and (min-width: 821px) {
 
-  .hero .wrap {
+  .curso-hero .wrap {
     grid-template-columns: 60% 40%;
     gap: 0;
   }
 
-  .hero .txt {
+  .curso-hero .txt {
     padding-left: 40px;
     padding-right: 25px;
   }
 
-  .hero h1 {
+  .curso-hero h1 {
     max-width: 500px;
     font-size: 42px;
   }
 
-  .hero .lead {
+  .curso-hero .lead {
     font-size: 15px;
   }
 
 }
 
 /* =========================================
-   HOME BANNER — MOBILE
+   MOBILE
 ========================================= */
 
 @media (max-width: 820px) {
 
-  .hero {
+  .curso-hero {
     width: 100%;
 
     height: calc(100vh - var(--header-height, 84px));
@@ -237,7 +232,7 @@
     box-shadow: none !important;
   }
 
-  .hero .wrap {
+  .curso-hero .wrap {
     width: 100%;
     max-width: 100%;
 
@@ -245,13 +240,12 @@
     min-height: 0;
 
     margin: 0;
-
     padding: 12px 18px 14px;
 
     box-sizing: border-box;
-    zoom: 1;
 
     display: grid;
+
     grid-template-columns: minmax(0, 1fr);
 
     grid-template-areas:
@@ -272,16 +266,14 @@
     align-items: stretch;
   }
 
-  .hero .txt {
+  .curso-hero .txt {
     display: contents;
-
-    /* NÃO DESLOCA O CONTEÚDO NO MOBILE */
-    transform: none;
+    transform: none !important;
   }
 
-  /* PLANEJADOR FINANCEIRO MOBILE */
+  /* IDENTIFICAÇÃO MOBILE */
 
-  .hero .txt .eyebrow {
+  .curso-hero .txt .eyebrow {
     grid-area: eyebrow;
 
     display: block !important;
@@ -303,7 +295,7 @@
 
   /* TÍTULO MOBILE */
 
-  .hero h1 {
+  .curso-hero h1 {
     grid-area: title;
 
     display: block;
@@ -320,20 +312,18 @@
     padding: 0 !important;
   }
 
-  /* REMOVE AS QUEBRAS FORÇADAS NO MOBILE */
-
-  .hero-desktop-break {
+  .curso-hero .hero-desktop-break {
     display: none;
   }
 
-  .hero h1 em {
+  .curso-hero h1 em {
     color: var(--coral);
     font-style: normal;
   }
 
   /* FOTO MOBILE */
 
-  .hero .photo {
+  .curso-hero .photo {
     grid-area: photo;
 
     position: relative !important;
@@ -361,7 +351,7 @@
     line-height: 0 !important;
   }
 
-  .hero .photo img {
+  .curso-hero .photo img {
     position: absolute !important;
     inset: 0 !important;
 
@@ -384,9 +374,9 @@
     box-shadow: none !important;
   }
 
-  /* TEXTO SOBRE A FOTO */
+  /* DESCRIÇÃO SOBRE A FOTO */
 
-  .hero .txt .lead {
+  .curso-hero .txt .lead {
     grid-area: photo;
 
     position: relative;
@@ -425,9 +415,9 @@
     box-shadow: none !important;
   }
 
-  /* BOTÃO ABAIXO DA FOTO */
+  /* BOTÃO MOBILE */
 
-  .hero .cta {
+  .curso-hero .cta {
     grid-area: button;
 
     display: flex;
@@ -447,7 +437,7 @@
     line-height: normal;
   }
 
-  .hero .cta .btn {
+  .curso-hero .cta .btn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -474,10 +464,10 @@
 
   /* REMOVE ELEMENTOS DECORATIVOS */
 
-  .hero .photo::before,
-  .hero .photo::after,
-  .hero .cta::before,
-  .hero .cta::after {
+  .curso-hero .photo::before,
+  .curso-hero .photo::after,
+  .curso-hero .cta::before,
+  .curso-hero .cta::after {
     display: none !important;
     content: none !important;
   }
@@ -490,37 +480,36 @@
 
 @media (max-width: 380px) {
 
-  .hero .wrap {
+  .curso-hero .wrap {
     padding: 10px 15px 12px;
   }
 
-  .hero .eyebrow {
+  .curso-hero .eyebrow {
     font-size: 8px;
     margin: 0 0 16px !important;
   }
 
-  .hero h1 {
+  .curso-hero h1 {
     font-size: 35px;
     margin: 0 0 22px !important;
   }
 
-  .hero .photo {
+  .curso-hero .photo {
     min-height: 0;
     height: 100% !important;
   }
 
-  .hero .txt .lead {
+  .curso-hero .txt .lead {
     font-size: 12px;
     line-height: 1.4;
-
     padding: 55px 10px 14px 15px;
   }
 
-  .hero .cta {
+  .curso-hero .cta {
     margin-top: 18px !important;
   }
 
-  .hero .cta .btn {
+  .curso-hero .cta .btn {
     min-height: 50px;
     font-size: 15px;
   }
@@ -533,36 +522,36 @@
 
 @media (max-width: 820px) and (max-height: 720px) {
 
-  .hero .wrap {
+  .curso-hero .wrap {
     padding-top: 8px;
     padding-bottom: 10px;
   }
 
-  .hero .eyebrow {
+  .curso-hero .eyebrow {
     margin-bottom: 16px !important;
   }
 
-  .hero h1 {
+  .curso-hero h1 {
     font-size: 35px;
     margin-bottom: 22px !important;
   }
 
-  .hero .photo {
+  .curso-hero .photo {
     min-height: 0;
     height: 100% !important;
   }
 
-  .hero .txt .lead {
+  .curso-hero .txt .lead {
     padding-top: 50px;
     padding-bottom: 12px;
     font-size: 12px;
   }
 
-  .hero .cta {
+  .curso-hero .cta {
     margin-top: 18px !important;
   }
 
-  .hero .cta .btn {
+  .curso-hero .cta .btn {
     min-height: 48px;
   }
 
@@ -572,7 +561,7 @@
    DESTAQUE EM LARANJA
 ========================================= */
 
-.hero h1 em {
+.curso-hero h1 em {
   color: var(--coral);
   font-style: normal;
 }
