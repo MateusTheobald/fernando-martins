@@ -6,6 +6,7 @@
 .vendas-banner {
   width: 100%;
   min-height: 340px;
+
   background: #1d4b59;
 
   display: flex;
@@ -20,29 +21,38 @@
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: 1fr 322px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 322px;
+
+  align-items: stretch;
   gap: 60px;
 
-  padding: 16px 0;
+  padding: 30px 0;
   box-sizing: border-box;
-
-  transform: translateY(-12px);
 }
 
 /* =========================================
-   TEXTO
+   TEXTO — CENTRALIZADO VERTICALMENTE
 ========================================= */
 
 .vendas-banner-conteudo {
+  width: 100%;
   max-width: 560px;
-  transform: translateY(-5px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  box-sizing: border-box;
+
+  transform: translateY(-35px);
 }
 
 .vendas-banner-eyebrow {
   display: block;
 
   color: #72b49a;
+
   font-family: "DM Sans", sans-serif;
   font-size: 11px;
   font-weight: 800;
@@ -50,6 +60,10 @@
 
   margin-bottom: 9px;
 }
+
+/* =========================================
+   TÍTULO
+========================================= */
 
 .vendas-banner-conteudo h1 {
   color: #ffffff;
@@ -67,10 +81,15 @@
   color: #f36b53;
 }
 
+/* =========================================
+   DESCRIÇÃO
+========================================= */
+
 .vendas-banner-conteudo p {
   max-width: 440px;
 
   color: #d5e2e3;
+
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   line-height: 1.6;
@@ -82,7 +101,6 @@
    BOTÃO
 ========================================= */
 
-.vendas-banner-botao,
 .vendas-banner-conteudo .btn {
   display: inline-flex;
   align-items: center;
@@ -92,6 +110,7 @@
   padding: 0 23px;
 
   border-radius: 50px;
+
   background: #f36b53;
   color: #ffffff;
 
@@ -104,14 +123,13 @@
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.vendas-banner-botao:hover,
 .vendas-banner-conteudo .btn:hover {
   background: #e65c45;
   transform: translateY(-2px);
 }
 
 /* =========================================
-   VÍDEO — YOUTUBE VERTICAL 9:16
+   VÍDEO — FORMATO VERTICAL 9:16
 ========================================= */
 
 .vendas-banner-video {
@@ -123,12 +141,17 @@
   aspect-ratio: 322 / 576;
   height: auto;
 
-  overflow: hidden;
-  border-radius: 14px;
+  align-self: center;
 
+  overflow: hidden;
+
+  border-radius: 14px;
   background: #000000;
 
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+
+  /* SOBE O VÍDEO */
+  transform: translateY(-35px);
 }
 
 .vendas-banner-video iframe {
@@ -158,18 +181,15 @@
     gap: 35px;
 
     padding: 25px 0;
-    transform: none;
   }
 
   .vendas-banner-conteudo {
-    transform: none;
+    transform: translateY(-20px);
   }
 
   .vendas-banner-video {
-    width: 100%;
     max-width: 290px;
-    height: auto;
-    aspect-ratio: 322 / 576;
+    transform: translateY(-20px);
   }
 
   .vendas-banner-conteudo h1 {
@@ -201,8 +221,6 @@
 
     gap: 0;
     padding: 0;
-
-    transform: none;
   }
 
   /* VÍDEO MOBILE */
@@ -215,16 +233,25 @@
     aspect-ratio: 322 / 576;
 
     margin: 20px auto 0;
+
+    transform: none;
+
     border-radius: 14px;
   }
 
-  /* CONTEÚDO MOBILE */
+  /* TEXTO MOBILE */
 
   .vendas-banner-conteudo {
     width: 100%;
     max-width: none;
 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
     padding: 24px 24px 30px;
+
     box-sizing: border-box;
 
     transform: none;
@@ -246,12 +273,14 @@
   .vendas-banner-conteudo p {
     font-size: 13px;
     line-height: 1.55;
+
     margin-bottom: 17px;
   }
 
   .vendas-banner-conteudo .btn {
     min-height: 43px;
     padding: 0 21px;
+
     font-size: 12px;
   }
 }
@@ -264,7 +293,6 @@
 
   .vendas-banner-video {
     width: min(calc(100% - 48px), 322px);
-    height: auto;
     aspect-ratio: 322 / 576;
   }
 
