@@ -1,7 +1,7 @@
 
 import "./VendasPageBanner.css";
 
-const YOUTUBE_VIDEO_ID = "COLOQUE_O_ID_DO_VIDEO";
+const YOUTUBE_VIDEO_ID = "kcMzcyynCGs";
 
 export default function VendasPageBanner() {
   return (
