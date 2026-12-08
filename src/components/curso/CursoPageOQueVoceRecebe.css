@@ -1,3 +1,4 @@
+
 /* =========================================
    O QUE VOCÊ LEVA — DESKTOP
 ========================================= */
@@ -23,15 +24,15 @@
 ========================================= */
 
 .curso-leva__heading {
-  margin-bottom: 22px;
+  margin-bottom: 26px;
 }
 
 .curso-leva__eyebrow {
   display: block;
-  margin-bottom: 7px;
+  margin-bottom: 9px;
 
   color: #39866e;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.8px;
   text-transform: uppercase;
@@ -41,7 +42,7 @@
   margin: 0;
 
   color: #174b50;
-  font-size: clamp(25px, 3vw, 34px);
+  font-size: clamp(28px, 3.2vw, 36px);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.8px;
@@ -61,9 +62,9 @@
   position: relative;
 
   min-width: 0;
-  min-height: 198px;
+  min-height: 205px;
 
-  padding: 18px 20px;
+  padding: 22px 22px;
   box-sizing: border-box;
 
   background: #fff;
@@ -71,10 +72,10 @@
 }
 
 .curso-leva__card h3 {
-  margin: 0 0 2px;
+  margin: 0 0 5px;
 
   color: var(--coral, #f36b53);
-  font-size: 38px;
+  font-size: 42px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -1px;
@@ -82,19 +83,20 @@
 
 .curso-leva__card strong {
   display: block;
-  margin-bottom: 7px;
+  margin-bottom: 9px;
 
   color: #174b50;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 800;
+  line-height: 1.3;
 }
 
 .curso-leva__card p {
   margin: 0;
 
   color: #626262;
-  font-size: 12px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 /* =========================================
@@ -112,12 +114,12 @@
 .curso-leva__cta {
   display: flex;
   justify-content: center;
-  margin-top: 22px;
+  margin-top: 26px;
 }
 
 .curso-leva__cta a {
-  min-height: 44px;
-  padding: 0 22px;
+  min-height: 46px;
+  padding: 0 25px;
 
   display: inline-flex;
   align-items: center;
@@ -129,7 +131,7 @@
   background: var(--coral, #f36b53);
   color: #fff;
 
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   text-decoration: none;
 
@@ -164,7 +166,19 @@
   }
 
   .curso-leva__card {
-    padding: 18px;
+    padding: 20px;
+  }
+
+  .curso-leva__card h3 {
+    font-size: 39px;
+  }
+
+  .curso-leva__card strong {
+    font-size: 16px;
+  }
+
+  .curso-leva__card p {
+    font-size: 14px;
   }
 
 }
@@ -185,17 +199,17 @@
 
   .curso-leva__heading {
     padding: 0 22px;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
   }
 
   .curso-leva__eyebrow {
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 1.6px;
-    margin-bottom: 8px;
+    margin-bottom: 9px;
   }
 
   .curso-leva__heading h2 {
-    font-size: 27px;
+    font-size: 29px;
     line-height: 1.15;
     letter-spacing: -0.6px;
   }
@@ -230,7 +244,7 @@
     flex: 0 0 100%;
     width: 100%;
     min-width: 100%;
-    min-height: 200px;
+    min-height: 210px;
 
     padding: 25px 28px;
 
@@ -248,18 +262,19 @@
   }
 
   .curso-leva__card h3 {
-    font-size: 48px;
-    margin-bottom: 3px;
+    font-size: 52px;
+    margin-bottom: 5px;
   }
 
   .curso-leva__card strong {
-    font-size: 17px;
+    font-size: 18px;
+    line-height: 1.3;
     margin-bottom: 10px;
   }
 
   .curso-leva__card p {
     max-width: 340px;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.6;
   }
 
@@ -322,8 +337,8 @@
 
   .curso-leva__cta a {
     width: 100%;
-    min-height: 50px;
-    font-size: 14px;
+    min-height: 52px;
+    font-size: 15px;
   }
 
 }
@@ -343,20 +358,24 @@
   }
 
   .curso-leva__heading h2 {
-    font-size: 24px;
+    font-size: 26px;
   }
 
   .curso-leva__card {
     padding: 22px 24px;
-    min-height: 190px;
+    min-height: 195px;
   }
 
   .curso-leva__card h3 {
-    font-size: 44px;
+    font-size: 47px;
+  }
+
+  .curso-leva__card strong {
+    font-size: 17px;
   }
 
   .curso-leva__card p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .curso-leva__arrow {
