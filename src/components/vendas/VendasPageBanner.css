@@ -7,8 +7,10 @@
   width: 100%;
   min-height: 340px;
   background: #1d4b59;
+
   display: flex;
   align-items: center;
+
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -41,7 +43,6 @@
   display: block;
 
   color: #72b49a;
-
   font-family: "DM Sans", sans-serif;
   font-size: 11px;
   font-weight: 800;
@@ -70,7 +71,6 @@
   max-width: 440px;
 
   color: #d5e2e3;
-
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   line-height: 1.6;
@@ -82,7 +82,8 @@
    BOTÃO
 ========================================= */
 
-.vendas-banner-botao {
+.vendas-banner-botao,
+.vendas-banner-conteudo .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -91,7 +92,6 @@
   padding: 0 23px;
 
   border-radius: 50px;
-
   background: #f36b53;
   color: #ffffff;
 
@@ -104,13 +104,14 @@
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.vendas-banner-botao:hover {
+.vendas-banner-botao:hover,
+.vendas-banner-conteudo .btn:hover {
   background: #e65c45;
   transform: translateY(-2px);
 }
 
 /* =========================================
-   VÍDEO — FORMATO ORIGINAL DO YOUTUBE
+   VÍDEO — YOUTUBE VERTICAL 9:16
 ========================================= */
 
 .vendas-banner-video {
@@ -123,9 +124,9 @@
   height: auto;
 
   overflow: hidden;
-
   border-radius: 14px;
-  background: #000;
+
+  background: #000000;
 
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
@@ -157,7 +158,6 @@
     gap: 35px;
 
     padding: 25px 0;
-
     transform: none;
   }
 
@@ -168,7 +168,6 @@
   .vendas-banner-video {
     width: 100%;
     max-width: 290px;
-
     height: auto;
     aspect-ratio: 322 / 576;
   }
@@ -190,7 +189,6 @@
 
   .vendas-banner {
     min-height: 0;
-
     display: block;
   }
 
@@ -202,7 +200,6 @@
     align-items: stretch;
 
     gap: 0;
-
     padding: 0;
 
     transform: none;
@@ -218,7 +215,6 @@
     aspect-ratio: 322 / 576;
 
     margin: 20px auto 0;
-
     border-radius: 14px;
   }
 
@@ -229,7 +225,6 @@
     max-width: none;
 
     padding: 24px 24px 30px;
-
     box-sizing: border-box;
 
     transform: none;
@@ -251,14 +246,12 @@
   .vendas-banner-conteudo p {
     font-size: 13px;
     line-height: 1.55;
-
     margin-bottom: 17px;
   }
 
-  .vendas-banner-botao {
+  .vendas-banner-conteudo .btn {
     min-height: 43px;
     padding: 0 21px;
-
     font-size: 12px;
   }
 }
