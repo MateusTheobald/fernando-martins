@@ -21,10 +21,14 @@ export default function PalestrasPageBanner() {
           </p>
 
           <a
-            href="#contato"
-            className="palestras-banner-botao"
+            className="palestras-banner-botao btn lg wa"
+            data-msg="palestra"
+            data-note="WhatsApp · WA-PALESTRA"
+            href="#"
+            rel="noopener"
+            target="_blank"
           >
-            Levar para minha empresa
+            Pedir proposta no WhatsApp
           </a>
         </div>
       </div>
