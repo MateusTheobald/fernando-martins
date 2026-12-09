@@ -1,3 +1,4 @@
+
 import "./HomePageDepoimentos.css";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
@@ -227,7 +228,10 @@ export default function HomePageDepoimentos() {
                   }`}
                 >
                   <p className="depoimento-texto">
-                    “{depoimento.texto}”
+                    <span className="depoimento-aspas-iniciais">
+                      “
+                    </span>
+                    {depoimento.texto}”
                   </p>
 
                   <div className="depoimento-autor">
