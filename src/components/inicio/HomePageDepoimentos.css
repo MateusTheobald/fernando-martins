@@ -146,20 +146,22 @@
   margin: 0;
 }
 
-/* ASPAS INICIAIS EM LARANJA */
+/* =========================================
+   ASPAS INICIAIS EM LARANJA
+========================================= */
 
 .depoimento-aspas-iniciais {
-  display: inline-block;
+  display: block;
+  width: fit-content;
 
   color: var(--depoimento-coral);
 
   font-family: Georgia, serif;
   font-size: 32px;
   font-weight: 800;
-  line-height: 0;
+  line-height: 1;
 
-  margin-right: 4px;
-  vertical-align: -5px;
+  margin: 0 0 8px;
 }
 
 /* =========================================
@@ -416,6 +418,7 @@
 
   .depoimento-aspas-iniciais {
     font-size: 30px;
+    margin-bottom: 8px;
   }
 
   .depoimento-autor {
