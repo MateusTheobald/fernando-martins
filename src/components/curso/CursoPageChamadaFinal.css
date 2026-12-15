@@ -2,7 +2,7 @@
    CHAMADA FINAL — DESKTOP
 ========================================= */
 
-.curso-finalcta {
+section.curso-finalcta {
   width: 100%;
   min-height: 208px;
 
@@ -15,14 +15,15 @@
   box-sizing: border-box;
   overflow: hidden;
 
-  background: #194d58;
+  background: #194d58 !important;
+  background-color: #194d58 !important;
 }
 
 /* =========================================
    CONTEÚDO
 ========================================= */
 
-.curso-finalcta .curso-finalcta__wrap {
+section.curso-finalcta .curso-finalcta__wrap {
   width: 100%;
   max-width: 1000px;
   margin: 0 auto;
@@ -39,12 +40,12 @@
    IDENTIFICAÇÃO
 ========================================= */
 
-.curso-finalcta .curso-finalcta__eyebrow {
+section.curso-finalcta .curso-finalcta__eyebrow {
   display: block;
 
   margin: 0 0 8px;
 
-  color: #63a58e;
+  color: #63a58e !important;
 
   font-size: 10px;
   font-weight: 800;
@@ -52,28 +53,40 @@
   line-height: 1.3;
 
   text-transform: uppercase;
+  opacity: 1 !important;
 }
 
 /* =========================================
    TÍTULO
 ========================================= */
 
-.curso-finalcta h2 {
+section.curso-finalcta h2 {
+  display: block;
+
+  width: 100%;
+  max-width: 1000px;
+
   margin: 0 0 20px;
 
-  color: #f3f4f2;
+  color: #f3f4f2 !important;
 
   font-size: clamp(25px, 3vw, 34px);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.7px;
+
+  text-align: center;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
 }
 
 /* =========================================
    BOTÃO WHATSAPP
 ========================================= */
 
-.curso-finalcta .curso-finalcta__btn {
+section.curso-finalcta .curso-finalcta__btn {
   min-height: 44px;
   padding: 0 22px;
 
@@ -86,17 +99,19 @@
   border: none;
   border-radius: 50px;
 
-  background: var(--coral, #f36b53);
-  color: #fff;
+  background: #f36b53 !important;
+  color: #ffffff !important;
 
   font-size: 13px;
   font-weight: 800;
   text-decoration: none;
 
+  opacity: 1 !important;
+
   transition: transform .2s ease, filter .2s ease;
 }
 
-.curso-finalcta .curso-finalcta__btn:hover {
+section.curso-finalcta .curso-finalcta__btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
 }
@@ -107,7 +122,7 @@
 
 @media (max-width: 1024px) {
 
-  .curso-finalcta {
+  section.curso-finalcta {
     min-height: 200px;
   }
 
@@ -119,7 +134,7 @@
 
 @media (max-width: 820px) {
 
-  .curso-finalcta {
+  section.curso-finalcta {
     min-height: 0;
 
     padding: 48px 22px;
@@ -127,20 +142,22 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
+    background: #194d58 !important;
   }
 
-  .curso-finalcta .curso-finalcta__wrap {
+  section.curso-finalcta .curso-finalcta__wrap {
     width: 100%;
   }
 
-  .curso-finalcta .curso-finalcta__eyebrow {
+  section.curso-finalcta .curso-finalcta__eyebrow {
     margin-bottom: 9px;
 
     font-size: 9px;
     letter-spacing: 1.7px;
   }
 
-  .curso-finalcta h2 {
+  section.curso-finalcta h2 {
     max-width: 420px;
 
     margin-bottom: 22px;
@@ -148,9 +165,12 @@
     font-size: clamp(24px, 6.5vw, 30px);
     line-height: 1.18;
     letter-spacing: -0.5px;
+
+    color: #f3f4f2 !important;
+    text-align: center;
   }
 
-  .curso-finalcta .curso-finalcta__btn {
+  section.curso-finalcta .curso-finalcta__btn {
     width: auto;
     min-height: 48px;
 
@@ -167,23 +187,22 @@
 
 @media (max-width: 380px) {
 
-  .curso-finalcta {
+  section.curso-finalcta {
     padding: 42px 18px;
   }
 
-  .curso-finalcta .curso-finalcta__eyebrow {
+  section.curso-finalcta .curso-finalcta__eyebrow {
     font-size: 8px;
     letter-spacing: 1.5px;
   }
 
-  .curso-finalcta h2 {
+  section.curso-finalcta h2 {
     font-size: 24px;
   }
 
-  .curso-finalcta .curso-finalcta__btn {
+  section.curso-finalcta .curso-finalcta__btn {
     width: 100%;
     font-size: 13px;
   }
 
 }
-
