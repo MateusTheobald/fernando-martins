@@ -1,4 +1,3 @@
-
 import "./VendasPageOferta.css";
 
 const beneficios = [
