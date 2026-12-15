@@ -12,16 +12,15 @@ const markup = `
       </span>
 
       <h1>
-        Revolução
+        Revolução Financeira
         <br class="hero-desktop-break" />
-        Financeira <em>em 30</em>
-        <br class="hero-desktop-break" />
-        <em>dias</em>
+        <em>em 30 dias</em>
       </h1>
 
       <p class="lead">
-        O método que uso com as minhas famílias de consultoria,
-        em formato de curso, para você começar hoje.
+        Método criado com base no atendimento de
+        mais de 500 famílias, em formato de curso,
+        para você começar hoje.
       </p>
 
       <div class="cta">
