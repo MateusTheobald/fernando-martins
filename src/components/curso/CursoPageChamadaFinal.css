@@ -1,3 +1,4 @@
+```css
 /* =========================================
    CHAMADA FINAL — DESKTOP
 ========================================= */
@@ -18,7 +19,11 @@
   background: #194d58;
 }
 
-.curso-finalcta__wrap {
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.curso-finalcta .curso-finalcta__wrap {
   width: 100%;
   max-width: 1000px;
   margin: 0 auto;
@@ -35,7 +40,7 @@
    IDENTIFICAÇÃO
 ========================================= */
 
-.curso-finalcta__eyebrow {
+.curso-finalcta .curso-finalcta__eyebrow {
   display: block;
 
   margin: 0 0 8px;
@@ -69,7 +74,7 @@
    BOTÃO WHATSAPP
 ========================================= */
 
-.curso-finalcta__btn {
+.curso-finalcta .curso-finalcta__btn {
   min-height: 44px;
   padding: 0 22px;
 
@@ -92,7 +97,7 @@
   transition: transform .2s ease, filter .2s ease;
 }
 
-.curso-finalcta__btn:hover {
+.curso-finalcta .curso-finalcta__btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
 }
@@ -125,11 +130,11 @@
     justify-content: center;
   }
 
-  .curso-finalcta__wrap {
+  .curso-finalcta .curso-finalcta__wrap {
     width: 100%;
   }
 
-  .curso-finalcta__eyebrow {
+  .curso-finalcta .curso-finalcta__eyebrow {
     margin-bottom: 9px;
 
     font-size: 9px;
@@ -146,7 +151,7 @@
     letter-spacing: -0.5px;
   }
 
-  .curso-finalcta__btn {
+  .curso-finalcta .curso-finalcta__btn {
     width: auto;
     min-height: 48px;
 
@@ -167,7 +172,7 @@
     padding: 42px 18px;
   }
 
-  .curso-finalcta__eyebrow {
+  .curso-finalcta .curso-finalcta__eyebrow {
     font-size: 8px;
     letter-spacing: 1.5px;
   }
@@ -176,9 +181,10 @@
     font-size: 24px;
   }
 
-  .curso-finalcta__btn {
+  .curso-finalcta .curso-finalcta__btn {
     width: 100%;
     font-size: 13px;
   }
 
 }
+```
