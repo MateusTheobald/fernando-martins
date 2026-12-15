@@ -1,7 +1,4 @@
-
 import "./VendasPageBanner.css";
-
-const YOUTUBE_VIDEO_ID = "kcMzcyynCGs";
 
 export default function VendasPageBanner() {
   return (
@@ -36,13 +33,17 @@ export default function VendasPageBanner() {
         </div>
 
         <div className="vendas-banner-video">
-          <iframe
-            src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=1&playsinline=1&rel=0`}
-            title="Apresentação do método Revolução Financeira"
-            allow="autoplay; encrypted-media; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+          >
+            <source src="/video/video.mp4" type="video/mp4" />
+            Seu navegador não suporta vídeos.
+          </video>
         </div>
 
       </div>
