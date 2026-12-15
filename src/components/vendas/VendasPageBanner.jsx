@@ -4,7 +4,6 @@ export default function VendasPageBanner() {
   return (
     <section className="vendas-banner">
       <div className="vendas-banner-container">
-
         <div className="vendas-banner-conteudo">
           <span className="vendas-banner-eyebrow">
             QUERO COMEÇAR
@@ -35,17 +34,15 @@ export default function VendasPageBanner() {
         <div className="vendas-banner-video">
           <video
             autoPlay
-            muted
             loop
             playsInline
             controls
-            preload="metadata"
+            preload="auto"
           >
             <source src="/videos/video.mp4" type="video/mp4" />
             Seu navegador não suporta vídeos.
           </video>
         </div>
-
       </div>
     </section>
   );
