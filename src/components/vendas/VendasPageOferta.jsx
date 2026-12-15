@@ -44,11 +44,11 @@ export default function VendasPageOferta() {
                 12x de
               </span>
 
-              <strong>R$ 49,90</strong>
+              <strong>R$ 16,41 </strong>
             </div>
 
             <span className="vendas-oferta-a-vista">
-              ou R$ 598,80 à vista
+              ou R$ 197,00 à vista
             </span>
 
             <a
