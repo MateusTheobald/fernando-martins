@@ -41,7 +41,7 @@ export default function VendasPageBanner() {
             controls
             preload="metadata"
           >
-            <source src="/video/video.mp4" type="video/mp4" />
+            <source src="/videos/video.mp4" type="video/mp4" />
             Seu navegador não suporta vídeos.
           </video>
         </div>
