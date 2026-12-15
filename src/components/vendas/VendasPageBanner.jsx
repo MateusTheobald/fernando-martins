@@ -1,9 +1,36 @@
+
+import { useEffect, useRef } from "react";
 import "./VendasPageBanner.css";
 
 export default function VendasPageBanner() {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    const shouldPlayWithSound =
+      sessionStorage.getItem("playRevolutionVideoWithSound") === "true";
+
+    if (shouldPlayWithSound) {
+      sessionStorage.removeItem("playRevolutionVideoWithSound");
+
+      video.muted = false;
+      video.volume = 1;
+
+      video.play().catch(() => {
+        // Se o navegador bloquear o áudio, tenta iniciar sem som.
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    }
+  }, []);
+
   return (
     <section className="vendas-banner">
       <div className="vendas-banner-container">
+
         <div className="vendas-banner-conteudo">
           <span className="vendas-banner-eyebrow">
             QUERO COMEÇAR
@@ -33,7 +60,9 @@ export default function VendasPageBanner() {
 
         <div className="vendas-banner-video">
           <video
+            ref={videoRef}
             autoPlay
+            muted
             loop
             playsInline
             controls
@@ -43,6 +72,7 @@ export default function VendasPageBanner() {
             Seu navegador não suporta vídeos.
           </video>
         </div>
+
       </div>
     </section>
   );
