@@ -6,7 +6,7 @@ const etapas = [
     numero: "1",
     titulo: "Conversa inicial",
     descricao:
-      "Conversamos pelo WhatsApp para entender o seu momento e o que você quer conquistar.",
+      "Conversamos pelo WhatsApp ou por ligação para entender o seu momento e o que você quer conquistar.",
   },
   {
     numero: "2",
