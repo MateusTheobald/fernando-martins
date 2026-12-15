@@ -19,7 +19,7 @@ export default function VendasPageDorDoPublico() {
           </span>
 
           <h2>
-            O salário entra, as contas saem e, no fim do mês,
+            O salário entra, paga as contas e, no fim do mês,
             você não sabe para onde o dinheiro foi.
           </h2>
         </header>
