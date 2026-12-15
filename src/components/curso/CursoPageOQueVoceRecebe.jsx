@@ -73,7 +73,7 @@ export default function CursoPageOQueVoceRecebe() {
           </span>
 
           <h2>
-            Um caminho completo, do primeiro dia ao plano pronto.
+            Um caminho com começo, meio e fim, deixando trabalhar no piloto automático para você!
           </h2>
         </div>
 
