@@ -1,3 +1,4 @@
+
 import { useEffect } from "react";
 
 const socialLinks = [
@@ -68,7 +69,9 @@ const headerHtml = `
         <a href="/consultoria">Planejamento</a>
         <a href="/palestras">Palestras</a>
         <a href="/curso">Curso</a>
-        <a href="/revolucao-financeira">Revolução Financeira</a>
+        <a href="/revolucao-financeira" data-video-sound>
+          Revolução Financeira
+        </a>
       </nav>
 
       <div class="header-social">
@@ -109,7 +112,9 @@ const footerHtml = `
         <a href="/consultoria">Consultoria</a>
         <a href="/palestras">Palestras</a>
         <a href="/curso">Curso</a>
-        <a href="/revolucao-financeira">Revolução Financeira</a>
+        <a href="/revolucao-financeira" data-video-sound>
+          Revolução Financeira
+        </a>
       </div>
 
       <div class="fm-footer-column fm-footer-contact">
@@ -158,9 +163,17 @@ export function SiteHeader() {
       );
     };
 
+    const handleRevolutionClick = () => {
+      sessionStorage.setItem("playRevolutionVideoWithSound", "true");
+    };
+
+    const revolutionLink = menu.querySelector("[data-video-sound]");
+
     burger.addEventListener("click", toggleMenu);
+    revolutionLink?.addEventListener("click", handleRevolutionClick);
 
     const links = menu.querySelectorAll("a");
+
     links.forEach((link) => {
       link.addEventListener("click", closeMenu);
     });
@@ -175,6 +188,7 @@ export function SiteHeader() {
 
     return () => {
       burger.removeEventListener("click", toggleMenu);
+      revolutionLink?.removeEventListener("click", handleRevolutionClick);
 
       links.forEach((link) => {
         link.removeEventListener("click", closeMenu);
@@ -188,6 +202,21 @@ export function SiteHeader() {
 }
 
 export function SiteFooter({ sales = false }) {
+  useEffect(() => {
+    const footer = document.querySelector(".fm-footer");
+    const revolutionLink = footer?.querySelector("[data-video-sound]");
+
+    const handleRevolutionClick = () => {
+      sessionStorage.setItem("playRevolutionVideoWithSound", "true");
+    };
+
+    revolutionLink?.addEventListener("click", handleRevolutionClick);
+
+    return () => {
+      revolutionLink?.removeEventListener("click", handleRevolutionClick);
+    };
+  }, []);
+
   if (sales) return null;
 
   return <div dangerouslySetInnerHTML={{ __html: footerHtml }} />;
