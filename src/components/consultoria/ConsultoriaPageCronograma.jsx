@@ -33,19 +33,23 @@ const etapas = [
   },
   {
     numero: 8,
-    descricao: "Fluxo e investimentos: aprofundamento",
+    descricao: "Fluxo e investimentos + Investimentos 1",
   },
   {
     numero: 9,
-    descricao: "Fluxo e investimentos + planejamento de viagens",
+    descricao: "Fluxo e investimentos + Investimentos 2",
   },
   {
     numero: 10,
-    descricao: "Planejamento + revisão da carteira de investimentos",
+    descricao: "Fluxo e investimentos + Planejamento de viagens",
   },
   {
     numero: 11,
-    descricao: "Balanço anual + apresentação de um novo cronograma",
+    descricao: "Fluxo e investimentos + Revisão da Carteira de investimentos",
+  },
+  {
+    numero: 12,
+    descricao: "Balanço anual + apresentação de um novo cronograma para o próximo ano",
   },
 ];
 
