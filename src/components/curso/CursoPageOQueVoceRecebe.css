@@ -1,4 +1,4 @@
-
+```css
 /* =========================================
    O QUE VOCÊ LEVA — DESKTOP
 ========================================= */
@@ -20,11 +20,13 @@
 }
 
 /* =========================================
-   TÍTULO
+   TÍTULO CENTRALIZADO
 ========================================= */
 
 .curso-leva__heading {
-  margin-bottom: 26px;
+  position: relative;
+  margin-bottom: 30px;
+  text-align: center;
 }
 
 .curso-leva__eyebrow {
@@ -36,16 +38,19 @@
   font-weight: 800;
   letter-spacing: 1.8px;
   text-transform: uppercase;
+  text-align: center;
 }
 
 .curso-leva__heading h2 {
-  margin: 0;
+  max-width: 950px;
+  margin: 0 auto;
 
   color: #174b50;
   font-size: clamp(28px, 3.2vw, 36px);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.8px;
+  text-align: center;
 }
 
 /* =========================================
@@ -60,11 +65,10 @@
 
 .curso-leva__card {
   position: relative;
-
   min-width: 0;
   min-height: 205px;
 
-  padding: 22px 22px;
+  padding: 22px;
   box-sizing: border-box;
 
   background: #fff;
@@ -200,18 +204,22 @@
   .curso-leva__heading {
     padding: 0 22px;
     margin-bottom: 24px;
+    text-align: center;
   }
 
   .curso-leva__eyebrow {
     font-size: 10px;
     letter-spacing: 1.6px;
     margin-bottom: 9px;
+    text-align: center;
   }
 
   .curso-leva__heading h2 {
-    font-size: 29px;
-    line-height: 1.15;
+    max-width: 100%;
+    font-size: 27px;
+    line-height: 1.2;
     letter-spacing: -0.6px;
+    text-align: center;
   }
 
   /* TRILHO DO CARROSSEL */
@@ -358,7 +366,8 @@
   }
 
   .curso-leva__heading h2 {
-    font-size: 26px;
+    font-size: 24px;
+    line-height: 1.2;
   }
 
   .curso-leva__card {
@@ -393,3 +402,4 @@
   }
 
 }
+```
