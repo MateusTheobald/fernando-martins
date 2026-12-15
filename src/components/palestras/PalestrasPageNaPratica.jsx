@@ -15,7 +15,7 @@ const fotos = [
     alt: "Fernando durante palestra de educação financeira",
   },
   {
-    src: "/assets/Treinamento.png.jpeg",
+    src: "/assets/Treinamento.jpeg",
     alt: "Fernando apresentando conteúdo financeiro",
   },
 ];
