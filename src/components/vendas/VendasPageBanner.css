@@ -1,10 +1,11 @@
+
 /* =========================================
    BANNER VENDAS — DESKTOP
 ========================================= */
 
 .vendas-banner {
   width: 100%;
-  min-height: clamp(560px, 78svh, 700px);
+  min-height: clamp(560px, 78svh, 760px);
 
   background: #1d4b59;
 
@@ -15,8 +16,12 @@
   box-sizing: border-box;
   overflow: hidden;
 
-  padding: 45px 0;
+  padding: 40px 0;
 }
+
+/* =========================================
+   CONTAINER
+========================================= */
 
 .vendas-banner-container {
   width: min(1228px, calc(100% - 100px));
@@ -25,12 +30,12 @@
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(190px, 270px);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
 
   align-items: center;
   justify-content: space-between;
 
-  gap: clamp(35px, 6vw, 85px);
+  gap: clamp(35px, 5vw, 75px);
 
   box-sizing: border-box;
 }
@@ -144,21 +149,23 @@
 .vendas-banner-video {
   position: relative;
 
-  width: 100%;
-  max-width: 270px;
+  width: auto;
+  height: min(76svh, 620px);
 
   aspect-ratio: 322 / 576;
-  height: auto;
+
+  max-height: calc(100svh - 150px);
+  max-width: 100%;
 
   justify-self: center;
   align-self: center;
 
   overflow: hidden;
 
-  border-radius: 12px;
+  border-radius: 14px;
   background: #000000;
 
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
 .vendas-banner-video video {
@@ -190,9 +197,9 @@
   .vendas-banner-container {
     width: calc(100% - 64px);
 
-    grid-template-columns: minmax(0, 1fr) 220px;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
 
-    gap: 35px;
+    gap: 30px;
   }
 
   .vendas-banner-conteudo h1 {
@@ -205,7 +212,11 @@
   }
 
   .vendas-banner-video {
-    max-width: 220px;
+    height: min(68svh, 460px);
+    max-height: calc(100svh - 130px);
+
+    width: auto;
+    max-width: 100%;
   }
 }
 
@@ -221,15 +232,17 @@
   }
 
   .vendas-banner-container {
-    gap: 35px;
+    gap: 30px;
   }
 
   .vendas-banner-video {
-    max-width: 225px;
+    height: min(72svh, 420px);
+    max-height: calc(100svh - 110px);
+    width: auto;
   }
 
   .vendas-banner-conteudo h1 {
-    font-size: clamp(32px, 3.5vw, 43px);
+    font-size: clamp(30px, 3.3vw, 42px);
   }
 
   .vendas-banner-conteudo p {
@@ -278,7 +291,7 @@
     height: auto;
     aspect-ratio: 322 / 576;
 
-    margin: 0 auto 0;
+    margin: 0 auto;
 
     justify-self: center;
     align-self: center;
