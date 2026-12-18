@@ -4,47 +4,48 @@
 ========================================= */
 
 .vendas-banner {
+  position: relative;
+
   width: 100%;
+  min-height: 650px;
   height: 100svh;
-  min-height: 435px;
   max-height: 900px;
 
   background: #1d4b59;
 
   display: flex;
   align-items: center;
-  justify-content: center;
 
   box-sizing: border-box;
   overflow: hidden;
 
-  padding: 12px 0;
+  padding: 90px 0 20px;
 }
 
 /* =========================================
-   CONTAINER PRINCIPAL
+   CONTAINER
 ========================================= */
 
 .vendas-banner-container {
-  width: min(1500px, calc(100% - 56px));
+  position: relative;
+
+  width: min(1500px, calc(100% - 100px));
   height: 100%;
 
   margin: 0 auto;
 
   display: grid;
-
-  grid-template-columns: minmax(0, 1fr) clamp(230px, 27vw, 340px);
+  grid-template-columns: minmax(0, 1fr) minmax(400px, 520px);
 
   align-items: center;
-  justify-content: space-between;
 
-  gap: clamp(35px, 5vw, 85px);
+  gap: 45px;
 
   box-sizing: border-box;
 }
 
 /* =========================================
-   CONTEÚDO — TEXTO
+   TEXTO
 ========================================= */
 
 .vendas-banner-conteudo {
@@ -62,22 +63,17 @@
   box-sizing: border-box;
 }
 
-/* =========================================
-   TEXTO SUPERIOR
-========================================= */
-
 .vendas-banner-eyebrow {
   display: block;
 
   color: #72b49a;
 
   font-family: "DM Sans", sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
-
   letter-spacing: 2px;
 
-  margin: 0 0 17px;
+  margin: 0 0 18px;
 }
 
 /* =========================================
@@ -90,14 +86,13 @@
   color: #ffffff;
 
   font-family: "Manrope", sans-serif;
-
-  font-size: clamp(30px, 3.2vw, 48px);
+  font-size: clamp(36px, 3.8vw, 54px);
   font-weight: 800;
 
-  line-height: 1.12;
-  letter-spacing: -1.5px;
+  line-height: 1.13;
+  letter-spacing: -1.8px;
 
-  margin: 0 0 16px;
+  margin: 0 0 18px;
 }
 
 .vendas-banner-conteudo h1 span {
@@ -114,11 +109,10 @@
   color: #d5e2e3;
 
   font-family: "DM Sans", sans-serif;
-
-  font-size: clamp(13px, 1.2vw, 16px);
+  font-size: 17px;
   line-height: 1.5;
 
-  margin: 0 0 24px;
+  margin: 0 0 26px;
 }
 
 /* =========================================
@@ -131,9 +125,8 @@
   align-items: center;
   justify-content: center;
 
-  min-height: 46px;
-
-  padding: 0 32px;
+  min-height: 56px;
+  padding: 0 36px;
 
   border: none;
   border-radius: 50px;
@@ -142,8 +135,7 @@
   color: #ffffff;
 
   font-family: "DM Sans", sans-serif;
-
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
 
   text-decoration: none;
@@ -157,29 +149,29 @@
 }
 
 /* =========================================
-   VÍDEO — DESKTOP
+   VÍDEO — COMEÇA ABAIXO DO CABEÇALHO
 ========================================= */
 
 .vendas-banner-video {
-  position: relative;
+  position: absolute;
 
-  width: 100%;
-  height: calc(100svh - 24px);
+  top: 78px;
+  right: max(calc((100vw - 1500px) / 2), 35px);
 
-  max-height: 760px;
+  height: calc(100svh - 98px);
+  max-height: 850px;
 
-  aspect-ratio: auto;
-
-  justify-self: center;
-  align-self: center;
+  width: auto;
+  aspect-ratio: 322 / 576;
 
   overflow: hidden;
 
-  border-radius: 13px;
-
+  border-radius: 14px;
   background: #000000;
 
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+
+  z-index: 2;
 }
 
 .vendas-banner-video video {
@@ -192,54 +184,43 @@
   height: 100%;
 
   object-fit: cover;
-  object-position: center;
 
   border: 0;
   border-radius: inherit;
 }
 
 /* =========================================
-   NOTEBOOKS
+   NOTEBOOKS E TELAS MÉDIAS
 ========================================= */
 
-@media (min-width: 601px) and (max-width: 1100px) {
+@media (max-width: 1100px) and (min-width: 601px) {
 
   .vendas-banner {
-    height: 100svh;
-    min-height: 435px;
-    padding: 12px 0;
+    min-height: 600px;
+    padding-top: 80px;
   }
 
   .vendas-banner-container {
-    width: calc(100% - 56px);
-
-    grid-template-columns: minmax(0, 1fr) clamp(220px, 27vw, 280px);
-
-    gap: 30px;
-  }
-
-  .vendas-banner-conteudo {
-    max-width: 100%;
+    width: calc(100% - 64px);
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 25px;
   }
 
   .vendas-banner-conteudo h1 {
-    font-size: clamp(28px, 3.4vw, 38px);
+    font-size: clamp(30px, 3.5vw, 40px);
     letter-spacing: -1px;
   }
 
   .vendas-banner-conteudo p {
-    font-size: 13px;
-  }
-
-  .vendas-banner-conteudo .btn {
-    min-height: 44px;
     font-size: 14px;
-    padding: 0 26px;
   }
 
   .vendas-banner-video {
-    height: calc(100svh - 24px);
-    max-height: 700px;
+    top: 75px;
+    right: 32px;
+
+    height: calc(100svh - 95px);
+    max-height: 650px;
   }
 }
 
@@ -247,30 +228,31 @@
    TELAS COM POUCA ALTURA
 ========================================= */
 
-@media (min-width: 601px) and (max-height: 500px) {
+@media (min-width: 601px) and (max-height: 650px) {
 
   .vendas-banner {
-    min-height: 435px;
-    height: auto;
-  }
-
-  .vendas-banner-container {
-    min-height: 435px;
-    padding: 12px 0;
+    min-height: 540px;
+    height: 100svh;
+    padding-top: 70px;
   }
 
   .vendas-banner-video {
-    height: 410px;
-    max-height: calc(100svh - 24px);
+    top: 65px;
+    height: calc(100svh - 80px);
+    max-height: 560px;
   }
 
   .vendas-banner-conteudo h1 {
-    font-size: 30px;
+    font-size: clamp(29px, 3.3vw, 42px);
   }
 
   .vendas-banner-conteudo p {
-    font-size: 12px;
-    margin-bottom: 15px;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .vendas-banner-conteudo .btn {
+    min-height: 48px;
   }
 }
 
@@ -281,10 +263,8 @@
 @media (max-width: 600px) {
 
   .vendas-banner {
-    width: 100%;
-
-    height: auto;
     min-height: auto;
+    height: auto;
     max-height: none;
 
     display: block;
@@ -295,16 +275,16 @@
   }
 
   .vendas-banner-container {
+    position: relative;
+
     width: 100%;
     height: auto;
 
     display: flex;
     flex-direction: column-reverse;
-
     align-items: stretch;
 
     gap: 0;
-
     padding: 0;
   }
 
@@ -313,19 +293,20 @@
   .vendas-banner-video {
     position: relative;
 
+    top: auto;
+    right: auto;
+
     width: min(calc(100% - 48px), 280px);
     max-width: 280px;
 
     height: auto;
-
     aspect-ratio: 322 / 576;
 
     margin: 0 auto;
 
-    justify-self: center;
-    align-self: center;
-
     border-radius: 12px;
+
+    transform: none;
   }
 
   .vendas-banner-video video {
@@ -362,7 +343,6 @@
 
   .vendas-banner-conteudo h1 {
     font-size: clamp(28px, 7vw, 34px);
-
     line-height: 1.12;
     letter-spacing: -0.8px;
 
@@ -372,15 +352,12 @@
   .vendas-banner-conteudo p {
     font-size: 14px;
     line-height: 1.5;
-
     margin-bottom: 18px;
   }
 
   .vendas-banner-conteudo .btn {
     min-height: 46px;
-
     padding: 0 24px;
-
     font-size: 14px;
   }
 }
